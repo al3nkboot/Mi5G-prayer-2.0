@@ -22,7 +22,7 @@ App id `com.midroid.prayertimes` · v1.0.0 (10) · Category: Lifestyle · Contai
 • أذكار الصباح والمساء من «حصن المسلم».
 • بوصلة القبلة مع تصحيح الانحراف المغناطيسي وتنبيه بالاهتزاز عند استقبال القبلة.
 • أداة للشاشة الرئيسية بالصلاة القادمة والعدّاد ومواقيت اليوم.
-• قائمة 89 مدينة للاختيار دون GPS، تشمل العواصم العربية وتفاصيل مدن عُمان.
+• قائمة 93 مدينة للاختيار دون GPS، تشمل العواصم العربية وتفاصيل مدن عُمان.
 • مظهر فاتح وداكن، واجهة عربية مع دعم الإنجليزية.
 
 الخصوصية: بدون إعلانات، بدون تتبع، وبدون إذن إنترنت. كل الحسابات تتم على جهازك.
@@ -50,7 +50,7 @@ Mi5G Prayer is a calm, simple prayer-times app for Muslims anywhere in the world
 • Morning and evening adhkar from Hisn al-Muslim.
 • Qibla compass with magnetic-declination correction and a haptic cue when you face the Qibla.
 • Home-screen widget with next prayer, countdown and today's times.
-• Manual list of 89 cities (no GPS needed): Arab capitals plus detailed Oman coverage.
+• Manual list of 93 cities (no GPS needed): Arab capitals plus detailed Oman coverage.
 • Light and dark themes; Arabic interface with English support.
 
 Privacy: no ads, no tracking, and no internet permission. Everything is calculated on your device.
