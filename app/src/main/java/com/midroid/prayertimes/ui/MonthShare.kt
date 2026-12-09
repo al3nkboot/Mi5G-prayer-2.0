@@ -91,13 +91,11 @@ object MonthShare {
     }
 
     private fun cellDate(r: MonthRow, arabic: Boolean): String {
-        val s = "${r.date.dayOfMonth}/${r.date.monthValue}"
-        return if (arabic) com.midroid.prayertimes.update.localizeDigits(s, true) else s
+        return "${r.date.dayOfMonth}/${r.date.monthValue}"
     }
 
     private fun cellHijri(r: MonthRow, arabic: Boolean): String {
-        val s = "${r.hijri.day}/${r.hijri.month}"
-        return if (arabic) com.midroid.prayertimes.update.localizeDigits(s, true) else s
+        return "${r.hijri.day}/${r.hijri.month}"
     }
 
     /** Writes the bitmap under cache/shared and returns a shareable content URI. */

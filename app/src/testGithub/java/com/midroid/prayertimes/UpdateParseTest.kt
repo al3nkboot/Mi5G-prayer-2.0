@@ -1,7 +1,6 @@
 package com.midroid.prayertimes
 
 import androidx.test.ext.junit.runners.AndroidJUnit4
-import com.midroid.prayertimes.update.localizeDigits
 import com.midroid.prayertimes.update.parseUpdateJson
 import org.junit.Assert.*
 import org.junit.Test
@@ -31,10 +30,5 @@ class UpdateParseTest {
         assertNull(parseUpdateJson("""{"versionCode":25,"apk":""}"""))
         assertNull(parseUpdateJson("""{"versionCode":25}"""))
         assertNull(parseUpdateJson("""{"versionCode":25,"apk":"http://example.com/a.apk"}"""))
-    }
-
-    @Test fun digitsLocalize() {
-        assertEquals("٢.٣.٠", localizeDigits("2.3.0", true))
-        assertEquals("2.3.0", localizeDigits("2.3.0", false))
     }
 }

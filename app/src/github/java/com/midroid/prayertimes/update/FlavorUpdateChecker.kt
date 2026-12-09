@@ -1,6 +1,7 @@
 package com.midroid.prayertimes.update
 
 import android.app.DownloadManager
+import android.app.PendingIntent
 import android.content.BroadcastReceiver
 import android.content.Context
 import android.content.Intent
@@ -12,6 +13,8 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.platform.LocalContext
 import androidx.core.content.FileProvider
 import com.midroid.prayertimes.BuildConfig
+import com.midroid.prayertimes.R
+import com.midroid.prayertimes.notify.Notifier
 import java.io.File
 import java.net.HttpURLConnection
 import java.net.URL
@@ -83,7 +86,25 @@ class UpdateInstallReceiver : BroadcastReceiver() {
             val view = Intent(Intent.ACTION_VIEW)
                 .setDataAndType(uri, "application/vnd.android.package-archive")
                 .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_GRANT_READ_URI_PERMISSION)
-            if (view.resolveActivity(ctx.packageManager) != null) ctx.startActivity(view)
+            if (Notifier.canPost(ctx)) {
+                Notifier.channels(ctx)
+                val contentIntent = PendingIntent.getActivity(
+                    ctx,
+                    2600,
+                    view,
+                    PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT,
+                )
+                Notifier.post(
+                    ctx,
+                    2600,
+                    Notifier.base(
+                        ctx,
+                        Notifier.CH_REMIND,
+                        ctx.getString(R.string.update_ready_title),
+                        ctx.getString(R.string.update_ready_body),
+                    ).setContentIntent(contentIntent),
+                )
+            }
         } catch (_: Throwable) {
             // silent
         }
