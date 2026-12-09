@@ -16,6 +16,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import com.midroid.prayertimes.BuildConfig
 import com.midroid.prayertimes.R
 import com.midroid.prayertimes.data.AppSettings
 import com.midroid.prayertimes.data.ThemeMode
@@ -165,7 +166,9 @@ fun SettingsScreen(s: AppSettings, perms: Perms, update: ((AppSettings) -> AppSe
             Text(stringResource(R.string.widget_hint), Modifier.padding(top = 12.dp), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
             HorizontalDivider(Modifier.padding(top = 12.dp))
             val uriHandler = androidx.compose.ui.platform.LocalUriHandler.current
-            OutlinedButton(onClick = { runCatching { uriHandler.openUri(PAYPAL_URL) } }, modifier = Modifier.fillMaxWidth().padding(top = 12.dp).testTag("support_paypal")) { Text(stringResource(R.string.support_paypal_btn)) }
+            if (BuildConfig.SHOW_PAYPAL) {
+                OutlinedButton(onClick = { runCatching { uriHandler.openUri(PAYPAL_URL) } }, modifier = Modifier.fillMaxWidth().padding(top = 12.dp).testTag("support_paypal")) { Text(stringResource(R.string.support_paypal_btn)) }
+            }
             OutlinedButton(onClick = onAbout, modifier = Modifier.fillMaxWidth().padding(top = 8.dp).testTag("about")) { Text(stringResource(R.string.about_title)) }
             Spacer(Modifier.height(24.dp))
         }

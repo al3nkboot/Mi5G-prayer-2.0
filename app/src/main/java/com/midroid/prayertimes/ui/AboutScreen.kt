@@ -21,6 +21,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextDirection
 import androidx.compose.ui.unit.dp
+import com.midroid.prayertimes.BuildConfig
 import com.midroid.prayertimes.R
 import com.midroid.prayertimes.update.LocalUpdateChecker
 import com.midroid.prayertimes.update.UpdateChecker
@@ -74,8 +75,10 @@ fun AboutScreen(
                     modifier = Modifier.fillMaxWidth().padding(top = 12.dp).testTag("check_update"),
                 ) { Text(stringResource(R.string.update_check)) }
             }
-            Head(stringResource(R.string.support_title)); Body(stringResource(R.string.support_body))
-            Link("PayPal — https://paypal.me/Midroid5G (@Midroid5G)") { runCatching { uri.openUri(PAYPAL_URL) } }
+            if (BuildConfig.SHOW_PAYPAL) {
+                Head(stringResource(R.string.support_title)); Body(stringResource(R.string.support_body))
+                Link("PayPal — https://paypal.me/Midroid5G (@Midroid5G)") { runCatching { uri.openUri(PAYPAL_URL) } }
+            }
             Link("X (Twitter) — @midroid5G — https://x.com/midroid5G") { runCatching { uri.openUri(DEVELOPER_X_URL) } }
             Head(stringResource(R.string.privacy_title)); Body(stringResource(R.string.privacy_body))
             Head(stringResource(R.string.adhan_attr_title)); Body(stringResource(R.string.adhan_attr_body))

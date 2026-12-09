@@ -25,8 +25,14 @@ android {
     }
     flavorDimensions += "store"
     productFlavors {
-        create("github") { dimension = "store" }
-        create("play") { dimension = "store" }
+        create("github") {
+            dimension = "store"
+            buildConfigField("boolean", "SHOW_PAYPAL", "true")
+        }
+        create("play") {
+            dimension = "store"
+            buildConfigField("boolean", "SHOW_PAYPAL", "false")
+        }
     }
     signingConfigs {
         if (signingProps != null) create("app") {
