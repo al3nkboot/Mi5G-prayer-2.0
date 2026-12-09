@@ -5,12 +5,14 @@ import com.midroid.prayertimes.domain.AlertMode
 import com.midroid.prayertimes.domain.CalcSettings
 import com.midroid.prayertimes.domain.Fasting
 import com.midroid.prayertimes.domain.Fasting.FastKind
+import com.midroid.prayertimes.domain.Hijri
 import com.midroid.prayertimes.domain.Kind
 import com.midroid.prayertimes.domain.Prayer
 import com.midroid.prayertimes.domain.PrayerEngine
 import com.midroid.prayertimes.domain.Schedule
 import org.junit.Assert.*
 import org.junit.Test
+import java.time.DayOfWeek
 import java.time.LocalDate
 import java.time.ZoneId
 import java.time.ZonedDateTime
@@ -40,6 +42,32 @@ class FastingTest {
         // evening-before shift is also suppressed when tomorrow is Ramadan
         assertNull(Fasting.shouldRemind(LocalDate.of(2026, 2, 19), 0, whiteOn = true, weeklyOn = true))
         assertNull(Fasting.shouldRemind(LocalDate.of(2026, 3, 15), 0, whiteOn = false, weeklyOn = true))
+    }
+
+    @Test fun forbiddenFastingDays() {
+        // 11 Dhul-Hijjah 1447 (Thursday) is during Eid al-Adha
+        assertNull(Fasting.forDate(LocalDate.of(2026, 5, 28), 0))
+        // 13 Dhul-Hijjah 1447 (Saturday) would be a white day but falls in the days of Tashreeq
+        assertNull(Fasting.forDate(LocalDate.of(2026, 5, 30), 0))
+    }
+
+    @Test fun forbiddenFastingDaysAcrossThreeYears() {
+        var date = LocalDate.of(2026, 1, 1)
+        val end = LocalDate.of(2028, 12, 31)
+        while (!date.isAfter(end)) {
+            val h = Hijri.of(date, 0)
+            val forbidden = (h.month == 10 && h.day == 1) || (h.month == 12 && h.day in 10..13)
+            val kind = Fasting.forDate(date, 0)
+            when {
+                forbidden -> assertNull("$date (${h.day}/${h.month}) is forbidden", kind)
+                h.month == 9 -> assertNull("$date is in Ramadan", kind)
+                h.day in 13..15 -> assertEquals("$date (${h.day}/${h.month}) is a white day", FastKind.WHITE_DAYS, kind)
+                date.dayOfWeek == DayOfWeek.MONDAY || date.dayOfWeek == DayOfWeek.THURSDAY ->
+                    assertEquals("$date is a Monday/Thursday", FastKind.WEEKLY, kind)
+                else -> assertNull("$date is not a fast day", kind)
+            }
+            date = date.plusDays(1)
+        }
     }
 
     @Test fun eveningBeforeShift() {
