@@ -48,6 +48,16 @@
 - القبلة: بوصلة، وواقع معزّز بالكاميرا دون تسجيل، والشمس والظل والقمر.
 
 
+## الجديد في 2.2.0
+
+- جدول الشهر كاملاً مع التاريخ الهجري وزر لمشاركته صورة.
+- وضع رمضان: بطاقة للسحور والإفطار مع عدّاد تنازلي وتذكير قبل الإمساك.
+- تنبيهات الصيام في الأيام البيض والاثنين والخميس، وتنبيه صباح الجمعة.
+- أذكار النوم، وأذكار بعد الصلاة كاملة من حصن المسلم مع رقم كل ذكر.
+- أداة صغيرة تُظهر الصلاة القادمة ووقتها والوقت المتبقي.
+- وضع السفر: تحديث المواقيت تلقائياً عند الانتقال أكثر من خمسين كيلومتراً.
+- تحديث من داخل التطبيق في نسخة GitHub، ونسخة المتجر بلا إنترنت.
+
 ## التثبيت
 
 حمّل ملف APK من [صفحة الإصدارات](https://github.com/al3nkboot/Mi5G-prayer-2.0/releases/latest)، ثم افتحه واسمح بالتثبيت من هذا المصدر، ثم فعّل «المنبّهات الدقيقة» ليصل الأذان في وقته.
@@ -88,6 +98,10 @@
 
 Prayer strip, Islamic midnight and the last third of the night, a day/night line tied to your times, an on-device tasbih, a 2.5% zakat figure you enter yourself (not a fatwa), compass and camera Qibla, sun, shadow and moon. No gems or rewards.
 
+
+### What's new in 2.2.0
+
+A full-month schedule with the Hijri date and an image share, Ramadan mode with suhoor/iftar and an imsak reminder, fasting and Friday reminders, sleep adhkar plus the complete after-prayer set from Hisn al-Muslim with item numbers, a small next-prayer widget, a travel mode that refreshes times after a 50 km move, and an in-app update check in the GitHub flavour only.
 
 **Download:** [latest APK](https://github.com/al3nkboot/Mi5G-prayer-2.0/releases/latest). Android 8.0+.
 
