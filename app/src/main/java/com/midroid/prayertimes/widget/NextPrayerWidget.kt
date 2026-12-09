@@ -90,6 +90,6 @@ class NextPrayerWidgetReceiver : GlanceAppWidgetReceiver() {
     override fun onDisabled(context: Context) {
         super.onDisabled(context)
         // the big widget may still be present: re-arm only when something remains
-        Widgets.cancelBoundary(context); Widgets.scheduleBoundary(context)
+        Widgets.onReceiverDisabled(context)
     }
 }

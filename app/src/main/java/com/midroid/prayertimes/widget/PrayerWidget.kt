@@ -185,7 +185,7 @@ class PrayerWidgetReceiver : GlanceAppWidgetReceiver() {
     override fun onUpdate(context: Context, m: android.appwidget.AppWidgetManager, ids: IntArray) {
         super.onUpdate(context, m, ids); Widgets.scheduleBoundary(context)
     }
-    override fun onDisabled(context: Context) { super.onDisabled(context); Widgets.cancelBoundary(context) }
+    override fun onDisabled(context: Context) { super.onDisabled(context); Widgets.onReceiverDisabled(context) }
 }
 
 /** Fires at the next prayer boundary / midnight, refreshes widgets and re-arms itself. */
@@ -239,4 +239,13 @@ object Widgets {
     }
 
     fun cancelBoundary(ctx: Context) { ctx.getSystemService(AlarmManager::class.java).cancel(pi(ctx, PendingIntent.FLAG_UPDATE_CURRENT)) }
+}
+
+/**
+ * Re-arms the shared boundary alarm after a receiver is disabled, but only if another widget
+ * (big or small) still exists: [Widgets.scheduleBoundary] returns null when none remain.
+ */
+fun Widgets.onReceiverDisabled(ctx: Context) {
+    cancelBoundary(ctx)
+    scheduleBoundary(ctx)
 }
