@@ -53,6 +53,10 @@
             <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE" /></intent-filter>
             <meta-data android:name="android.appwidget.provider" android:resource="@xml/prayer_widget_info" />
         </receiver>
+        <receiver android:name=".widget.NextPrayerWidgetReceiver" android:exported="true" android:label="@string/app_name">
+            <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE" /></intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/next_widget_info" />
+        </receiver>
         <receiver android:name=".widget.WidgetTickReceiver" android:exported="false" />
         <service android:name=".notify.AdhanService" android:exported="false" android:foregroundServiceType="mediaPlayback" />
         <!-- Monthly table sharing (main source set, offline). Authority differs from the github-only update provider. -->

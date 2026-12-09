@@ -8,6 +8,8 @@ import androidx.core.content.ContextCompat
 import com.midroid.prayertimes.PrayerApp
 import com.midroid.prayertimes.R
 import com.midroid.prayertimes.domain.AlertMode
+import com.midroid.prayertimes.domain.Fasting
+import com.midroid.prayertimes.domain.Fasting.FastKind
 import com.midroid.prayertimes.domain.Kind
 import com.midroid.prayertimes.domain.Prayer
 import java.time.DayOfWeek
@@ -38,6 +40,17 @@ class AlarmReceiver : BroadcastReceiver() {
                 val tab = if (p == Prayer.FAJR) 0 else 1
                 Notifier.post(ctx, 2100 + tab, Notifier.base(ctx, Notifier.CH_REMIND, ctx.getString(if (tab == 0) R.string.adhkar_am_notif else R.string.adhkar_pm_notif), ctx.getString(R.string.app_name))
                     .setContentIntent(Notifier.contentIntent(ctx, tab)))
+            } else if (kind == Kind.FASTING) {
+                // the reminder fires the evening before: the fast day is tomorrow
+                val fastDate = Instant.ofEpochMilli(at).atZone(s.place.zoneId).toLocalDate().plusDays(1)
+                val body = when {
+                    Fasting.forDate(fastDate, s.hijriAdjust) == FastKind.WHITE_DAYS -> ctx.getString(R.string.fasting_white_body)
+                    fastDate.dayOfWeek == DayOfWeek.MONDAY -> ctx.getString(R.string.fasting_mon_body)
+                    else -> ctx.getString(R.string.fasting_thu_body)
+                }
+                Notifier.post(ctx, 2400, Notifier.base(ctx, Notifier.CH_REMIND, ctx.getString(R.string.fasting_notif_title), body))
+            } else if (kind == Kind.FRIDAY) {
+                Notifier.post(ctx, 2500, Notifier.base(ctx, Notifier.CH_REMIND, ctx.getString(R.string.friday_notif_title), ctx.getString(R.string.friday_notif_body)))
             } else when (mode) {
                 AlertMode.OFF -> Unit
                 AlertMode.ADHAN -> if (Notifier.audioAllowed(ctx) && Notifier.canPost(ctx)) {
@@ -49,6 +62,7 @@ class AlarmReceiver : BroadcastReceiver() {
                 AlertMode.SILENT -> silent(ctx, p, name)
             }
         }
+        com.midroid.prayertimes.data.TravelCheck.checkAndApply(ctx) // adopts a moved GPS location (> 50 km); no-op otherwise
         Alarms.reschedule(ctx)
         com.midroid.prayertimes.widget.Widgets.refresh(ctx)
     }

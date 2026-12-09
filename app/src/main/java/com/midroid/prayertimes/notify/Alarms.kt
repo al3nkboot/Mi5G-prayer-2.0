@@ -41,7 +41,11 @@ object Alarms {
         val list = Schedule.upcoming(s.place, now, s.calc, s.alerts, s.reminderMinutes, silence = s.autoSilent,
             adhkarAm = s.adhkarAmOffset.takeIf { s.adhkarAm }, adhkarPm = s.adhkarPmOffset.takeIf { s.adhkarPm },
             ramadan = inRamadan, imsakOffsetMin = s.imsakOffsetMin,
-            imsakReminderMin = s.imsakReminderMin.takeIf { it > 0 })
+            imsakReminderMin = s.imsakReminderMin.takeIf { it > 0 },
+            hijriAdjust = s.hijriAdjust,
+            fastWhite = s.fastWhite, fastWeekly = s.fastWeekly,
+            fastAfterIshaMin = s.fastAfterIshaMin.takeIf { s.fastWhite || s.fastWeekly },
+            fridayMinutes = s.fridayMinutes.takeIf { s.fridayOn })
         val exact = canExact(ctx)
         for (a in list) {
             val pi = pending(ctx, a.requestCode, a, PendingIntent.FLAG_UPDATE_CURRENT)!!

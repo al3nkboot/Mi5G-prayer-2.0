@@ -218,4 +218,24 @@
     <string name="until_imsak">until imsak</string>
     <string name="imsak_reminder_title">Imsak in %1$d min</string>
     <string name="imsak_reminder_body">Suhoor ends at imsak time</string>
+    <string name="fasting_title">Fasting reminders</string>
+    <string name="fasting_note">The reminder comes on the evening before. No reminders during Ramadan.</string>
+    <string name="fasting_white">White-days fast (13th–15th)</string>
+    <string name="fasting_weekly">Monday &amp; Thursday fast</string>
+    <string name="fasting_after_isha">Remind after Isha</string>
+    <string name="fasting_notif_title">Fast tomorrow reminder</string>
+    <string name="fasting_white_body">Tomorrow is one of the white days (13th, 14th or 15th) — don\'t forget to fast</string>
+    <string name="fasting_mon_body">Tomorrow is Monday — don\'t forget to fast</string>
+    <string name="fasting_thu_body">Tomorrow is Thursday — don\'t forget to fast</string>
+    <string name="friday_title">Friday</string>
+    <string name="friday_on">Friday reminder</string>
+    <string name="friday_time">Reminder time</string>
+    <string name="friday_time_fmt">%1$02d:%2$02d</string>
+    <string name="friday_notif_title">Friday reminder</string>
+    <string name="friday_notif_body">Read Surat al-Kahf and send many blessings upon the Prophet ﷺ</string>
+    <string name="travel_title">Travel mode</string>
+    <string name="travel_on">Auto-update times when travelling</string>
+    <string name="travel_note">Only works with the automatic location. On app open or alarm/widget refresh: if you moved more than 50 km, the city and times update and alerts are re-armed.</string>
+    <string name="travel_updated_title">Prayer times updated for your new location</string>
+    <string name="widget_small_desc">Next prayer only, with countdown</string>
 </resources>

@@ -46,6 +46,17 @@ data class AppSettings(
     val imsakOffsetMin: Int = 10,
     /** minutes before imsak for the reminder, 0 = off */
     val imsakReminderMin: Int = 0,
+    /** voluntary-fast reminders: white days (13-15 Hijri) and Monday/Thursday */
+    val fastWhite: Boolean = false,
+    val fastWeekly: Boolean = false,
+    /** evening-before reminder = Isha plus this many minutes (default 30) */
+    val fastAfterIshaMin: Int = 30,
+    /** Friday daytime reminder */
+    val fridayOn: Boolean = false,
+    /** Friday reminder as minutes since midnight (default 09:00) */
+    val fridayMinutes: Int = 9 * 60,
+    /** travel mode: adopt a moved GPS location (> 50 km) on app open / refresh */
+    val travelOn: Boolean = false,
 ) { companion object { val DEFAULT_ALERTS = listOf(AlertMode.ADHAN, AlertMode.OFF, AlertMode.ADHAN, AlertMode.ADHAN, AlertMode.ADHAN, AlertMode.ADHAN) } }
 
 class SettingsRepo(context: Context) {
@@ -97,6 +108,10 @@ class SettingsRepo(context: Context) {
             adhkarPm = sp.getBoolean("adhkar_pm", false), adhkarPmOffset = sp.getInt("adhkar_pm_off", 30),
             ramadanOn = sp.getBoolean("ramadan_on", true), imsakOffsetMin = sp.getInt("imsak_off", 10),
             imsakReminderMin = sp.getInt("imsak_rem", 0),
+            fastWhite = sp.getBoolean("fast_white", false), fastWeekly = sp.getBoolean("fast_weekly", false),
+            fastAfterIshaMin = sp.getInt("fast_isha_off", 30),
+            fridayOn = sp.getBoolean("friday_on", false), fridayMinutes = sp.getInt("friday_min", 9 * 60),
+            travelOn = sp.getBoolean("travel_on", false),
         )
     }
 
@@ -132,6 +147,9 @@ class SettingsRepo(context: Context) {
             putBoolean("auto_silent", n.autoSilent); putInt("silent_min", n.silentMinutes); putBoolean("silent_vibrate", n.silentVibrate)
             putBoolean("adhkar_am", n.adhkarAm); putInt("adhkar_am_off", n.adhkarAmOffset); putBoolean("adhkar_pm", n.adhkarPm); putInt("adhkar_pm_off", n.adhkarPmOffset)
             putBoolean("ramadan_on", n.ramadanOn); putInt("imsak_off", n.imsakOffsetMin); putInt("imsak_rem", n.imsakReminderMin)
+            putBoolean("fast_white", n.fastWhite); putBoolean("fast_weekly", n.fastWeekly); putInt("fast_isha_off", n.fastAfterIshaMin)
+            putBoolean("friday_on", n.fridayOn); putInt("friday_min", n.fridayMinutes)
+            putBoolean("travel_on", n.travelOn)
         }.apply()
         if (n.place.id != com.midroid.prayertimes.domain.ManualCoords.ID) savePlace(n.place)
         _state.value = n

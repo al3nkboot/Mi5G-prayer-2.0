@@ -97,6 +97,30 @@ fun SettingsScreen(s: AppSettings, perms: Perms, update: ((AppSettings) -> AppSe
                     { update { it.copy(imsakReminderMin = remOpts[(remOpts.indexOf(it.imsakReminderMin) + 1).coerceAtMost(remOpts.size - 1)]) } })
             }
             HorizontalDivider(Modifier.padding(top = 12.dp))
+            Section(stringResource(R.string.fasting_title))
+            Text(stringResource(R.string.fasting_note), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            Toggle(stringResource(R.string.fasting_white), s.fastWhite, "fast_white") { v -> update { it.copy(fastWhite = v) } }
+            Toggle(stringResource(R.string.fasting_weekly), s.fastWeekly, "fast_weekly") { v -> update { it.copy(fastWeekly = v) } }
+            if (s.fastWhite || s.fastWeekly) {
+                val afterIsha = listOf(0, 15, 30, 45, 60, 90, 120)
+                Stepper(stringResource(R.string.fasting_after_isha), stringResource(R.string.minutes_fmt, s.fastAfterIshaMin),
+                    { update { it.copy(fastAfterIshaMin = afterIsha[(afterIsha.indexOf(it.fastAfterIshaMin) - 1).coerceAtLeast(0)]) } },
+                    { update { it.copy(fastAfterIshaMin = afterIsha[(afterIsha.indexOf(it.fastAfterIshaMin) + 1).coerceAtMost(afterIsha.size - 1)]) } })
+            }
+            HorizontalDivider(Modifier.padding(top = 12.dp))
+            Section(stringResource(R.string.friday_title))
+            Toggle(stringResource(R.string.friday_on), s.fridayOn, "friday_on") { v -> update { it.copy(fridayOn = v) } }
+            if (s.fridayOn) {
+                val h = s.fridayMinutes / 60; val m = s.fridayMinutes % 60
+                Stepper(stringResource(R.string.friday_time), stringResource(R.string.friday_time_fmt, h, m),
+                    { update { st -> st.copy(fridayMinutes = ((st.fridayMinutes - 15).coerceAtLeast(0) / 5) * 5) } },
+                    { update { st -> st.copy(fridayMinutes = ((st.fridayMinutes + 15).coerceAtMost(23 * 60 + 55) / 5) * 5) } })
+            }
+            HorizontalDivider(Modifier.padding(top = 12.dp))
+            Section(stringResource(R.string.travel_title))
+            Toggle(stringResource(R.string.travel_on), s.travelOn, "travel_on") { v -> update { it.copy(travelOn = v) } }
+            Text(stringResource(R.string.travel_note), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            HorizontalDivider(Modifier.padding(top = 12.dp))
             SoundSection(s, update)
             HorizontalDivider(Modifier.padding(top = 12.dp))
             Section(stringResource(R.string.calc_method))

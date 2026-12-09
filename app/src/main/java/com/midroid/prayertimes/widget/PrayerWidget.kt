@@ -190,7 +190,10 @@ class PrayerWidgetReceiver : GlanceAppWidgetReceiver() {
 
 /** Fires at the next prayer boundary / midnight, refreshes widgets and re-arms itself. */
 class WidgetTickReceiver : BroadcastReceiver() {
-    override fun onReceive(context: Context, intent: Intent) { Widgets.refreshAsync(this, context) }
+    override fun onReceive(context: Context, intent: Intent) {
+        com.midroid.prayertimes.data.TravelCheck.checkAndApply(context) // adopts a moved GPS location (> 50 km); no-op otherwise
+        Widgets.refreshAsync(this, context)
+    }
 }
 
 object Widgets {
@@ -200,13 +203,19 @@ object Widgets {
     private fun pi(ctx: Context, flags: Int) = PendingIntent.getBroadcast(ctx, REQ, Intent(ctx, WidgetTickReceiver::class.java), flags or PendingIntent.FLAG_IMMUTABLE)
 
     fun hasWidgets(ctx: Context): Boolean = runCatching {
-        android.appwidget.AppWidgetManager.getInstance(ctx).getAppWidgetIds(android.content.ComponentName(ctx, PrayerWidgetReceiver::class.java)).isNotEmpty()
+        val m = android.appwidget.AppWidgetManager.getInstance(ctx)
+        m.getAppWidgetIds(android.content.ComponentName(ctx, PrayerWidgetReceiver::class.java)).isNotEmpty() ||
+            m.getAppWidgetIds(android.content.ComponentName(ctx, NextPrayerWidgetReceiver::class.java)).isNotEmpty()
     }.getOrDefault(false)
 
+    /** Refreshes both the full widget and the small next-prayer widget through one boundary alarm. */
     fun refresh(ctx: Context): Job? {
         if (!hasWidgets(ctx)) return null
         val app = ctx.applicationContext
-        val job = scope.launch { runCatching { PrayerWidget().updateAll(app) } }
+        val job = scope.launch {
+            runCatching { PrayerWidget().updateAll(app) }
+            runCatching { NextPrayerWidget().updateAll(app) }
+        }
         scheduleBoundary(ctx)
         return job
     }

@@ -218,4 +218,24 @@
     <string name="until_imsak">متبقي على الإمساك</string>
     <string name="imsak_reminder_title">الإمساك بعد %1$d دقيقة</string>
     <string name="imsak_reminder_body">ينتهي السحور بوقت الإمساك</string>
+    <string name="fasting_title">تذكير الصيام</string>
+    <string name="fasting_note">يأتي التنبيه مساء اليوم السابق. لا تذكير في رمضان.</string>
+    <string name="fasting_white">صيام الأيام البيض (13 و14 و15)</string>
+    <string name="fasting_weekly">صيام الاثنين والخميس</string>
+    <string name="fasting_after_isha">التنبيه بعد العشاء</string>
+    <string name="fasting_notif_title">تذكير بصيام الغد</string>
+    <string name="fasting_white_body">غداً من الأيام البيض (13 أو 14 أو 15)، لا تنسَ الصيام</string>
+    <string name="fasting_mon_body">غداً الاثنين، لا تنسَ الصيام</string>
+    <string name="fasting_thu_body">غداً الخميس، لا تنسَ الصيام</string>
+    <string name="friday_title">يوم الجمعة</string>
+    <string name="friday_on">تذكير يوم الجمعة</string>
+    <string name="friday_time">وقت التذكير</string>
+    <string name="friday_time_fmt">%1$02d:%2$02d</string>
+    <string name="friday_notif_title">تذكير الجمعة</string>
+    <string name="friday_notif_body">اقرأ سورة الكهف وأكثر من الصلاة على النبي ﷺ</string>
+    <string name="travel_title">وضع السفر</string>
+    <string name="travel_on">تحديث الأوقات تلقائياً عند السفر</string>
+    <string name="travel_note">يعمل فقط مع الموقع التلقائي. عند فتح التطبيق أو تحديث التنبيهات والأدوات: إذا ابتعدت أكثر من 50 كم حُدّثت المدينة والأوقات وأُعيد ضبط التنبيهات.</string>
+    <string name="travel_updated_title">حُدّثت المواقيت لموقعك الجديد</string>
+    <string name="widget_small_desc">الصلاة القادمة فقط مع العدّ التنازلي</string>
 </resources>

@@ -68,7 +68,7 @@ class MainActivity : AppCompatActivity() {
             var perms by remember { mutableStateOf(readPerms()) }
             val owner = LocalLifecycleOwner.current
             DisposableEffect(owner) {
-                val obs = LifecycleEventObserver { _, e -> if (e == Lifecycle.Event.ON_RESUME) { perms = readPerms(); runCatching { Alarms.reschedule(ctx) }; com.midroid.prayertimes.widget.Widgets.refresh(ctx) } }
+                val obs = LifecycleEventObserver { _, e -> if (e == Lifecycle.Event.ON_RESUME) { perms = readPerms(); com.midroid.prayertimes.data.TravelCheck.checkAndApply(ctx); runCatching { Alarms.reschedule(ctx) }; com.midroid.prayertimes.widget.Widgets.refresh(ctx) } }
                 owner.lifecycle.addObserver(obs); onDispose { owner.lifecycle.removeObserver(obs) }
             }
             val notifLauncher = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { perms = readPerms(); runCatching { Alarms.reschedule(ctx) } }
