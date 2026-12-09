@@ -63,7 +63,7 @@ object MonthShare {
         val lineP = Paint().apply { color = 0xFFBDBDBD.toInt(); strokeWidth = 1f }
         val headers = listOf(headerDate, headerHijri) + Prayer.entries.map(prayerName)
         var x = 0f
-        val today = java.time.LocalDate.now()
+        val today = java.time.LocalDate.now(place.zoneId)
         // header
         var cx = 0f
         c.drawRect(0f, titleH, totalW, titleH + headerH, headBg)

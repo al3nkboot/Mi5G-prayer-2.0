@@ -31,9 +31,11 @@ object TravelCheck {
         if (!s.travelOn || s.manual != null || s.place.id != "gps") return false
         if (ContextCompat.checkSelfPermission(ctx, Manifest.permission.ACCESS_COARSE_LOCATION) != PackageManager.PERMISSION_GRANTED) return false
         val lm = ctx.getSystemService(LocationManager::class.java) ?: return false
+        val now = System.currentTimeMillis()
         val loc = listOf(LocationManager.NETWORK_PROVIDER, LocationManager.PASSIVE_PROVIDER, LocationManager.GPS_PROVIDER)
             .mapNotNull { p -> runCatching { lm.getLastKnownLocation(p) }.getOrNull() }
-            .maxByOrNull { it.time } ?: return false
+            .filter { Travel.isFresh(it.time, now) }
+            .maxByOrNull { it.time } ?: return false // no fresh fix: ignore stale last-known locations
         if (!Travel.shouldUpdate(s.place.lat, s.place.lon, loc.latitude, loc.longitude)) return false
         val np = Locator.toPlace(loc.latitude, loc.longitude)
         app.settings.update { it.copy(place = np) } // persists GPS + re-arms alarms + refreshes widgets via onChange

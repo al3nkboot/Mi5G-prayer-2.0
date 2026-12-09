@@ -29,6 +29,23 @@ class TravelTest {
         assertFalse(Travel.shouldUpdate(muscat.lat, muscat.lon, muscat.lat, muscat.lon))
     }
 
+    @Test fun freshFixesAreAccepted() {
+        val now = 1_700_000_000_000L
+        assertTrue(Travel.isFresh(now, now))
+        assertTrue(Travel.isFresh(now - 60_000L, now)) // one minute old
+        assertTrue(Travel.isFresh(now - Travel.MAX_FIX_AGE_MS, now)) // exactly at the limit
+    }
+
+    @Test fun staleFixIsRejected() {
+        val now = 1_700_000_000_000L
+        assertFalse(Travel.isFresh(now - 31L * 60 * 1000, now))
+        assertFalse(Travel.isFresh(now - Travel.MAX_FIX_AGE_MS - 1, now))
+    }
+
+    @Test fun zeroTimeIsRejected() {
+        assertFalse(Travel.isFresh(0L, 1_700_000_000_000L))
+    }
+
     @Test fun justOverFiftyTriggers() {
         val cos = Math.cos(Math.toRadians(muscat.lat))
         val lon51 = muscat.lon + 51.0 / (111.32 * cos)

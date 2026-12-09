@@ -14,7 +14,15 @@ import kotlin.math.sqrt
 object Travel {
     /** Minimum move that counts as travelling. */
     const val THRESHOLD_KM = 50.0
+    /** Last-known fixes older than this are stale and must not trigger travel mode. */
+    const val MAX_FIX_AGE_MS = 30L * 60 * 1000
+    /** Tolerated clock skew for a fix timestamp slightly in the future. */
+    private const val FUTURE_SKEW_MS = 60L * 1000
     private const val EARTH_KM = 6371.0
+
+    /** True when [fixTimeMs] is recent enough (and not zero) to be trusted at [nowMs]. */
+    fun isFresh(fixTimeMs: Long, nowMs: Long): Boolean =
+        fixTimeMs > 0 && nowMs - fixTimeMs in -FUTURE_SKEW_MS..MAX_FIX_AGE_MS
 
     /** Great-circle distance (haversine). */
     fun haversineKm(lat1: Double, lon1: Double, lat2: Double, lon2: Double): Double {
