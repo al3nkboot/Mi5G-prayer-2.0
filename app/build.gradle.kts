@@ -20,8 +20,13 @@ android {
         applicationId = "com.midroid.prayertimes"
         minSdk = 26
         targetSdk = 35
-        versionCode = 23
-        versionName = "2.1.1"
+        versionCode = 24
+        versionName = "2.2.0"
+    }
+    flavorDimensions += "store"
+    productFlavors {
+        create("github") { dimension = "store" }
+        create("play") { dimension = "store" }
     }
     signingConfigs {
         if (signingProps != null) create("app") {

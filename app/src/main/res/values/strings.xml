@@ -199,4 +199,8 @@
     <string name="manual_save">حفظ واستخدام</string>
     <string name="manual_clear">مسح الإحداثيات اليدوية</string>
     <string name="manual_active">الإحداثيات اليدوية مفعّلة وتتقدم على المدينة والموقع. امسحها من «إدخال الإحداثيات يدويًا».</string>
+    <string name="update_check">التحقق من التحديثات</string>
+    <string name="update_title">تحديث جديد متوفر: %1$s</string>
+    <string name="update_download">تحميل</string>
+    <string name="update_later">لاحقاً</string>
 </resources>

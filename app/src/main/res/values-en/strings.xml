@@ -150,7 +150,7 @@
     <string name="zakat_nisab">Nisab</string>
     <string name="zakat_due">Zakat at 2.5%%: %1$s</string>
     <string name="zakat_below">Below nisab</string>
-    <string name="zakat_note">A 2.5% figure for cash that has reached the nisab you enter and a lunar year. Not a fatwa, and it does not cover crops, livestock or debts.</string>
+    <string name="zakat_note">A 2.5%% figure for cash that has reached the nisab you enter and a lunar year. Not a fatwa, and it does not cover crops, livestock or debts.</string>
     <string name="qibla_compass">Compass</string>
     <string name="qibla_sun">Sun &amp; moon</string>
     <string name="qibla_shadow">Shadow</string>
@@ -199,4 +199,8 @@
     <string name="manual_save">Save and use</string>
     <string name="manual_clear">Clear manual coordinates</string>
     <string name="manual_active">Manual coordinates are on and override the city and location. Clear them under “Enter coordinates manually”.</string>
+    <string name="update_check">Check for updates</string>
+    <string name="update_title">New update available: %1$s</string>
+    <string name="update_download">Download</string>
+    <string name="update_later">Later</string>
 </resources>

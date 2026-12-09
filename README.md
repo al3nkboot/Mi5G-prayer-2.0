@@ -38,7 +38,7 @@
 - **التاريخ الهجري** (أم القرى) مع تعديل ± يوم.
 - **عربي وإنجليزي** مع وضع فاتح وداكن.
 - **المنطقة الزمنية:** مع الموقع التلقائي تُستخدم المنطقة الزمنية للجهاز وتتحدّث تلقائياً عند تغيّرها؛ المدن المختارة يدوياً تحتفظ بمنطقتها الزمنية.
-- **خصوصية تامة:** لا يطلب إذن الإنترنت، وتُحسب الأوقات على جهازك.
+- **خصوصية تامة:** نسخة Play لا تطلب إذن الإنترنت؛ نسخة GitHub تتصل بالإنترنت فقط للتحقق من التحديثات، وتُحسب الأوقات على جهازك.
 
 ## الجديد في 2.0
 
@@ -51,6 +51,12 @@
 ## التثبيت
 
 حمّل ملف APK من [صفحة الإصدارات](https://github.com/al3nkboot/Mi5G-prayer-2.0/releases/latest)، ثم افتحه واسمح بالتثبيت من هذا المصدر، ثم فعّل «المنبّهات الدقيقة» ليصل الأذان في وقته.
+
+## التحديثات (نسخة GitHub)
+
+تتحقق نسخة GitHub من وجود تحديث عند فتح التطبيق (مرة في اليوم على الأكثر) أو من زر «التحقق من التحديثات» في شاشة «حول». عند توفر إصدار جديد يظهر تنبيه مع ملاحظات الإصدار وزر تحميل. نسخة Play لا تملك إذن الإنترنت ولا تتحقق من التحديثات.
+
+**لمن ينشر الإصدارات:** أرفق مع كل إصدار (Release) ملف `update.json` (مثال: `docs/update.json`) وملف APK، وحافظ على أسماء الملفات المستخدمة في روابط `releases/latest/download/`.
 
 ## 💙 دعم استمرارية تطوير التطبيق
 
@@ -65,7 +71,7 @@
 
 ## English
 
-**Mi5G Prayer** is an offline prayer-times app for Muslims anywhere, with a Qibla compass, adhkar, a home-screen widget and auto-silent: no ads, no tracking, no internet permission.
+**Mi5G Prayer** is an offline prayer-times app for Muslims anywhere, with a Qibla compass, adhkar, a home-screen widget and auto-silent: no ads, no tracking. The Play flavour has no internet permission; the GitHub flavour connects to the internet only to check for updates.
 
 - **Anywhere via GPS:** prayer times for your current location, using your phone's time zone.
 - **Multiple calculation methods:** Umm al-Qura, Muslim World League, Dubai, Qatar, Kuwait, Egypt (Egyptian General Survey Authority), Karachi, ISNA (North America) and Oman (Ministry of Awqaf), plus Hanafi Asr, high-latitude rules and per-prayer minute offsets.
@@ -85,10 +91,16 @@ Prayer strip, Islamic midnight and the last third of the night, a day/night line
 
 **Download:** [latest APK](https://github.com/al3nkboot/Mi5G-prayer-2.0/releases/latest). Android 8.0+.
 
+### App updates (GitHub flavour)
+
+The GitHub flavour checks `update.json` on app open (at most once a day) and from “Check for updates” in About; if a newer `versionCode` is published it shows the release notes with a download button. The Play flavour has no internet permission and no update check.
+
+**Releasing:** attach `update.json` (see `docs/update.json`) and the APK to every GitHub release, keeping the asset file names used by the `releases/latest/download/` links.
+
 ### Build
 
 ```bash
-./gradlew testDebugUnitTest assembleRelease   # JDK 17
+./gradlew testGithubDebugUnitTest testPlayDebugUnitTest assembleGithubRelease assemblePlayRelease   # JDK 17
 ```
 
 Kotlin · Jetpack Compose · Material 3 · Glance · [adhan-java](https://github.com/batoulapps/adhan-java).

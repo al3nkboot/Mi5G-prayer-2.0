@@ -7,15 +7,25 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material3.*
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalUriHandler
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextDirection
 import androidx.compose.ui.unit.dp
 import com.midroid.prayertimes.R
+import com.midroid.prayertimes.update.LocalUpdateChecker
+import com.midroid.prayertimes.update.UpdateChecker
+import com.midroid.prayertimes.update.UpdateInfo
+import kotlinx.coroutines.launch
 
 const val ADHAN_URL = "https://www.youtube.com/watch?v=rp1FyMSxehE"
 const val CHANNEL_URL = "https://www.youtube.com/channel/UCox8SYPdFsv-ClZoyzIJR1w"
@@ -24,7 +34,12 @@ const val DEVELOPER_X_URL = "https://x.com/midroid5G"
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun AboutScreen(version: String, onBack: () -> Unit) {
+fun AboutScreen(
+    version: String,
+    onBack: () -> Unit,
+    checker: UpdateChecker? = LocalUpdateChecker.current,
+    onUpdateFound: (UpdateInfo) -> Unit = {},
+) {
     val uri = LocalUriHandler.current
     Scaffold(topBar = {
         TopAppBar(title = { Text(stringResource(R.string.about_title)) },
@@ -38,6 +53,26 @@ fun AboutScreen(version: String, onBack: () -> Unit) {
                     Text(stringResource(R.string.app_name), style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.Bold)
                     Text(stringResource(R.string.version_fmt, version), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
                 }
+            }
+            if (checker != null) {
+                var checking by remember { mutableStateOf(false) }
+                val scope = rememberCoroutineScope()
+                OutlinedButton(
+                    onClick = {
+                        if (!checking) {
+                            checking = true
+                            scope.launch {
+                                try {
+                                    checker.check(manual = true)?.let(onUpdateFound)
+                                } finally {
+                                    checking = false
+                                }
+                            }
+                        }
+                    },
+                    enabled = !checking,
+                    modifier = Modifier.fillMaxWidth().padding(top = 12.dp).testTag("check_update"),
+                ) { Text(stringResource(R.string.update_check)) }
             }
             Head(stringResource(R.string.support_title)); Body(stringResource(R.string.support_body))
             Link("PayPal — https://paypal.me/Midroid5G (@Midroid5G)") { runCatching { uri.openUri(PAYPAL_URL) } }
