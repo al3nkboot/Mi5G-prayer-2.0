@@ -40,6 +40,12 @@ data class AppSettings(
     val adhkarPm: Boolean = false,
     /** minutes after Asr */
     val adhkarPmOffset: Int = 30,
+    /** Ramadan mode master switch (card auto-shows only during Ramadan) */
+    val ramadanOn: Boolean = true,
+    /** imsak = Fajr minus this many minutes */
+    val imsakOffsetMin: Int = 10,
+    /** minutes before imsak for the reminder, 0 = off */
+    val imsakReminderMin: Int = 0,
 ) { companion object { val DEFAULT_ALERTS = listOf(AlertMode.ADHAN, AlertMode.OFF, AlertMode.ADHAN, AlertMode.ADHAN, AlertMode.ADHAN, AlertMode.ADHAN) } }
 
 class SettingsRepo(context: Context) {
@@ -89,6 +95,8 @@ class SettingsRepo(context: Context) {
             autoSilent = sp.getBoolean("auto_silent", false), silentMinutes = sp.getInt("silent_min", 20), silentVibrate = sp.getBoolean("silent_vibrate", true),
             adhkarAm = sp.getBoolean("adhkar_am", false), adhkarAmOffset = sp.getInt("adhkar_am_off", 30),
             adhkarPm = sp.getBoolean("adhkar_pm", false), adhkarPmOffset = sp.getInt("adhkar_pm_off", 30),
+            ramadanOn = sp.getBoolean("ramadan_on", true), imsakOffsetMin = sp.getInt("imsak_off", 10),
+            imsakReminderMin = sp.getInt("imsak_rem", 0),
         )
     }
 
@@ -123,6 +131,7 @@ class SettingsRepo(context: Context) {
             putString("custom_uri", n.customUri); putString("custom_name", n.customName)
             putBoolean("auto_silent", n.autoSilent); putInt("silent_min", n.silentMinutes); putBoolean("silent_vibrate", n.silentVibrate)
             putBoolean("adhkar_am", n.adhkarAm); putInt("adhkar_am_off", n.adhkarAmOffset); putBoolean("adhkar_pm", n.adhkarPm); putInt("adhkar_pm_off", n.adhkarPmOffset)
+            putBoolean("ramadan_on", n.ramadanOn); putInt("imsak_off", n.imsakOffsetMin); putInt("imsak_rem", n.imsakReminderMin)
         }.apply()
         if (n.place.id != com.midroid.prayertimes.domain.ManualCoords.ID) savePlace(n.place)
         _state.value = n

@@ -31,6 +31,9 @@ class AlarmReceiver : BroadcastReceiver() {
                 Notifier.post(ctx, 2000 + p.ordinal, Notifier.base(ctx, Notifier.CH_REMIND, ctx.getString(R.string.reminder_title, name, s.reminderMinutes), ctx.getString(R.string.app_name)))
             } else if (kind == Kind.SILENCE) {
                 if (s.autoSilent) Silencer.start(ctx, s.silentMinutes, s.silentVibrate)
+            } else if (kind == Kind.IMSAK) {
+                Notifier.post(ctx, 2200, Notifier.base(ctx, Notifier.CH_REMIND,
+                    ctx.getString(R.string.imsak_reminder_title, s.imsakReminderMin), ctx.getString(R.string.imsak_reminder_body)))
             } else if (kind == Kind.ADHKAR) {
                 val tab = if (p == Prayer.FAJR) 0 else 1
                 Notifier.post(ctx, 2100 + tab, Notifier.base(ctx, Notifier.CH_REMIND, ctx.getString(if (tab == 0) R.string.adhkar_am_notif else R.string.adhkar_pm_notif), ctx.getString(R.string.app_name))

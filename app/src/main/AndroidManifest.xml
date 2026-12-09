@@ -55,5 +55,15 @@
         </receiver>
         <receiver android:name=".widget.WidgetTickReceiver" android:exported="false" />
         <service android:name=".notify.AdhanService" android:exported="false" android:foregroundServiceType="mediaPlayback" />
+        <!-- Monthly table sharing (main source set, offline). Authority differs from the github-only update provider. -->
+        <provider
+            android:name="androidx.core.content.FileProvider"
+            android:authorities="${applicationId}.fileprovider"
+            android:exported="false"
+            android:grantUriPermissions="true">
+            <meta-data
+                android:name="android.support.FILE_PROVIDER_PATHS"
+                android:resource="@xml/share_paths" />
+        </provider>
     </application>
 </manifest>

@@ -79,8 +79,23 @@ fun SettingsScreen(s: AppSettings, perms: Perms, update: ((AppSettings) -> AppSe
                 { update { it.copy(adhkarAmOffset = offs[(offs.indexOf(it.adhkarAmOffset) + 1).coerceIn(0, offs.size - 1)]) } })
             Toggle(stringResource(R.string.adhkar_pm_toggle), s.adhkarPm, "adhkar_pm") { v -> update { it.copy(adhkarPm = v) } }
             if (s.adhkarPm) Stepper(stringResource(R.string.after_asr), stringResource(R.string.minutes_fmt, s.adhkarPmOffset),
-                { update { it.copy(adhkarPmOffset = offs[(offs.indexOf(it.adhkarPmOffset) - 1).coerceAtLeast(0)]) } },
+                { update { it.copy(adhkarPmOffset = offs[(offs.indexOf(it.adhkarPmOffset) - 1).coerceIn(0, offs.size - 1)]) } },
                 { update { it.copy(adhkarPmOffset = offs[(offs.indexOf(it.adhkarPmOffset) + 1).coerceIn(0, offs.size - 1)]) } })
+            HorizontalDivider(Modifier.padding(top = 12.dp))
+            Section(stringResource(R.string.ramadan_title))
+            Toggle(stringResource(R.string.ramadan_on), s.ramadanOn, "ramadan_on") { v -> update { it.copy(ramadanOn = v) } }
+            Text(stringResource(R.string.ramadan_auto_note), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            if (s.ramadanOn) {
+                val imsakOpts = listOf(0, 5, 10, 15, 20)
+                fun imsakIdx(v: Int) = imsakOpts.indexOf(v).takeIf { it >= 0 } ?: 2
+                Stepper(stringResource(R.string.imsak_offset), stringResource(R.string.minutes_fmt, s.imsakOffsetMin),
+                    { update { it.copy(imsakOffsetMin = imsakOpts[(imsakIdx(it.imsakOffsetMin) - 1).coerceAtLeast(0)]) } },
+                    { update { it.copy(imsakOffsetMin = imsakOpts[(imsakIdx(it.imsakOffsetMin) + 1).coerceAtMost(imsakOpts.size - 1)]) } })
+                val remOpts = listOf(0, 5, 10, 15, 20, 30)
+                Stepper(stringResource(R.string.imsak_reminder), if (s.imsakReminderMin == 0) stringResource(R.string.off) else stringResource(R.string.minutes_fmt, s.imsakReminderMin),
+                    { update { it.copy(imsakReminderMin = remOpts[(remOpts.indexOf(it.imsakReminderMin) - 1).coerceAtLeast(0)]) } },
+                    { update { it.copy(imsakReminderMin = remOpts[(remOpts.indexOf(it.imsakReminderMin) + 1).coerceAtMost(remOpts.size - 1)]) } })
+            }
             HorizontalDivider(Modifier.padding(top = 12.dp))
             SoundSection(s, update)
             HorizontalDivider(Modifier.padding(top = 12.dp))

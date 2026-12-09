@@ -203,4 +203,19 @@
     <string name="update_title">تحديث جديد متوفر: %1$s</string>
     <string name="update_download">تحميل</string>
     <string name="update_later">لاحقاً</string>
+    <string name="monthly_title">الجدول الشهري</string>
+    <string name="monthly_share">مشاركة الجدول</string>
+    <string name="col_date">التاريخ</string>
+    <string name="col_hijri">هجري</string>
+    <string name="ramadan_title">رمضان</string>
+    <string name="ramadan_on">وضع رمضان</string>
+    <string name="ramadan_auto_note">يظهر تلقائياً في رمضان حسب التقويم الهجري وإعداد تعديل التاريخ.</string>
+    <string name="suhoor">السحور (الإمساك)</string>
+    <string name="iftar">الإفطار</string>
+    <string name="imsak_offset">الإمساك قبل الفجر</string>
+    <string name="imsak_reminder">تذكير قبل الإمساك</string>
+    <string name="until_iftar">متبقي على الإفطار</string>
+    <string name="until_imsak">متبقي على الإمساك</string>
+    <string name="imsak_reminder_title">الإمساك بعد %1$d دقيقة</string>
+    <string name="imsak_reminder_body">ينتهي السحور بوقت الإمساك</string>
 </resources>

@@ -203,4 +203,19 @@
     <string name="update_title">New update available: %1$s</string>
     <string name="update_download">Download</string>
     <string name="update_later">Later</string>
+    <string name="monthly_title">Monthly schedule</string>
+    <string name="monthly_share">Share table</string>
+    <string name="col_date">Date</string>
+    <string name="col_hijri">Hijri</string>
+    <string name="ramadan_title">Ramadan</string>
+    <string name="ramadan_on">Ramadan mode</string>
+    <string name="ramadan_auto_note">Shows automatically during Ramadan, following the Hijri calendar and your date adjustment.</string>
+    <string name="suhoor">Suhoor (imsak)</string>
+    <string name="iftar">Iftar</string>
+    <string name="imsak_offset">Imsak before Fajr</string>
+    <string name="imsak_reminder">Reminder before imsak</string>
+    <string name="until_iftar">until iftar</string>
+    <string name="until_imsak">until imsak</string>
+    <string name="imsak_reminder_title">Imsak in %1$d min</string>
+    <string name="imsak_reminder_body">Suhoor ends at imsak time</string>
 </resources>
