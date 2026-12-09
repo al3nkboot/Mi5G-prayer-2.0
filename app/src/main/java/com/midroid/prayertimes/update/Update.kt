@@ -8,9 +8,6 @@ import androidx.compose.runtime.compositionLocalOf
 import androidx.compose.ui.res.stringResource
 import com.midroid.prayertimes.R
 
-const val UPDATE_URL =
-    "https://github.com/al3nkboot/Mi5G-prayer-2.0/releases/latest/download/update.json"
-
 /** Newer release advertised by update.json. Notes are kept in both languages; the UI picks one. */
 data class UpdateInfo(
     val versionCode: Int,
@@ -29,20 +26,6 @@ interface UpdateChecker {
 }
 
 val LocalUpdateChecker = compositionLocalOf<UpdateChecker?> { null }
-
-/** Parses the update.json format; null on any problem. Shared so both flavours agree on it. */
-fun parseUpdateJson(json: String): UpdateInfo? = runCatching {
-    val o = org.json.JSONObject(json)
-    val code = o.getInt("versionCode").takeIf { it > 0 } ?: return null
-    val apk = o.optString("apk", "").trim().takeIf { it.isNotEmpty() } ?: return null
-    UpdateInfo(
-        versionCode = code,
-        versionName = o.optString("versionName", "").trim(),
-        apkUrl = apk,
-        notesAr = o.optString("notes_ar", "").trim(),
-        notesEn = o.optString("notes_en", "").trim(),
-    )
-}.getOrNull()
 
 /** Eastern Arabic digits when the UI is Arabic, like the rest of the app. */
 fun localizeDigits(s: String, arabic: Boolean): String {

@@ -30,6 +30,7 @@ class UpdateParseTest {
         assertNull(parseUpdateJson("""{"versionCode":0,"apk":"https://example.com/a.apk"}"""))
         assertNull(parseUpdateJson("""{"versionCode":25,"apk":""}"""))
         assertNull(parseUpdateJson("""{"versionCode":25}"""))
+        assertNull(parseUpdateJson("""{"versionCode":25,"apk":"http://example.com/a.apk"}"""))
     }
 
     @Test fun digitsLocalize() {

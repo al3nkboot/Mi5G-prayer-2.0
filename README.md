@@ -66,7 +66,7 @@
 
 تتحقق نسخة GitHub من وجود تحديث عند فتح التطبيق (مرة في اليوم على الأكثر) أو من زر «التحقق من التحديثات» في شاشة «حول». عند توفر إصدار جديد يظهر تنبيه مع ملاحظات الإصدار وزر تحميل. نسخة Play لا تملك إذن الإنترنت ولا تتحقق من التحديثات.
 
-**لمن ينشر الإصدارات:** أرفق مع كل إصدار (Release) ملف `update.json` (مثال: `docs/update.json`) وملف APK، وحافظ على أسماء الملفات المستخدمة في روابط `releases/latest/download/`.
+**لمن ينشر الإصدارات:** يجب أن يرفق مع كل إصدار (Release) الملفان `update.json` (مثال: `docs/update.json`) و`Mi5G-Prayer.apk` (بهذا الاسم الثابت) بالإضافة إلى أي ملف APK برقم الإصدار، مع الحفاظ على أسماء الملفات المستخدمة في روابط `releases/latest/download/`.
 
 ## 💙 دعم استمرارية تطوير التطبيق
 
@@ -109,7 +109,7 @@ A full-month schedule with the Hijri date and an image share, Ramadan mode with 
 
 The GitHub flavour checks `update.json` on app open (at most once a day) and from “Check for updates” in About; if a newer `versionCode` is published it shows the release notes with a download button. The Play flavour has no internet permission and no update check.
 
-**Releasing:** attach `update.json` (see `docs/update.json`) and the APK to every GitHub release, keeping the asset file names used by the `releases/latest/download/` links.
+**Releasing:** every GitHub release must attach `update.json` (see `docs/update.json`) and `Mi5G-Prayer.apk` (this exact stable name), in addition to any versioned APK, keeping the asset file names used by the `releases/latest/download/` links.
 
 ### Build
 
