@@ -1,0 +1,5 @@
+<resources>
+    <string name="update_ready_title">Update ready</string>
+    <string name="update_ready_body">Tap to install the update</string>
+    <string name="privacy_body">The app collects and sends nothing about you. This GitHub flavour uses the internet for one thing only: checking at most once a day for a newer release, and downloading it when you agree. No ads and no analytics. Approximate location (if you allow it) is used on your device only to pick the city and is stored only as coordinates in the app settings. Your own sound file is read on your device only. The camera is optional for the augmented-reality Qibla view; nothing from it is captured or stored.</string>
+</resources>

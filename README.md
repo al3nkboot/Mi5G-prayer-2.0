@@ -38,7 +38,7 @@
 - **التاريخ الهجري** (أم القرى) مع تعديل ± يوم.
 - **عربي وإنجليزي** مع وضع فاتح وداكن.
 - **المنطقة الزمنية:** مع الموقع التلقائي تُستخدم المنطقة الزمنية للجهاز وتتحدّث تلقائياً عند تغيّرها؛ المدن المختارة يدوياً تحتفظ بمنطقتها الزمنية.
-- **خصوصية تامة:** لا يطلب إذن الإنترنت، وتُحسب الأوقات على جهازك.
+- **خصوصية تامة:** نسخة Play لا تطلب إذن الإنترنت؛ نسخة GitHub تتصل بالإنترنت فقط للتحقق من التحديثات، وتُحسب الأوقات على جهازك.
 
 ## الجديد في 2.0
 
@@ -48,9 +48,25 @@
 - القبلة: بوصلة، وواقع معزّز بالكاميرا دون تسجيل، والشمس والظل والقمر.
 
 
+## الجديد في 2.2.0
+
+- جدول الشهر كاملاً مع التاريخ الهجري وزر لمشاركته صورة.
+- وضع رمضان: بطاقة للسحور والإفطار مع عدّاد تنازلي وتذكير قبل الإمساك.
+- تنبيهات الصيام في الأيام البيض والاثنين والخميس، وتنبيه صباح الجمعة.
+- أذكار النوم، وأذكار بعد الصلاة كاملة من حصن المسلم مع رقم كل ذكر.
+- أداة صغيرة تُظهر الصلاة القادمة ووقتها والوقت المتبقي.
+- وضع السفر: تحديث المواقيت تلقائياً عند الانتقال أكثر من خمسين كيلومتراً.
+- تحديث من داخل التطبيق في نسخة GitHub، ونسخة المتجر بلا إنترنت.
+
 ## التثبيت
 
 حمّل ملف APK من [صفحة الإصدارات](https://github.com/al3nkboot/Mi5G-prayer-2.0/releases/latest)، ثم افتحه واسمح بالتثبيت من هذا المصدر، ثم فعّل «المنبّهات الدقيقة» ليصل الأذان في وقته.
+
+## التحديثات (نسخة GitHub)
+
+تتحقق نسخة GitHub من وجود تحديث عند فتح التطبيق (مرة في اليوم على الأكثر) أو من زر «التحقق من التحديثات» في شاشة «حول». عند توفر إصدار جديد يظهر تنبيه مع ملاحظات الإصدار وزر تحميل. نسخة Play لا تملك إذن الإنترنت ولا تتحقق من التحديثات.
+
+**لمن ينشر الإصدارات:** يجب أن يرفق مع كل إصدار (Release) الملفان `update.json` (مثال: `docs/update.json`) و`Mi5G-Prayer.apk` (بهذا الاسم الثابت) بالإضافة إلى أي ملف APK برقم الإصدار، مع الحفاظ على أسماء الملفات المستخدمة في روابط `releases/latest/download/`.
 
 ## 💙 دعم استمرارية تطوير التطبيق
 
@@ -65,7 +81,7 @@
 
 ## English
 
-**Mi5G Prayer** is an offline prayer-times app for Muslims anywhere, with a Qibla compass, adhkar, a home-screen widget and auto-silent: no ads, no tracking, no internet permission.
+**Mi5G Prayer** is an offline prayer-times app for Muslims anywhere, with a Qibla compass, adhkar, a home-screen widget and auto-silent: no ads, no tracking. The Play flavour has no internet permission; the GitHub flavour connects to the internet only to check for updates.
 
 - **Anywhere via GPS:** prayer times for your current location, using your phone's time zone.
 - **Multiple calculation methods:** Umm al-Qura, Muslim World League, Dubai, Qatar, Kuwait, Egypt (Egyptian General Survey Authority), Karachi, ISNA (North America) and Oman (Ministry of Awqaf), plus Hanafi Asr, high-latitude rules and per-prayer minute offsets.
@@ -83,12 +99,22 @@
 Prayer strip, Islamic midnight and the last third of the night, a day/night line tied to your times, an on-device tasbih, a 2.5% zakat figure you enter yourself (not a fatwa), compass and camera Qibla, sun, shadow and moon. No gems or rewards.
 
 
+### What's new in 2.2.0
+
+A full-month schedule with the Hijri date and an image share, Ramadan mode with suhoor/iftar and an imsak reminder, fasting and Friday reminders, sleep adhkar plus the complete after-prayer set from Hisn al-Muslim with item numbers, a small next-prayer widget, a travel mode that refreshes times after a 50 km move, and an in-app update check in the GitHub flavour only.
+
 **Download:** [latest APK](https://github.com/al3nkboot/Mi5G-prayer-2.0/releases/latest). Android 8.0+.
+
+### App updates (GitHub flavour)
+
+The GitHub flavour checks `update.json` on app open (at most once a day) and from “Check for updates” in About; if a newer `versionCode` is published it shows the release notes with a download button. The Play flavour has no internet permission and no update check.
+
+**Releasing:** every GitHub release must attach `update.json` (see `docs/update.json`) and `Mi5G-Prayer.apk` (this exact stable name), in addition to any versioned APK, keeping the asset file names used by the `releases/latest/download/` links.
 
 ### Build
 
 ```bash
-./gradlew testDebugUnitTest assembleRelease   # JDK 17
+./gradlew testGithubDebugUnitTest testPlayDebugUnitTest assembleGithubRelease assemblePlayRelease   # JDK 17
 ```
 
 Kotlin · Jetpack Compose · Material 3 · Glance · [adhan-java](https://github.com/batoulapps/adhan-java).

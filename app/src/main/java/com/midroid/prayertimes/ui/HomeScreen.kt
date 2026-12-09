@@ -63,6 +63,7 @@ fun HomeScreen(
     onAdhkar: () -> Unit = {},
     onTasbih: () -> Unit = {},
     onZakat: () -> Unit = {},
+    onMonthly: () -> Unit = {},
 ) {
     val st = remember(s, now.withSecond(0).withNano(0)) { PrayerEngine.now(s.place, now, s.calc) }
     val night = remember(s, now.withSecond(0).withNano(0)) { Night.around(s.place, now, s.calc) }
@@ -91,6 +92,13 @@ fun HomeScreen(
         else if (anyAlert && !perms.exact) { NoticeCard(stringResource(R.string.exact_off), stringResource(R.string.fix), onExact, Modifier.testTag("exact_note")); Spacer(Modifier.height(8.dp)) }
         HeroCard(st, remaining, local)
         Spacer(Modifier.height(14.dp))
+        val ramadan = remember(s, now.withSecond(0).withNano(0)) {
+            com.midroid.prayertimes.domain.Ramadan.state(s.place, now, s.calc, s.hijriAdjust, s.ramadanOn, s.imsakOffsetMin)
+        }
+        if (ramadan.active) {
+            RamadanCard(ramadan, now, ar)
+            Spacer(Modifier.height(10.dp))
+        }
         Row(Modifier.fillMaxWidth().padding(horizontal = 4.dp), horizontalArrangement = Arrangement.SpaceBetween) {
             Text(formatGregorian(local.toLocalDate(), ar), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
             Text(Hijri.format(Hijri.at(s.place, now, s.calc, s.hijriAdjust), ar), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.secondary, fontWeight = FontWeight.SemiBold)
@@ -109,6 +117,8 @@ fun HomeScreen(
             ToolCard(stringResource(R.string.tasbih), onTasbih, Modifier.weight(1f).testTag("tasbih"))
             ToolCard(stringResource(R.string.zakat), onZakat, Modifier.weight(1f).testTag("zakat"))
         }
+        Spacer(Modifier.height(8.dp))
+        ToolCard(stringResource(R.string.monthly_title), onMonthly, Modifier.fillMaxWidth().testTag("monthly"))
         Spacer(Modifier.height(12.dp))
         Prayer.entries.forEach { p -> if (gold) GoldPrayerRow(p, st, ar, remaining) else PrayerRow(p, st, ar) }
         Spacer(Modifier.height(6.dp))
@@ -223,6 +233,34 @@ private fun PrayerRow(p: Prayer, st: NowState, ar: Boolean) {
     }
 }
 
+@Composable
+private fun RamadanCard(r: com.midroid.prayertimes.domain.RamadanState, now: ZonedDateTime, ar: Boolean) {
+    val c = MaterialTheme.colorScheme
+    val targetLabel = stringResource(
+        if (r.targetKind == com.midroid.prayertimes.domain.RamadanTarget.IFTAR) R.string.until_iftar else R.string.until_imsak)
+    Card(Modifier.fillMaxWidth().testTag("ramadan"), colors = androidx.compose.material3.CardDefaults.cardColors(containerColor = c.tertiaryContainer)) {
+        Column(Modifier.padding(16.dp), horizontalAlignment = Alignment.CenterHorizontally) {
+            Text(stringResource(R.string.ramadan_title), style = MaterialTheme.typography.titleMedium,
+                fontWeight = FontWeight.Bold, color = c.onTertiaryContainer)
+            Spacer(Modifier.height(8.dp))
+            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceEvenly) {
+                Column(horizontalAlignment = Alignment.CenterHorizontally) {
+                    Text(stringResource(R.string.suhoor), style = MaterialTheme.typography.labelLarge, color = c.onTertiaryContainer)
+                    Text(formatTime(r.imsak, ar), style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold)
+                }
+                Column(horizontalAlignment = Alignment.CenterHorizontally) {
+                    Text(stringResource(R.string.iftar), style = MaterialTheme.typography.labelLarge, color = c.onTertiaryContainer)
+                    Text(formatTime(r.iftar, ar), style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold)
+                }
+            }
+            Spacer(Modifier.height(8.dp))
+            val remaining = Duration.between(now, r.targetAt)
+            Text("$targetLabel  ${PrayerEngine.formatCountdown(remaining)}",
+                style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold,
+                modifier = Modifier.testTag("ramadan_countdown"))
+        }
+    }
+}
 /** Dark gold theme row: timeline dot/line on the start side, time-of-day gradient cover, gold border + countdown when highlighted. */
 @Composable
 private fun GoldPrayerRow(p: Prayer, st: NowState, ar: Boolean, remaining: Duration) {

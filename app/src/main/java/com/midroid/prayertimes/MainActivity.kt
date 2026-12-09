@@ -32,10 +32,15 @@ import com.midroid.prayertimes.ui.CityScreen
 import com.midroid.prayertimes.ui.HomeScreen
 import com.midroid.prayertimes.ui.PrayerTheme
 import com.midroid.prayertimes.ui.SettingsScreen
+import com.midroid.prayertimes.ui.isArabic
+import com.midroid.prayertimes.update.LocalUpdateChecker
+import com.midroid.prayertimes.update.ProvideUpdateChecker
+import com.midroid.prayertimes.update.UpdateDialog
+import com.midroid.prayertimes.update.UpdateInfo
 import kotlinx.coroutines.delay
 import java.time.ZonedDateTime
 
-enum class Screen { HOME, CITY, SETTINGS, EXACT, QIBLA, ABOUT, ADHKAR, TASBIH, ZAKAT, MANUAL }
+enum class Screen { HOME, CITY, SETTINGS, EXACT, QIBLA, ABOUT, ADHKAR, TASBIH, ZAKAT, MANUAL, MONTHLY }
 
 class MainActivity : AppCompatActivity() {
     /** adhkar tab requested by a reminder notification, consumed by the composition */
@@ -49,6 +54,7 @@ class MainActivity : AppCompatActivity() {
         enableEdgeToEdge()
         val repo = (application as PrayerApp).settings
         setContent {
+            ProvideUpdateChecker {
             val s by repo.state.collectAsStateWithLifecycle()
             var screen by rememberSaveable { mutableStateOf(Screen.HOME) }
             var adhkarTab by rememberSaveable { mutableStateOf(0) }
@@ -62,7 +68,7 @@ class MainActivity : AppCompatActivity() {
             var perms by remember { mutableStateOf(readPerms()) }
             val owner = LocalLifecycleOwner.current
             DisposableEffect(owner) {
-                val obs = LifecycleEventObserver { _, e -> if (e == Lifecycle.Event.ON_RESUME) { perms = readPerms(); runCatching { Alarms.reschedule(ctx) }; com.midroid.prayertimes.widget.Widgets.refresh(ctx) } }
+                val obs = LifecycleEventObserver { _, e -> if (e == Lifecycle.Event.ON_RESUME) { perms = readPerms(); com.midroid.prayertimes.data.TravelCheck.checkAndApply(ctx); runCatching { Alarms.reschedule(ctx) }; com.midroid.prayertimes.widget.Widgets.refresh(ctx) } }
                 owner.lifecycle.addObserver(obs); onDispose { owner.lifecycle.removeObserver(obs) }
             }
             val notifLauncher = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { perms = readPerms(); runCatching { Alarms.reschedule(ctx) } }
@@ -83,23 +89,34 @@ class MainActivity : AppCompatActivity() {
             // dark gold is always dark: keep light status/nav bar icons even when the system is in light mode
             LaunchedEffect(s.theme) { if (s.theme == com.midroid.prayertimes.data.ThemeMode.GOLD) enableEdgeToEdge(androidx.activity.SystemBarStyle.dark(0), androidx.activity.SystemBarStyle.dark(0)) else enableEdgeToEdge() }
             PrayerTheme(s.theme) {
+                val checker = LocalUpdateChecker.current
+                var pendingUpdate by remember { mutableStateOf<UpdateInfo?>(null) }
+                LaunchedEffect(checker) { pendingUpdate = checker?.check() }
+                val arabic = isArabic()
                 Surface {
                     BackHandler(screen != Screen.HOME) { screen = Screen.HOME }
                     when (screen) {
                         Screen.HOME -> HomeScreen(s, now, perms, onCity = { screen = Screen.CITY }, onSettings = { screen = Screen.SETTINGS },
                             onExact = openExact, onGrantNotif = askNotif, onQibla = { screen = Screen.QIBLA }, onAdhkar = { screen = Screen.ADHKAR },
-                            onTasbih = { screen = Screen.TASBIH }, onZakat = { screen = Screen.ZAKAT })
+                            onTasbih = { screen = Screen.TASBIH }, onZakat = { screen = Screen.ZAKAT }, onMonthly = { screen = Screen.MONTHLY })
+                        Screen.MONTHLY -> com.midroid.prayertimes.ui.MonthScreen(s) { screen = Screen.HOME }
                         Screen.TASBIH -> com.midroid.prayertimes.ui.TasbihScreen { screen = Screen.HOME }
                         Screen.ZAKAT -> com.midroid.prayertimes.ui.ZakatScreen { screen = Screen.HOME }
                         Screen.SETTINGS -> SettingsScreen(s, perms, repo::update, onExact = { screen = Screen.EXACT }, onGrantNotif = askNotif, onAbout = { screen = Screen.ABOUT }, onDnd = openDnd) { screen = Screen.HOME }
                         Screen.ADHKAR -> com.midroid.prayertimes.ui.AdhkarScreen(adhkarTab, { adhkarTab = it }) { screen = Screen.HOME }
-                        Screen.ABOUT -> com.midroid.prayertimes.ui.AboutScreen(BuildConfig.VERSION_NAME) { screen = Screen.SETTINGS }
+                        Screen.ABOUT -> com.midroid.prayertimes.ui.AboutScreen(BuildConfig.VERSION_NAME, onBack = { screen = Screen.SETTINGS }, onUpdateFound = { pendingUpdate = it })
                         Screen.QIBLA -> com.midroid.prayertimes.ui.QiblaScreen(s.place) { screen = Screen.HOME }
                         Screen.EXACT -> ExactAlarmScreen(perms.exact, onOpenSettings = openExact) { screen = Screen.HOME }
                         Screen.CITY -> CityRoute(s.place, onDone = { screen = Screen.HOME }, pick = { p -> repo.update { it.copy(place = p) } }, manualActive = s.manual != null, onManual = { screen = Screen.MANUAL })
                         Screen.MANUAL -> com.midroid.prayertimes.ui.ManualCoordsScreen(s.manual, s.manualDeviceZone, onSave = { p, dev -> repo.setManual(p, dev) }) { screen = Screen.HOME }
                     }
                 }
+                pendingUpdate?.let { info ->
+                    UpdateDialog(info, arabic,
+                        onDownload = { checker?.download(info); pendingUpdate = null },
+                        onDismiss = { pendingUpdate = null })
+                }
+            }
             }
         }
     }

@@ -185,12 +185,15 @@ class PrayerWidgetReceiver : GlanceAppWidgetReceiver() {
     override fun onUpdate(context: Context, m: android.appwidget.AppWidgetManager, ids: IntArray) {
         super.onUpdate(context, m, ids); Widgets.scheduleBoundary(context)
     }
-    override fun onDisabled(context: Context) { super.onDisabled(context); Widgets.cancelBoundary(context) }
+    override fun onDisabled(context: Context) { super.onDisabled(context); Widgets.onReceiverDisabled(context) }
 }
 
 /** Fires at the next prayer boundary / midnight, refreshes widgets and re-arms itself. */
 class WidgetTickReceiver : BroadcastReceiver() {
-    override fun onReceive(context: Context, intent: Intent) { Widgets.refreshAsync(this, context) }
+    override fun onReceive(context: Context, intent: Intent) {
+        com.midroid.prayertimes.data.TravelCheck.checkAndApply(context) // adopts a moved GPS location (> 50 km); no-op otherwise
+        Widgets.refreshAsync(this, context)
+    }
 }
 
 object Widgets {
@@ -200,13 +203,19 @@ object Widgets {
     private fun pi(ctx: Context, flags: Int) = PendingIntent.getBroadcast(ctx, REQ, Intent(ctx, WidgetTickReceiver::class.java), flags or PendingIntent.FLAG_IMMUTABLE)
 
     fun hasWidgets(ctx: Context): Boolean = runCatching {
-        android.appwidget.AppWidgetManager.getInstance(ctx).getAppWidgetIds(android.content.ComponentName(ctx, PrayerWidgetReceiver::class.java)).isNotEmpty()
+        val m = android.appwidget.AppWidgetManager.getInstance(ctx)
+        m.getAppWidgetIds(android.content.ComponentName(ctx, PrayerWidgetReceiver::class.java)).isNotEmpty() ||
+            m.getAppWidgetIds(android.content.ComponentName(ctx, NextPrayerWidgetReceiver::class.java)).isNotEmpty()
     }.getOrDefault(false)
 
+    /** Refreshes both the full widget and the small next-prayer widget through one boundary alarm. */
     fun refresh(ctx: Context): Job? {
         if (!hasWidgets(ctx)) return null
         val app = ctx.applicationContext
-        val job = scope.launch { runCatching { PrayerWidget().updateAll(app) } }
+        val job = scope.launch {
+            runCatching { PrayerWidget().updateAll(app) }
+            runCatching { NextPrayerWidget().updateAll(app) }
+        }
         scheduleBoundary(ctx)
         return job
     }
@@ -230,4 +239,13 @@ object Widgets {
     }
 
     fun cancelBoundary(ctx: Context) { ctx.getSystemService(AlarmManager::class.java).cancel(pi(ctx, PendingIntent.FLAG_UPDATE_CURRENT)) }
+}
+
+/**
+ * Re-arms the shared boundary alarm after a receiver is disabled, but only if another widget
+ * (big or small) still exists: [Widgets.scheduleBoundary] returns null when none remain.
+ */
+fun Widgets.onReceiverDisabled(ctx: Context) {
+    cancelBoundary(ctx)
+    scheduleBoundary(ctx)
 }

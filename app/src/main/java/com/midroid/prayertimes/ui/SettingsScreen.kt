@@ -16,6 +16,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import com.midroid.prayertimes.BuildConfig
 import com.midroid.prayertimes.R
 import com.midroid.prayertimes.data.AppSettings
 import com.midroid.prayertimes.data.ThemeMode
@@ -79,8 +80,54 @@ fun SettingsScreen(s: AppSettings, perms: Perms, update: ((AppSettings) -> AppSe
                 { update { it.copy(adhkarAmOffset = offs[(offs.indexOf(it.adhkarAmOffset) + 1).coerceIn(0, offs.size - 1)]) } })
             Toggle(stringResource(R.string.adhkar_pm_toggle), s.adhkarPm, "adhkar_pm") { v -> update { it.copy(adhkarPm = v) } }
             if (s.adhkarPm) Stepper(stringResource(R.string.after_asr), stringResource(R.string.minutes_fmt, s.adhkarPmOffset),
-                { update { it.copy(adhkarPmOffset = offs[(offs.indexOf(it.adhkarPmOffset) - 1).coerceAtLeast(0)]) } },
+                { update { it.copy(adhkarPmOffset = offs[(offs.indexOf(it.adhkarPmOffset) - 1).coerceIn(0, offs.size - 1)]) } },
                 { update { it.copy(adhkarPmOffset = offs[(offs.indexOf(it.adhkarPmOffset) + 1).coerceIn(0, offs.size - 1)]) } })
+            Toggle(stringResource(R.string.sleep_on), s.sleepReminderOn, "sleep_on") { v -> update { it.copy(sleepReminderOn = v) } }
+            if (s.sleepReminderOn) {
+                val h = s.sleepReminderMinutes / 60; val m = s.sleepReminderMinutes % 60
+                Stepper(stringResource(R.string.sleep_time), stringResource(R.string.friday_time_fmt, h, m),
+                    { update { st -> st.copy(sleepReminderMinutes = ((st.sleepReminderMinutes - 15).coerceAtLeast(0) / 5) * 5) } },
+                    { update { st -> st.copy(sleepReminderMinutes = ((st.sleepReminderMinutes + 15).coerceAtMost(23 * 60 + 55) / 5) * 5) } })
+            }
+            HorizontalDivider(Modifier.padding(top = 12.dp))
+            Section(stringResource(R.string.ramadan_title))
+            Toggle(stringResource(R.string.ramadan_on), s.ramadanOn, "ramadan_on") { v -> update { it.copy(ramadanOn = v) } }
+            Text(stringResource(R.string.ramadan_auto_note), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            if (s.ramadanOn) {
+                val imsakOpts = listOf(0, 5, 10, 15, 20)
+                fun imsakIdx(v: Int) = imsakOpts.indexOf(v).takeIf { it >= 0 } ?: 2
+                Stepper(stringResource(R.string.imsak_offset), stringResource(R.string.minutes_fmt, s.imsakOffsetMin),
+                    { update { it.copy(imsakOffsetMin = imsakOpts[(imsakIdx(it.imsakOffsetMin) - 1).coerceAtLeast(0)]) } },
+                    { update { it.copy(imsakOffsetMin = imsakOpts[(imsakIdx(it.imsakOffsetMin) + 1).coerceAtMost(imsakOpts.size - 1)]) } })
+                val remOpts = listOf(0, 5, 10, 15, 20, 30)
+                Stepper(stringResource(R.string.imsak_reminder), if (s.imsakReminderMin == 0) stringResource(R.string.off) else stringResource(R.string.minutes_fmt, s.imsakReminderMin),
+                    { update { it.copy(imsakReminderMin = remOpts[(remOpts.indexOf(it.imsakReminderMin) - 1).coerceAtLeast(0)]) } },
+                    { update { it.copy(imsakReminderMin = remOpts[(remOpts.indexOf(it.imsakReminderMin) + 1).coerceAtMost(remOpts.size - 1)]) } })
+            }
+            HorizontalDivider(Modifier.padding(top = 12.dp))
+            Section(stringResource(R.string.fasting_title))
+            Text(stringResource(R.string.fasting_note), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            Toggle(stringResource(R.string.fasting_white), s.fastWhite, "fast_white") { v -> update { it.copy(fastWhite = v) } }
+            Toggle(stringResource(R.string.fasting_weekly), s.fastWeekly, "fast_weekly") { v -> update { it.copy(fastWeekly = v) } }
+            if (s.fastWhite || s.fastWeekly) {
+                val afterIsha = listOf(0, 15, 30, 45, 60, 90, 120)
+                Stepper(stringResource(R.string.fasting_after_isha), stringResource(R.string.minutes_fmt, s.fastAfterIshaMin),
+                    { update { it.copy(fastAfterIshaMin = afterIsha[(afterIsha.indexOf(it.fastAfterIshaMin) - 1).coerceAtLeast(0)]) } },
+                    { update { it.copy(fastAfterIshaMin = afterIsha[(afterIsha.indexOf(it.fastAfterIshaMin) + 1).coerceAtMost(afterIsha.size - 1)]) } })
+            }
+            HorizontalDivider(Modifier.padding(top = 12.dp))
+            Section(stringResource(R.string.friday_title))
+            Toggle(stringResource(R.string.friday_on), s.fridayOn, "friday_on") { v -> update { it.copy(fridayOn = v) } }
+            if (s.fridayOn) {
+                val h = s.fridayMinutes / 60; val m = s.fridayMinutes % 60
+                Stepper(stringResource(R.string.friday_time), stringResource(R.string.friday_time_fmt, h, m),
+                    { update { st -> st.copy(fridayMinutes = ((st.fridayMinutes - 15).coerceAtLeast(0) / 5) * 5) } },
+                    { update { st -> st.copy(fridayMinutes = ((st.fridayMinutes + 15).coerceAtMost(23 * 60 + 55) / 5) * 5) } })
+            }
+            HorizontalDivider(Modifier.padding(top = 12.dp))
+            Section(stringResource(R.string.travel_title))
+            Toggle(stringResource(R.string.travel_on), s.travelOn, "travel_on") { v -> update { it.copy(travelOn = v) } }
+            Text(stringResource(R.string.travel_note), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
             HorizontalDivider(Modifier.padding(top = 12.dp))
             SoundSection(s, update)
             HorizontalDivider(Modifier.padding(top = 12.dp))
@@ -119,7 +166,9 @@ fun SettingsScreen(s: AppSettings, perms: Perms, update: ((AppSettings) -> AppSe
             Text(stringResource(R.string.widget_hint), Modifier.padding(top = 12.dp), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
             HorizontalDivider(Modifier.padding(top = 12.dp))
             val uriHandler = androidx.compose.ui.platform.LocalUriHandler.current
-            OutlinedButton(onClick = { runCatching { uriHandler.openUri(PAYPAL_URL) } }, modifier = Modifier.fillMaxWidth().padding(top = 12.dp).testTag("support_paypal")) { Text(stringResource(R.string.support_paypal_btn)) }
+            if (BuildConfig.SHOW_PAYPAL) {
+                OutlinedButton(onClick = { runCatching { uriHandler.openUri(PAYPAL_URL) } }, modifier = Modifier.fillMaxWidth().padding(top = 12.dp).testTag("support_paypal")) { Text(stringResource(R.string.support_paypal_btn)) }
+            }
             OutlinedButton(onClick = onAbout, modifier = Modifier.fillMaxWidth().padding(top = 8.dp).testTag("about")) { Text(stringResource(R.string.about_title)) }
             Spacer(Modifier.height(24.dp))
         }

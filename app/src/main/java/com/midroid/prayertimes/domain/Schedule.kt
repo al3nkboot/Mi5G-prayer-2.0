@@ -4,8 +4,8 @@ import java.time.ZonedDateTime
 
 enum class AlertMode { OFF, SILENT, ADHAN }
 
-/** PRAYER = adhan/silent alert, REMINDER = n minutes before, SILENCE = auto-silent start, ADHKAR = morning (Fajr) / evening (Asr) adhkar reminder */
-enum class Kind { PRAYER, REMINDER, SILENCE, ADHKAR }
+/** PRAYER = adhan/silent alert, REMINDER = n minutes before, SILENCE = auto-silent start, ADHKAR = morning (Fajr) / evening (Asr) adhkar reminder, IMSAK = n minutes before imsak (Ramadan, anchored on Fajr), FASTING = evening-before voluntary-fast reminder (Isha + offset), FRIDAY = Friday daytime reminder */
+enum class Kind { PRAYER, REMINDER, SILENCE, ADHKAR, IMSAK, FASTING, FRIDAY }
 
 data class Alert(val prayer: Prayer, val at: ZonedDateTime, val kind: Kind, val requestCode: Int) {
     val reminder get() = kind == Kind.REMINDER
@@ -15,24 +15,55 @@ data class Alert(val prayer: Prayer, val at: ZonedDateTime, val kind: Kind, val 
 object Schedule {
     const val WINDOW_DAYS = 2
     /** request codes are 0 until MAX_CODES; the scheduler cancels all of them before re-arming. */
-    const val MAX_CODES = 3 * 40
+    const val MAX_CODES = 3 * 64
     /** auto-silent starts this long after the prayer time, so the adhan (which skips when the ringer is not normal) starts first */
     const val SILENCE_DELAY_MIN = 1L
 
-    fun code(dayOffset: Int, p: Prayer, kind: Kind) = dayOffset * 40 + kind.ordinal * 8 + p.ordinal
+    fun code(dayOffset: Int, p: Prayer, kind: Kind) = dayOffset * 64 + kind.ordinal * 8 + p.ordinal
 
     /**
      * @param silence true = arm auto-silent for the five prayers
      * @param adhkarAm minutes after Fajr for the morning adhkar reminder, null = off
      * @param adhkarPm minutes after Asr for the evening adhkar reminder, null = off
+     * @param ramadan true = arm the imsak reminder, but only on days whose Hijri month is Ramadan
+     * @param imsakOffsetMin imsak = Fajr minus this many minutes
+     * @param imsakReminderMin minutes before imsak, null/0 = off
+     * @param hijriAdjust the app's Hijri date adjustment (drives the fasting calendar)
+     * @param fastWhite/fastWeekly voluntary-fast reminder switches; both off = no FASTING alerts
+     * @param fastAfterIshaMin evening-before anchor (Isha + this), null = off
+     * @param fridayMinutes Friday reminder as minutes since midnight (e.g. 540 = 09:00), null = off
+     * @param sleepMinutes nightly sleep-adhkar reminder as minutes since midnight (e.g. 1320 = 22:00), null = off.
+     * Uses the existing [Kind.ADHKAR] with [Prayer.ISHA] as the carrier so the request-code scheme is unchanged
+     * (Fajr/Asr carriers stay 24/27 + dayOffset; sleep is dayOffset * 64 + 29).
      */
     fun upcoming(place: Place, now: ZonedDateTime, calc: CalcSettings, modes: List<AlertMode>, reminderMinutes: Int, days: Int = WINDOW_DAYS,
-                 silence: Boolean = false, adhkarAm: Int? = null, adhkarPm: Int? = null): List<Alert> {
+                 silence: Boolean = false, adhkarAm: Int? = null, adhkarPm: Int? = null,
+                 ramadan: Boolean = false, imsakOffsetMin: Int = Ramadan.DEFAULT_IMSAK_OFFSET_MIN, imsakReminderMin: Int? = null,
+                 hijriAdjust: Int = 0,
+                 fastWhite: Boolean = false, fastWeekly: Boolean = false, fastAfterIshaMin: Int? = null,
+                 fridayMinutes: Int? = null, sleepMinutes: Int? = null): List<Alert> {
         val local = now.withZoneSameInstant(place.zoneId)
         val out = mutableListOf<Alert>()
         fun add(p: Prayer, t: ZonedDateTime, k: Kind, off: Int) { if (t.isAfter(local)) out += Alert(p, t, k, code(off, p, k)) }
         for (off in 0..days) {
-            val d = PrayerEngine.day(place, local.toLocalDate().plusDays(off.toLong()), calc)
+            val date = local.toLocalDate().plusDays(off.toLong())
+            val d = PrayerEngine.day(place, date, calc)
+            if (ramadan && Hijri.of(date, hijriAdjust).month == Ramadan.RAMADAN_MONTH && (imsakReminderMin ?: 0) > 0) {
+                val imsak = Ramadan.imsak(d[Prayer.FAJR], imsakOffsetMin)
+                add(Prayer.FAJR, imsak.minusMinutes(imsakReminderMin!!.toLong()), Kind.IMSAK, off)
+            }
+            if (fastAfterIshaMin != null && (fastWhite || fastWeekly) &&
+                Fasting.shouldRemind(date, hijriAdjust, fastWhite, fastWeekly) != null) {
+                add(Prayer.ISHA, d[Prayer.ISHA].plusMinutes(fastAfterIshaMin.toLong()), Kind.FASTING, off)
+            }
+            if (fridayMinutes != null && date.dayOfWeek == java.time.DayOfWeek.FRIDAY) {
+                val at = java.time.ZonedDateTime.of(date, java.time.LocalTime.of(fridayMinutes / 60, fridayMinutes % 60), place.zoneId)
+                add(Prayer.DHUHR, at, Kind.FRIDAY, off)
+            }
+            if (sleepMinutes != null) {
+                val at = java.time.ZonedDateTime.of(date, java.time.LocalTime.of(sleepMinutes / 60, sleepMinutes % 60), place.zoneId)
+                add(Prayer.ISHA, at, Kind.ADHKAR, off)
+            }
             for (p in Prayer.entries) {
                 val t = d[p]
                 if (silence && p != Prayer.SUNRISE) add(p, t.plusMinutes(SILENCE_DELAY_MIN), Kind.SILENCE, off)

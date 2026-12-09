@@ -33,7 +33,14 @@ object Alarms {
         val am = ctx.getSystemService(AlarmManager::class.java)
         for (c in 0 until Schedule.MAX_CODES) pending(ctx, c, null, PendingIntent.FLAG_NO_CREATE)?.let { am.cancel(it); it.cancel() }
         val list = Schedule.upcoming(s.place, now, s.calc, s.alerts, s.reminderMinutes, silence = s.autoSilent,
-            adhkarAm = s.adhkarAmOffset.takeIf { s.adhkarAm }, adhkarPm = s.adhkarPmOffset.takeIf { s.adhkarPm })
+            adhkarAm = s.adhkarAmOffset.takeIf { s.adhkarAm }, adhkarPm = s.adhkarPmOffset.takeIf { s.adhkarPm },
+            ramadan = s.ramadanOn, imsakOffsetMin = s.imsakOffsetMin,
+            imsakReminderMin = s.imsakReminderMin.takeIf { it > 0 },
+            hijriAdjust = s.hijriAdjust,
+            fastWhite = s.fastWhite, fastWeekly = s.fastWeekly,
+            fastAfterIshaMin = s.fastAfterIshaMin.takeIf { s.fastWhite || s.fastWeekly },
+            fridayMinutes = s.fridayMinutes.takeIf { s.fridayOn },
+            sleepMinutes = s.sleepReminderMinutes.takeIf { s.sleepReminderOn })
         val exact = canExact(ctx)
         for (a in list) {
             val pi = pending(ctx, a.requestCode, a, PendingIntent.FLAG_UPDATE_CURRENT)!!

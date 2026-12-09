@@ -72,4 +72,30 @@ class ScheduleTest {
         assertEquals(list.size, list.map { it.requestCode }.toSet().size)
         assertTrue(list.all { it.requestCode in 0 until Schedule.MAX_CODES })
     }
+
+    @Test fun sleepReminderAtConfiguredClockTime() {
+        val now = ZonedDateTime.of(2026, 10, 16, 14, 0, 0, 0, z)
+        val list = Schedule.upcoming(p, now, s, List(6) { AlertMode.OFF }, 0, sleepMinutes = 1320)
+        assertTrue(list.isNotEmpty())
+        assertTrue(list.all { it.kind == Kind.ADHKAR && it.prayer == Prayer.ISHA })
+        assertEquals(ZonedDateTime.of(2026, 10, 16, 22, 0, 0, 0, z), list.first().at)
+        // one per day inside the rolling 2-day window (18 Oct 22:00 falls past now+2d)
+        assertEquals(listOf(16, 17), list.map { it.at.dayOfMonth })
+        assertEquals(list.size, list.map { it.requestCode }.toSet().size)
+        assertTrue(list.all { it.requestCode in 0 until Schedule.MAX_CODES })
+        // coexists with morning/evening without code collisions
+        val both = Schedule.upcoming(p, now, s, List(6) { AlertMode.OFF }, 0, adhkarAm = 30, adhkarPm = 30, sleepMinutes = 1320)
+        assertEquals(both.size, both.map { it.requestCode }.toSet().size)
+    }
+
+    @Test fun sleepReminderOffWhenNull() {
+        val now = ZonedDateTime.of(2026, 10, 16, 14, 0, 0, 0, z)
+        assertTrue(Schedule.upcoming(p, now, s, List(6) { AlertMode.OFF }, 0).none { it.kind == Kind.ADHKAR })
+        assertTrue(Schedule.upcoming(p, now, s, List(6) { AlertMode.OFF }, 0, sleepMinutes = null).none { it.kind == Kind.ADHKAR })
+        // past tonight's 22:00 -> first sleep reminder is tomorrow
+        val late = ZonedDateTime.of(2026, 10, 16, 23, 0, 0, 0, z)
+        val list = Schedule.upcoming(p, late, s, List(6) { AlertMode.OFF }, 0, sleepMinutes = 1320)
+        assertEquals(17, list.first().at.dayOfMonth)
+        assertEquals(ZonedDateTime.of(2026, 10, 17, 22, 0, 0, 0, z), list.first().at)
+    }
 }

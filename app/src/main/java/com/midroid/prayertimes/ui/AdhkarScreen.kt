@@ -85,10 +85,11 @@ fun AdhkarScreen(tab: Int, onTab: (Int) -> Unit, onBack: () -> Unit) {
             engine.speak(text, TextToSpeech.QUEUE_FLUSH, null, "dhikr")
         }
     }
-    val titles = listOf(R.string.morning, R.string.evening, R.string.adhkar_after, R.string.adhkar_waking)
+    val titles = listOf(R.string.morning, R.string.evening, R.string.adhkar_after, R.string.adhkar_waking, R.string.adhkar_sleep)
     val list = when (tab) {
         2 -> extra.after
         3 -> extra.waking
+        4 -> extra.sleep
         else -> all.filter { if (tab == 0) it.morning else it.evening }
     }.let { rows -> if (short) rows.filter { it.count < 10 } else rows }
     val headerCount = if (tab >= 2) 1 else 0
