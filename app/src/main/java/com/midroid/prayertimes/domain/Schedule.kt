@@ -25,7 +25,7 @@ object Schedule {
      * @param silence true = arm auto-silent for the five prayers
      * @param adhkarAm minutes after Fajr for the morning adhkar reminder, null = off
      * @param adhkarPm minutes after Asr for the evening adhkar reminder, null = off
-     * @param ramadan true = arm the imsak reminder (only meaningful during Ramadan; caller gates on Hijri month)
+     * @param ramadan true = arm the imsak reminder, but only on days whose Hijri month is Ramadan
      * @param imsakOffsetMin imsak = Fajr minus this many minutes
      * @param imsakReminderMin minutes before imsak, null/0 = off
      * @param hijriAdjust the app's Hijri date adjustment (drives the fasting calendar)
@@ -48,7 +48,7 @@ object Schedule {
         for (off in 0..days) {
             val date = local.toLocalDate().plusDays(off.toLong())
             val d = PrayerEngine.day(place, date, calc)
-            if (ramadan && (imsakReminderMin ?: 0) > 0) {
+            if (ramadan && Hijri.of(date, hijriAdjust).month == Ramadan.RAMADAN_MONTH && (imsakReminderMin ?: 0) > 0) {
                 val imsak = Ramadan.imsak(d[Prayer.FAJR], imsakOffsetMin)
                 add(Prayer.FAJR, imsak.minusMinutes(imsakReminderMin!!.toLong()), Kind.IMSAK, off)
             }

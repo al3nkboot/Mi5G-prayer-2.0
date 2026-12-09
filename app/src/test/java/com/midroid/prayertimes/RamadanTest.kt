@@ -2,6 +2,7 @@ package com.midroid.prayertimes
 
 import com.midroid.prayertimes.data.Cities
 import com.midroid.prayertimes.domain.CalcSettings
+import com.midroid.prayertimes.domain.Hijri
 import com.midroid.prayertimes.domain.HijriDay
 import com.midroid.prayertimes.domain.Kind
 import com.midroid.prayertimes.domain.Prayer
@@ -106,5 +107,28 @@ class RamadanTest {
             ramadan = true, imsakReminderMin = 0).none { it.kind == Kind.IMSAK })
         assertTrue(Schedule.upcoming(p, ramadanNoon, s, List(6) { com.midroid.prayertimes.domain.AlertMode.OFF }, 0,
             ramadan = true, imsakReminderMin = null).none { it.kind == Kind.IMSAK })
+    }
+
+    @Test fun imsakReminderArmedOnlyOnRamadanDays() {
+        val off = List(6) { com.midroid.prayertimes.domain.AlertMode.OFF }
+
+        // 18 Mar 2026 = 29 Ramadan 1447, so the window reaches 1 Shawwal (20 Mar 2026)
+        val lateRamadanNoon = ZonedDateTime.of(2026, 3, 18, 12, 0, 0, 0, z)
+        val imsak = Schedule.upcoming(p, lateRamadanNoon, s, off, 0,
+            ramadan = true, imsakOffsetMin = 10, imsakReminderMin = 15).filter { it.kind == Kind.IMSAK }
+        assertTrue(imsak.isNotEmpty())
+        assertTrue(imsak.all { Hijri.of(it.at.toLocalDate(), 0).month == Ramadan.RAMADAN_MONTH })
+        val shawwal = LocalDate.of(2026, 3, 20)
+        assertEquals(10, Hijri.of(shawwal, 0).month)
+        assertTrue(imsak.none { it.at.toLocalDate() == shawwal })
+
+        // 16 Feb 2026 = 28 Shaban 1447: the next morning is still Shaban, so nothing is armed before Ramadan
+        val beforeRamadanNoon = ZonedDateTime.of(2026, 2, 16, 12, 0, 0, 0, z)
+        val before = Schedule.upcoming(p, beforeRamadanNoon, s, off, 0,
+            ramadan = true, imsakOffsetMin = 10, imsakReminderMin = 15).filter { it.kind == Kind.IMSAK }
+        val ramadanStart = LocalDate.of(2026, 2, 18)
+        assertEquals(9, Hijri.of(ramadanStart, 0).month)
+        assertTrue(before.none { it.at.toLocalDate().isBefore(ramadanStart) })
+        assertTrue(before.any { it.at.toLocalDate() == ramadanStart })
     }
 }

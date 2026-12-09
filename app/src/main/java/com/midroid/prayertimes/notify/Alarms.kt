@@ -8,8 +8,6 @@ import android.os.Build
 import com.midroid.prayertimes.PrayerApp
 import com.midroid.prayertimes.data.AppSettings
 import com.midroid.prayertimes.domain.Alert
-import com.midroid.prayertimes.domain.Hijri
-import com.midroid.prayertimes.domain.Ramadan
 import com.midroid.prayertimes.domain.Schedule
 import java.time.ZonedDateTime
 
@@ -34,13 +32,9 @@ object Alarms {
                    now: ZonedDateTime = ZonedDateTime.now(PrayerApp.clock)): List<Alert> {
         val am = ctx.getSystemService(AlarmManager::class.java)
         for (c in 0 until Schedule.MAX_CODES) pending(ctx, c, null, PendingIntent.FLAG_NO_CREATE)?.let { am.cancel(it); it.cancel() }
-        val localDate = now.withZoneSameInstant(s.place.zoneId).toLocalDate()
-        val inRamadan = s.ramadanOn && (0..Schedule.WINDOW_DAYS).any {
-            Hijri.of(localDate.plusDays(it.toLong()), s.hijriAdjust).month == Ramadan.RAMADAN_MONTH
-        }
         val list = Schedule.upcoming(s.place, now, s.calc, s.alerts, s.reminderMinutes, silence = s.autoSilent,
             adhkarAm = s.adhkarAmOffset.takeIf { s.adhkarAm }, adhkarPm = s.adhkarPmOffset.takeIf { s.adhkarPm },
-            ramadan = inRamadan, imsakOffsetMin = s.imsakOffsetMin,
+            ramadan = s.ramadanOn, imsakOffsetMin = s.imsakOffsetMin,
             imsakReminderMin = s.imsakReminderMin.takeIf { it > 0 },
             hijriAdjust = s.hijriAdjust,
             fastWhite = s.fastWhite, fastWeekly = s.fastWeekly,
