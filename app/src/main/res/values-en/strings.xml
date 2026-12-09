@@ -238,4 +238,9 @@
     <string name="travel_note">Only works with the automatic location. On app open or alarm/widget refresh: if you moved more than 50 km, the city and times update and alerts are re-armed.</string>
     <string name="travel_updated_title">Prayer times updated for your new location</string>
     <string name="widget_small_desc">Next prayer only, with countdown</string>
+    <string name="adhkar_sleep">Sleep</string>
+    <string name="sleep_on">Sleep adhkar reminder</string>
+    <string name="sleep_time">Reminder time</string>
+    <string name="adhkar_sleep_notif">Time for the sleep adhkar</string>
+    <string name="adhkar_sleep_body">Read the sleep adhkar before sleeping</string>
 </resources>

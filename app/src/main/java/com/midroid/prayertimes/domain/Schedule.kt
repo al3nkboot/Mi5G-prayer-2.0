@@ -32,13 +32,16 @@ object Schedule {
      * @param fastWhite/fastWeekly voluntary-fast reminder switches; both off = no FASTING alerts
      * @param fastAfterIshaMin evening-before anchor (Isha + this), null = off
      * @param fridayMinutes Friday reminder as minutes since midnight (e.g. 540 = 09:00), null = off
+     * @param sleepMinutes nightly sleep-adhkar reminder as minutes since midnight (e.g. 1320 = 22:00), null = off.
+     * Uses the existing [Kind.ADHKAR] with [Prayer.ISHA] as the carrier so the request-code scheme is unchanged
+     * (Fajr/Asr carriers stay 24/27 + dayOffset; sleep is dayOffset * 64 + 29).
      */
     fun upcoming(place: Place, now: ZonedDateTime, calc: CalcSettings, modes: List<AlertMode>, reminderMinutes: Int, days: Int = WINDOW_DAYS,
                  silence: Boolean = false, adhkarAm: Int? = null, adhkarPm: Int? = null,
                  ramadan: Boolean = false, imsakOffsetMin: Int = Ramadan.DEFAULT_IMSAK_OFFSET_MIN, imsakReminderMin: Int? = null,
                  hijriAdjust: Int = 0,
                  fastWhite: Boolean = false, fastWeekly: Boolean = false, fastAfterIshaMin: Int? = null,
-                 fridayMinutes: Int? = null): List<Alert> {
+                 fridayMinutes: Int? = null, sleepMinutes: Int? = null): List<Alert> {
         val local = now.withZoneSameInstant(place.zoneId)
         val out = mutableListOf<Alert>()
         fun add(p: Prayer, t: ZonedDateTime, k: Kind, off: Int) { if (t.isAfter(local)) out += Alert(p, t, k, code(off, p, k)) }
@@ -56,6 +59,10 @@ object Schedule {
             if (fridayMinutes != null && date.dayOfWeek == java.time.DayOfWeek.FRIDAY) {
                 val at = java.time.ZonedDateTime.of(date, java.time.LocalTime.of(fridayMinutes / 60, fridayMinutes % 60), place.zoneId)
                 add(Prayer.DHUHR, at, Kind.FRIDAY, off)
+            }
+            if (sleepMinutes != null) {
+                val at = java.time.ZonedDateTime.of(date, java.time.LocalTime.of(sleepMinutes / 60, sleepMinutes % 60), place.zoneId)
+                add(Prayer.ISHA, at, Kind.ADHKAR, off)
             }
             for (p in Prayer.entries) {
                 val t = d[p]

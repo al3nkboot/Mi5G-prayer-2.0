@@ -238,4 +238,9 @@
     <string name="travel_note">يعمل فقط مع الموقع التلقائي. عند فتح التطبيق أو تحديث التنبيهات والأدوات: إذا ابتعدت أكثر من 50 كم حُدّثت المدينة والأوقات وأُعيد ضبط التنبيهات.</string>
     <string name="travel_updated_title">حُدّثت المواقيت لموقعك الجديد</string>
     <string name="widget_small_desc">الصلاة القادمة فقط مع العدّ التنازلي</string>
+    <string name="adhkar_sleep">النوم</string>
+    <string name="sleep_on">تذكير بأذكار النوم</string>
+    <string name="sleep_time">وقت التذكير</string>
+    <string name="adhkar_sleep_notif">حان وقت أذكار النوم</string>
+    <string name="adhkar_sleep_body">اقرأ أذكار النوم قبل نومك</string>
 </resources>

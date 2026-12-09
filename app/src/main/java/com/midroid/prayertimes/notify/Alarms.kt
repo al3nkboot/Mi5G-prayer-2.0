@@ -45,7 +45,8 @@ object Alarms {
             hijriAdjust = s.hijriAdjust,
             fastWhite = s.fastWhite, fastWeekly = s.fastWeekly,
             fastAfterIshaMin = s.fastAfterIshaMin.takeIf { s.fastWhite || s.fastWeekly },
-            fridayMinutes = s.fridayMinutes.takeIf { s.fridayOn })
+            fridayMinutes = s.fridayMinutes.takeIf { s.fridayOn },
+            sleepMinutes = s.sleepReminderMinutes.takeIf { s.sleepReminderOn })
         val exact = canExact(ctx)
         for (a in list) {
             val pi = pending(ctx, a.requestCode, a, PendingIntent.FLAG_UPDATE_CURRENT)!!

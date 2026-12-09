@@ -55,6 +55,10 @@ data class AppSettings(
     val fridayOn: Boolean = false,
     /** Friday reminder as minutes since midnight (default 09:00) */
     val fridayMinutes: Int = 9 * 60,
+    /** nightly sleep-adhkar reminder */
+    val sleepReminderOn: Boolean = false,
+    /** sleep reminder as minutes since midnight (default 22:00) */
+    val sleepReminderMinutes: Int = 22 * 60,
     /** travel mode: adopt a moved GPS location (> 50 km) on app open / refresh */
     val travelOn: Boolean = false,
 ) { companion object { val DEFAULT_ALERTS = listOf(AlertMode.ADHAN, AlertMode.OFF, AlertMode.ADHAN, AlertMode.ADHAN, AlertMode.ADHAN, AlertMode.ADHAN) } }
@@ -111,6 +115,7 @@ class SettingsRepo(context: Context) {
             fastWhite = sp.getBoolean("fast_white", false), fastWeekly = sp.getBoolean("fast_weekly", false),
             fastAfterIshaMin = sp.getInt("fast_isha_off", 30),
             fridayOn = sp.getBoolean("friday_on", false), fridayMinutes = sp.getInt("friday_min", 9 * 60),
+            sleepReminderOn = sp.getBoolean("sleep_on", false), sleepReminderMinutes = sp.getInt("sleep_min", 22 * 60),
             travelOn = sp.getBoolean("travel_on", false),
         )
     }
@@ -149,6 +154,7 @@ class SettingsRepo(context: Context) {
             putBoolean("ramadan_on", n.ramadanOn); putInt("imsak_off", n.imsakOffsetMin); putInt("imsak_rem", n.imsakReminderMin)
             putBoolean("fast_white", n.fastWhite); putBoolean("fast_weekly", n.fastWeekly); putInt("fast_isha_off", n.fastAfterIshaMin)
             putBoolean("friday_on", n.fridayOn); putInt("friday_min", n.fridayMinutes)
+            putBoolean("sleep_on", n.sleepReminderOn); putInt("sleep_min", n.sleepReminderMinutes)
             putBoolean("travel_on", n.travelOn)
         }.apply()
         if (n.place.id != com.midroid.prayertimes.domain.ManualCoords.ID) savePlace(n.place)

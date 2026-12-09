@@ -37,8 +37,11 @@ class AlarmReceiver : BroadcastReceiver() {
                 Notifier.post(ctx, 2200, Notifier.base(ctx, Notifier.CH_REMIND,
                     ctx.getString(R.string.imsak_reminder_title, s.imsakReminderMin), ctx.getString(R.string.imsak_reminder_body)))
             } else if (kind == Kind.ADHKAR) {
-                val tab = if (p == Prayer.FAJR) 0 else 1
-                Notifier.post(ctx, 2100 + tab, Notifier.base(ctx, Notifier.CH_REMIND, ctx.getString(if (tab == 0) R.string.adhkar_am_notif else R.string.adhkar_pm_notif), ctx.getString(R.string.app_name))
+                val tab = Notifier.adhkarTab(p)
+                val title = if (tab == 4) ctx.getString(R.string.adhkar_sleep_notif)
+                    else ctx.getString(if (tab == 0) R.string.adhkar_am_notif else R.string.adhkar_pm_notif)
+                val body = if (tab == 4) ctx.getString(R.string.adhkar_sleep_body) else ctx.getString(R.string.app_name)
+                Notifier.post(ctx, 2100 + tab, Notifier.base(ctx, Notifier.CH_REMIND, title, body)
                     .setContentIntent(Notifier.contentIntent(ctx, tab)))
             } else if (kind == Kind.FASTING) {
                 // the reminder fires the evening before: the fast day is tomorrow

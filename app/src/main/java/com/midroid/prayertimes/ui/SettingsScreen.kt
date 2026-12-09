@@ -81,6 +81,13 @@ fun SettingsScreen(s: AppSettings, perms: Perms, update: ((AppSettings) -> AppSe
             if (s.adhkarPm) Stepper(stringResource(R.string.after_asr), stringResource(R.string.minutes_fmt, s.adhkarPmOffset),
                 { update { it.copy(adhkarPmOffset = offs[(offs.indexOf(it.adhkarPmOffset) - 1).coerceIn(0, offs.size - 1)]) } },
                 { update { it.copy(adhkarPmOffset = offs[(offs.indexOf(it.adhkarPmOffset) + 1).coerceIn(0, offs.size - 1)]) } })
+            Toggle(stringResource(R.string.sleep_on), s.sleepReminderOn, "sleep_on") { v -> update { it.copy(sleepReminderOn = v) } }
+            if (s.sleepReminderOn) {
+                val h = s.sleepReminderMinutes / 60; val m = s.sleepReminderMinutes % 60
+                Stepper(stringResource(R.string.sleep_time), stringResource(R.string.friday_time_fmt, h, m),
+                    { update { st -> st.copy(sleepReminderMinutes = ((st.sleepReminderMinutes - 15).coerceAtLeast(0) / 5) * 5) } },
+                    { update { st -> st.copy(sleepReminderMinutes = ((st.sleepReminderMinutes + 15).coerceAtMost(23 * 60 + 55) / 5) * 5) } })
+            }
             HorizontalDivider(Modifier.padding(top = 12.dp))
             Section(stringResource(R.string.ramadan_title))
             Toggle(stringResource(R.string.ramadan_on), s.ramadanOn, "ramadan_on") { v -> update { it.copy(ramadanOn = v) } }

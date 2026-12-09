@@ -39,10 +39,23 @@ object Notifier {
         Prayer.FAJR -> R.string.fajr; Prayer.SUNRISE -> R.string.sunrise; Prayer.DHUHR -> if (friday) R.string.jumuah else R.string.dhuhr
         Prayer.ASR -> R.string.asr; Prayer.MAGHRIB -> R.string.maghrib; Prayer.ISHA -> R.string.isha })
 
-    /** @param adhkarTab null = home, 0 = morning, 1 = evening adhkar tab */
+    /** @param adhkarTab null = home, 0 = morning, 1 = evening, 4 = sleep adhkar tab */
     fun contentIntent(ctx: Context, adhkarTab: Int? = null): PendingIntent = PendingIntent.getActivity(ctx, 1 + (adhkarTab ?: -1),
         Intent(ctx, MainActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_SINGLE_TOP).apply { adhkarTab?.let { putExtra(MainActivity.EXTRA_ADHKAR_TAB, it) } },
         PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT)
+
+    /**
+     * Maps an ADHKAR alert's carrier prayer to its adhkar tab. Schedule arms morning/evening
+     * reminders on Fajr/Asr and the nightly sleep reminder on Isha (clock time, not prayer time),
+     * all under the existing Kind.ADHKAR so no new scheduler or request-code range is needed.
+     * Distinguishing by carrier prayer (not hour) keeps the branch correct even if the evening
+     * offset ever equals the sleep clock time.
+     */
+    fun adhkarTab(p: Prayer): Int = when (p) {
+        Prayer.FAJR -> 0
+        Prayer.ASR -> 1
+        else -> 4
+    }
 
     fun base(ctx: Context, channel: String, title: String, text: String) = NotificationCompat.Builder(ctx, channel)
         .setSmallIcon(R.drawable.ic_stat_prayer).setContentTitle(title).setContentText(text)
