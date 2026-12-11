@@ -36,6 +36,7 @@
 - **ودجت للشاشة الرئيسية:** بثلاثة أحجام، مع عدّاد تنازلي للصلاة القادمة.
 - **إحداثيات يدوية:** أدخل خط العرض والطول لموقعك بدقة.
 - **التاريخ الهجري** (أم القرى) مع تعديل ± يوم.
+- **تقويم المناسبات والسنن:** مناسبات السنة الهجرية بعدّاد تنازلي وتذكير قبلها، وبطاقة للمناسبة القادمة في الرئيسية.
 - **عربي وإنجليزي** مع وضع فاتح وداكن.
 - **المنطقة الزمنية:** مع الموقع التلقائي تُستخدم المنطقة الزمنية للجهاز وتتحدّث تلقائياً عند تغيّرها؛ المدن المختارة يدوياً تحتفظ بمنطقتها الزمنية.
 - **خصوصية تامة:** نسخة Play لا تطلب إذن الإنترنت؛ نسخة GitHub تتصل بالإنترنت فقط للتحقق من التحديثات، وتُحسب الأوقات على جهازك.
@@ -57,6 +58,12 @@
 - أداة صغيرة تُظهر الصلاة القادمة ووقتها والوقت المتبقي.
 - وضع السفر: تحديث المواقيت تلقائياً عند الانتقال أكثر من خمسين كيلومتراً.
 - تحديث من داخل التطبيق في نسخة GitHub، ونسخة المتجر بلا إنترنت.
+
+## الجديد في 2.3.0
+
+- **تقويم المناسبات والسنن:** المناسبات الهجرية القادمة لسنة كاملة، من رأس السنة وعاشوراء إلى رمضان وليالي القدر والعيدين وعشر ذي الحجة وعرفة وأيام التشريق، بالتاريخين الهجري والميلادي وعدّاد «بعد كم يوم»، وشارة للمناسبات المستحب صيامها.
+- **بطاقة المناسبة القادمة** في الرئيسية تفتح التقويم.
+- **تذكير قبل المناسبة** مساء اليوم السابق، مع تذكير صباحي اختياري، وكل التواريخ تتبع تعديلك الهجري ± يوم.
 
 ## التثبيت
 
@@ -92,6 +99,7 @@
 - Morning and evening adhkar from Hisn al-Muslim with counters and reminders.
 - Manual latitude/longitude entry.
 - Qibla compass, Hijri date (Umm al-Qura, ±day adjustment), and a responsive home-screen widget.
+- Hijri occasions & sunnah calendar with countdown, advance reminders, and a next-occasion home card.
 - Arabic (RTL) and English, light and dark themes.
 
 ### What's new in 2.0
@@ -102,6 +110,10 @@ Prayer strip, Islamic midnight and the last third of the night, a day/night line
 ### What's new in 2.2.0
 
 A full-month schedule with the Hijri date and an image share, Ramadan mode with suhoor/iftar and an imsak reminder, fasting and Friday reminders, sleep adhkar plus the complete after-prayer set from Hisn al-Muslim with item numbers, a small next-prayer widget, a travel mode that refreshes times after a 50 km move, and an in-app update check in the GitHub flavour only.
+
+### What's new in 2.3.0
+
+A Hijri occasions & sunnah calendar: the coming year's occasions from the Hijri New Year and Ashura through Ramadan, the odd nights of Laylat al-Qadr, both Eids, the ten of Dhul-Hijjah, Arafah and Tashreeq, each with Hijri and Gregorian dates, a days-remaining countdown and a fasting-recommended badge. A next-occasion card on the home screen opens the calendar, and an evening-before reminder (plus an optional morning one) follows your Hijri ±day adjustment.
 
 **Download:** [latest APK](https://github.com/al3nkboot/Mi5G-prayer-2.0/releases/latest). Android 8.0+.
 

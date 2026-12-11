@@ -52,6 +52,32 @@ class AlarmReceiver : BroadcastReceiver() {
                     else -> ctx.getString(R.string.fasting_thu_body)
                 }
                 Notifier.post(ctx, 2400, Notifier.base(ctx, Notifier.CH_REMIND, ctx.getString(R.string.fasting_notif_title), body))
+            } else if (kind == Kind.OCCASION) {
+                // evening-before reminder is armed on the Isha carrier, on-the-day on Fajr
+                val fireDate = Instant.ofEpochMilli(at).atZone(s.place.zoneId).toLocalDate()
+                val eve = p == Prayer.ISHA
+                val list = com.midroid.prayertimes.domain.Occasions.startingOn(
+                    if (eve) fireDate.plusDays(1) else fireDate, s.hijriAdjust)
+                if (list.isNotEmpty()) {
+                    val names = list.joinToString("، ") { ctx.getString(com.midroid.prayertimes.ui.occasionNameRes(it.id)) }
+                    val titleRes = when {
+                        !eve -> R.string.occasion_notif_day_title
+                        com.midroid.prayertimes.domain.Occasions.isTonight(
+                            com.midroid.prayertimes.domain.Hijri.at(
+                                s.place,
+                                java.time.ZonedDateTime.now(com.midroid.prayertimes.PrayerApp.clock),
+                                s.calc,
+                                s.hijriAdjust,
+                            ),
+                            list.first(),
+                        ) -> R.string.occasion_notif_tonight_title
+                        else -> R.string.occasion_notif_eve_title
+                    }
+                    val title = ctx.getString(titleRes, names)
+                    val body = list.joinToString("، ") { ctx.getString(com.midroid.prayertimes.ui.occasionNoteRes(it.id)) }
+                    Notifier.post(ctx, 2600, Notifier.base(ctx, Notifier.CH_REMIND, title, body)
+                        .setContentIntent(Notifier.occasionsIntent(ctx)))
+                }
             } else if (kind == Kind.FRIDAY) {
                 Notifier.post(ctx, 2500, Notifier.base(ctx, Notifier.CH_REMIND, ctx.getString(R.string.friday_notif_title), ctx.getString(R.string.friday_notif_body)))
             } else when (mode) {

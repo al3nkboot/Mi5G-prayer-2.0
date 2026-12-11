@@ -61,6 +61,10 @@ data class AppSettings(
     val sleepReminderMinutes: Int = 22 * 60,
     /** travel mode: adopt a moved GPS location (> 50 km) on app open / refresh */
     val travelOn: Boolean = false,
+    /** Hijri occasions: remind on the evening before each occasion starts (about 14 a year) */
+    val occasionsOn: Boolean = true,
+    /** also remind on the morning of the occasion itself */
+    val occasionsDayOn: Boolean = false,
 ) { companion object { val DEFAULT_ALERTS = listOf(AlertMode.ADHAN, AlertMode.OFF, AlertMode.ADHAN, AlertMode.ADHAN, AlertMode.ADHAN, AlertMode.ADHAN) } }
 
 class SettingsRepo(context: Context) {
@@ -117,6 +121,7 @@ class SettingsRepo(context: Context) {
             fridayOn = sp.getBoolean("friday_on", false), fridayMinutes = sp.getInt("friday_min", 9 * 60),
             sleepReminderOn = sp.getBoolean("sleep_on", false), sleepReminderMinutes = sp.getInt("sleep_min", 22 * 60),
             travelOn = sp.getBoolean("travel_on", false),
+            occasionsOn = sp.getBoolean("occasions_on", true), occasionsDayOn = sp.getBoolean("occasions_day_on", false),
         )
     }
 
@@ -156,6 +161,7 @@ class SettingsRepo(context: Context) {
             putBoolean("friday_on", n.fridayOn); putInt("friday_min", n.fridayMinutes)
             putBoolean("sleep_on", n.sleepReminderOn); putInt("sleep_min", n.sleepReminderMinutes)
             putBoolean("travel_on", n.travelOn)
+            putBoolean("occasions_on", n.occasionsOn); putBoolean("occasions_day_on", n.occasionsDayOn)
         }.apply()
         if (n.place.id != com.midroid.prayertimes.domain.ManualCoords.ID) savePlace(n.place)
         _state.value = n

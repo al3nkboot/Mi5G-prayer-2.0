@@ -64,6 +64,7 @@ fun HomeScreen(
     onTasbih: () -> Unit = {},
     onZakat: () -> Unit = {},
     onMonthly: () -> Unit = {},
+    onOccasions: () -> Unit = {},
 ) {
     val st = remember(s, now.withSecond(0).withNano(0)) { PrayerEngine.now(s.place, now, s.calc) }
     val night = remember(s, now.withSecond(0).withNano(0)) { Night.around(s.place, now, s.calc) }
@@ -106,6 +107,8 @@ fun HomeScreen(
         Spacer(Modifier.height(10.dp))
         RoutineCard(phase)
         Spacer(Modifier.height(10.dp))
+        NextOccasionCard(s, local.toLocalDate(), ar, onOccasions)
+        Spacer(Modifier.height(10.dp))
         Text(stringResource(R.string.tools), style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold)
         Spacer(Modifier.height(8.dp))
         Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -118,7 +121,10 @@ fun HomeScreen(
             ToolCard(stringResource(R.string.zakat), onZakat, Modifier.weight(1f).testTag("zakat"))
         }
         Spacer(Modifier.height(8.dp))
-        ToolCard(stringResource(R.string.monthly_title), onMonthly, Modifier.fillMaxWidth().testTag("monthly"))
+        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            ToolCard(stringResource(R.string.monthly_title), onMonthly, Modifier.weight(1f).testTag("monthly"))
+            ToolCard(stringResource(R.string.occasions_title), onOccasions, Modifier.weight(1f).testTag("occasions"))
+        }
         Spacer(Modifier.height(12.dp))
         Prayer.entries.forEach { p -> if (gold) GoldPrayerRow(p, st, ar, remaining) else PrayerRow(p, st, ar) }
         Spacer(Modifier.height(6.dp))
@@ -284,6 +290,29 @@ private fun GoldPrayerRow(p: Prayer, st: NowState, ar: Boolean, remaining: Durat
                 else if (isCurrent) Text(stringResource(R.string.now_label), style = MaterialTheme.typography.labelMedium, color = GoldAccent)
             }
             Text(formatTime(st.day[p], ar), style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold, color = Color.White)
+        }
+    }
+}
+
+/** Next Hijri occasion with its countdown; tapping opens the occasions calendar. */
+@Composable
+private fun NextOccasionCard(s: AppSettings, today: java.time.LocalDate, ar: Boolean, onClick: () -> Unit) {
+    val o = remember(today, s.hijriAdjust) { com.midroid.prayertimes.domain.Occasions.next(today, s.hijriAdjust) }
+    Card(Modifier.fillMaxWidth().clickable(onClick = onClick).testTag("next_occasion")) {
+        Row(Modifier.padding(14.dp), verticalAlignment = Alignment.CenterVertically) {
+            Column(Modifier.weight(1f)) {
+                Text(stringResource(R.string.occasion_next), style = MaterialTheme.typography.labelLarge,
+                    color = MaterialTheme.colorScheme.secondary)
+                Text(stringResource(occasionNameRes(o.id)), style = MaterialTheme.typography.titleMedium,
+                    fontWeight = FontWeight.Bold, modifier = Modifier.padding(top = 2.dp))
+                Text(Hijri.format(Hijri.of(o.start, s.hijriAdjust), ar) + " · " + formatGregorian(o.start, ar),
+                    style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            }
+            Text(occasionCountdown(o, today), style = MaterialTheme.typography.labelLarge,
+                color = MaterialTheme.colorScheme.onSecondaryContainer,
+                modifier = Modifier.clip(RoundedCornerShape(8.dp))
+                    .background(MaterialTheme.colorScheme.secondaryContainer)
+                    .padding(horizontal = 8.dp, vertical = 2.dp).testTag("next_occasion_countdown"))
         }
     }
 }
