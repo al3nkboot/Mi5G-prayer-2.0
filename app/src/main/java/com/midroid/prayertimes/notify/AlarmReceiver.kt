@@ -60,7 +60,20 @@ class AlarmReceiver : BroadcastReceiver() {
                     if (eve) fireDate.plusDays(1) else fireDate, s.hijriAdjust)
                 if (list.isNotEmpty()) {
                     val names = list.joinToString("، ") { ctx.getString(com.midroid.prayertimes.ui.occasionNameRes(it.id)) }
-                    val title = ctx.getString(if (eve) R.string.occasion_notif_eve_title else R.string.occasion_notif_day_title, names)
+                    val titleRes = when {
+                        !eve -> R.string.occasion_notif_day_title
+                        com.midroid.prayertimes.domain.Occasions.isTonight(
+                            com.midroid.prayertimes.domain.Hijri.at(
+                                s.place,
+                                java.time.ZonedDateTime.now(com.midroid.prayertimes.PrayerApp.clock),
+                                s.calc,
+                                s.hijriAdjust,
+                            ),
+                            list.first(),
+                        ) -> R.string.occasion_notif_tonight_title
+                        else -> R.string.occasion_notif_eve_title
+                    }
+                    val title = ctx.getString(titleRes, names)
                     val body = list.joinToString("، ") { ctx.getString(com.midroid.prayertimes.ui.occasionNoteRes(it.id)) }
                     Notifier.post(ctx, 2600, Notifier.base(ctx, Notifier.CH_REMIND, title, body)
                         .setContentIntent(Notifier.occasionsIntent(ctx)))

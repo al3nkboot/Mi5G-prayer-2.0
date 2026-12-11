@@ -68,6 +68,10 @@ object Occasions {
     /** The soonest occasion that has not ended yet (an ongoing period counts as next). */
     fun next(today: LocalDate, hijriAdjust: Int): Occasion = upcoming(today, hijriAdjust).first()
 
+    /** True when the app's current Hijri day (Maghrib-based) is the first day of [o]. */
+    fun isTonight(hijriNow: HijriDay, o: Occasion): Boolean =
+        hijriNow.year == o.hijriYear && hijriNow.month == o.id.month && hijriNow.day == o.id.dayStart
+
     /** Occasions whose first day is exactly [date] — drives the day-before / on-the-day reminders. */
     fun startingOn(date: LocalDate, hijriAdjust: Int): List<Occasion> {
         val h = Hijri.of(date, hijriAdjust)

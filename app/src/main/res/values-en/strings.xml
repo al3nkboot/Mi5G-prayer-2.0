@@ -254,6 +254,7 @@
     <string name="occasions_remind_eve">Remind the evening before</string>
     <string name="occasions_remind_day">Also remind on the morning</string>
     <string name="occasions_remind_note">One reminder before each occasion, about fourteen a year.</string>
+    <string name="occasion_notif_tonight_title">Tonight: %1$s</string>
     <string name="occasion_notif_eve_title">Tomorrow: %1$s</string>
     <string name="occasion_notif_day_title">Today: %1$s</string>
     <string name="occ_new_year">Hijri New Year</string>

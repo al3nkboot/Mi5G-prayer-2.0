@@ -4,6 +4,7 @@ import com.midroid.prayertimes.data.Cities
 import com.midroid.prayertimes.domain.AlertMode
 import com.midroid.prayertimes.domain.CalcSettings
 import com.midroid.prayertimes.domain.Hijri
+import com.midroid.prayertimes.domain.HijriDay
 import com.midroid.prayertimes.domain.Kind
 import com.midroid.prayertimes.domain.OccasionId
 import com.midroid.prayertimes.domain.Occasions
@@ -77,6 +78,16 @@ class OccasionsTest {
         assertTrue(Occasions.startingOn(LocalDate.of(2026, 5, 25), 0).isEmpty())
         // with +1 adjustment the same occasions start a Gregorian day earlier
         assertEquals(listOf(OccasionId.ARAFAH), Occasions.startingOn(LocalDate.of(2026, 5, 25), 1).map { it.id })
+    }
+
+    @Test fun isTonightTrueOnOccasionStart() {
+        val o = Occasions.occurrence(OccasionId.ARAFAH, 1447, 0)
+        assertTrue(Occasions.isTonight(HijriDay(9, 12, 1447), o))
+    }
+
+    @Test fun isTonightFalseOnGregorianPreviousDay() {
+        val o = Occasions.occurrence(OccasionId.ARAFAH, 1447, 0)
+        assertFalse(Occasions.isTonight(Hijri.of(o.start.minusDays(1), 0), o))
     }
 
     @Test fun scheduleArmsEveAndDayReminders() {

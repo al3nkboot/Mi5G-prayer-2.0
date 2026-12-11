@@ -254,6 +254,7 @@
     <string name="occasions_remind_eve">تذكير مساء اليوم السابق</string>
     <string name="occasions_remind_day">تذكير صباح المناسبة أيضاً</string>
     <string name="occasions_remind_note">تنبيه واحد قبل كل مناسبة، نحو أربعة عشر تنبيهاً في السنة.</string>
+    <string name="occasion_notif_tonight_title">الليلة: %1$s</string>
     <string name="occasion_notif_eve_title">غداً: %1$s</string>
     <string name="occasion_notif_day_title">اليوم: %1$s</string>
     <string name="occ_new_year">رأس السنة الهجرية</string>
