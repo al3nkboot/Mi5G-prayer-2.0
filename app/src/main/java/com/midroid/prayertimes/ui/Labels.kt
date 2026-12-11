@@ -49,3 +49,46 @@ fun formatGregorian(d: LocalDate, arabic: Boolean): String {
     val mon = d.month.getDisplayName(TextStyle.FULL, loc)
     return "$dow، ${d.dayOfMonth} $mon ${d.year}".let { if (arabic) it else it.replace("،", ",") }
 }
+
+fun occasionNameRes(id: com.midroid.prayertimes.domain.OccasionId): Int = when (id) {
+    com.midroid.prayertimes.domain.OccasionId.NEW_YEAR -> R.string.occ_new_year
+    com.midroid.prayertimes.domain.OccasionId.TASUA -> R.string.occ_tasua
+    com.midroid.prayertimes.domain.OccasionId.ASHURA -> R.string.occ_ashura
+    com.midroid.prayertimes.domain.OccasionId.MAWLID -> R.string.occ_mawlid
+    com.midroid.prayertimes.domain.OccasionId.ISRA_MIRAJ -> R.string.occ_isra_miraj
+    com.midroid.prayertimes.domain.OccasionId.MID_SHABAN -> R.string.occ_mid_shaban
+    com.midroid.prayertimes.domain.OccasionId.RAMADAN_START -> R.string.occ_ramadan_start
+    com.midroid.prayertimes.domain.OccasionId.LAYLAT_QADR -> R.string.occ_laylat_qadr
+    com.midroid.prayertimes.domain.OccasionId.EID_FITR -> R.string.occ_eid_fitr
+    com.midroid.prayertimes.domain.OccasionId.SHAWWAL_SIX -> R.string.occ_shawwal_six
+    com.midroid.prayertimes.domain.OccasionId.DHUL_HIJJAH_TEN -> R.string.occ_dhul_hijjah_ten
+    com.midroid.prayertimes.domain.OccasionId.ARAFAH -> R.string.occ_arafah
+    com.midroid.prayertimes.domain.OccasionId.EID_ADHA -> R.string.occ_eid_adha
+    com.midroid.prayertimes.domain.OccasionId.TASHREEQ -> R.string.occ_tashreeq
+}
+
+fun occasionNoteRes(id: com.midroid.prayertimes.domain.OccasionId): Int = when (id) {
+    com.midroid.prayertimes.domain.OccasionId.NEW_YEAR -> R.string.occ_new_year_note
+    com.midroid.prayertimes.domain.OccasionId.TASUA -> R.string.occ_tasua_note
+    com.midroid.prayertimes.domain.OccasionId.ASHURA -> R.string.occ_ashura_note
+    com.midroid.prayertimes.domain.OccasionId.MAWLID -> R.string.occ_mawlid_note
+    com.midroid.prayertimes.domain.OccasionId.ISRA_MIRAJ -> R.string.occ_isra_miraj_note
+    com.midroid.prayertimes.domain.OccasionId.MID_SHABAN -> R.string.occ_mid_shaban_note
+    com.midroid.prayertimes.domain.OccasionId.RAMADAN_START -> R.string.occ_ramadan_start_note
+    com.midroid.prayertimes.domain.OccasionId.LAYLAT_QADR -> R.string.occ_laylat_qadr_note
+    com.midroid.prayertimes.domain.OccasionId.EID_FITR -> R.string.occ_eid_fitr_note
+    com.midroid.prayertimes.domain.OccasionId.SHAWWAL_SIX -> R.string.occ_shawwal_six_note
+    com.midroid.prayertimes.domain.OccasionId.DHUL_HIJJAH_TEN -> R.string.occ_dhul_hijjah_ten_note
+    com.midroid.prayertimes.domain.OccasionId.ARAFAH -> R.string.occ_arafah_note
+    com.midroid.prayertimes.domain.OccasionId.EID_ADHA -> R.string.occ_eid_adha_note
+    com.midroid.prayertimes.domain.OccasionId.TASHREEQ -> R.string.occ_tashreeq_note
+}
+
+/** "Today / Tomorrow / In N days / Ongoing now" for an occasion relative to [today]. */
+@Composable
+fun occasionCountdown(o: com.midroid.prayertimes.domain.Occasion, today: LocalDate): String = when {
+    o.isOngoing(today) && o.period -> stringResource(R.string.occasion_ongoing)
+    o.daysUntil(today) == 0L -> stringResource(R.string.occasion_today)
+    o.daysUntil(today) == 1L -> stringResource(R.string.occasion_tomorrow)
+    else -> stringResource(R.string.occasion_in_days, o.daysUntil(today).toInt())
+}

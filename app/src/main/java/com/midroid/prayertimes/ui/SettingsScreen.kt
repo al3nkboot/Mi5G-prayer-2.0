@@ -125,6 +125,11 @@ fun SettingsScreen(s: AppSettings, perms: Perms, update: ((AppSettings) -> AppSe
                     { update { st -> st.copy(fridayMinutes = ((st.fridayMinutes + 15).coerceAtMost(23 * 60 + 55) / 5) * 5) } })
             }
             HorizontalDivider(Modifier.padding(top = 12.dp))
+            Section(stringResource(R.string.occasions_title))
+            Toggle(stringResource(R.string.occasions_remind_eve), s.occasionsOn, "occasions_on") { v -> update { it.copy(occasionsOn = v) } }
+            if (s.occasionsOn) Toggle(stringResource(R.string.occasions_remind_day), s.occasionsDayOn, "occasions_day_on") { v -> update { it.copy(occasionsDayOn = v) } }
+            Text(stringResource(R.string.occasions_remind_note), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            HorizontalDivider(Modifier.padding(top = 12.dp))
             Section(stringResource(R.string.travel_title))
             Toggle(stringResource(R.string.travel_on), s.travelOn, "travel_on") { v -> update { it.copy(travelOn = v) } }
             Text(stringResource(R.string.travel_note), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)

@@ -40,13 +40,17 @@ import com.midroid.prayertimes.update.UpdateInfo
 import kotlinx.coroutines.delay
 import java.time.ZonedDateTime
 
-enum class Screen { HOME, CITY, SETTINGS, EXACT, QIBLA, ABOUT, ADHKAR, TASBIH, ZAKAT, MANUAL, MONTHLY }
+enum class Screen { HOME, CITY, SETTINGS, EXACT, QIBLA, ABOUT, ADHKAR, TASBIH, ZAKAT, MANUAL, MONTHLY, OCCASIONS }
 
 class MainActivity : AppCompatActivity() {
     /** adhkar tab requested by a reminder notification, consumed by the composition */
     private val openTab = mutableStateOf<Int?>(null)
+    private val openOccasions = mutableStateOf(false)
     override fun onNewIntent(intent: Intent) { super.onNewIntent(intent); setIntent(intent); readTab(intent) }
-    private fun readTab(i: Intent?) { i?.getIntExtra(EXTRA_ADHKAR_TAB, -1)?.takeIf { it >= 0 }?.let { openTab.value = it; i.removeExtra(EXTRA_ADHKAR_TAB) } }
+    private fun readTab(i: Intent?) {
+        i?.getIntExtra(EXTRA_ADHKAR_TAB, -1)?.takeIf { it >= 0 }?.let { openTab.value = it; i.removeExtra(EXTRA_ADHKAR_TAB) }
+        if (i?.getBooleanExtra(EXTRA_OCCASIONS, false) == true) { openOccasions.value = true; i.removeExtra(EXTRA_OCCASIONS) }
+    }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -59,6 +63,7 @@ class MainActivity : AppCompatActivity() {
             var screen by rememberSaveable { mutableStateOf(Screen.HOME) }
             var adhkarTab by rememberSaveable { mutableStateOf(0) }
             LaunchedEffect(openTab.value) { openTab.value?.let { adhkarTab = it; screen = Screen.ADHKAR; openTab.value = null } }
+            LaunchedEffect(openOccasions.value) { if (openOccasions.value) { screen = Screen.OCCASIONS; openOccasions.value = false } }
             var now by remember { mutableStateOf(ZonedDateTime.now(PrayerApp.clock)) }
             LaunchedEffect(Unit) {
                 while (ticking) { now = ZonedDateTime.now(PrayerApp.clock); delay(1000L - System.currentTimeMillis() % 1000L) }
@@ -98,8 +103,10 @@ class MainActivity : AppCompatActivity() {
                     when (screen) {
                         Screen.HOME -> HomeScreen(s, now, perms, onCity = { screen = Screen.CITY }, onSettings = { screen = Screen.SETTINGS },
                             onExact = openExact, onGrantNotif = askNotif, onQibla = { screen = Screen.QIBLA }, onAdhkar = { screen = Screen.ADHKAR },
-                            onTasbih = { screen = Screen.TASBIH }, onZakat = { screen = Screen.ZAKAT }, onMonthly = { screen = Screen.MONTHLY })
+                            onTasbih = { screen = Screen.TASBIH }, onZakat = { screen = Screen.ZAKAT }, onMonthly = { screen = Screen.MONTHLY },
+                            onOccasions = { screen = Screen.OCCASIONS })
                         Screen.MONTHLY -> com.midroid.prayertimes.ui.MonthScreen(s) { screen = Screen.HOME }
+                        Screen.OCCASIONS -> com.midroid.prayertimes.ui.OccasionsScreen(s, repo::update) { screen = Screen.HOME }
                         Screen.TASBIH -> com.midroid.prayertimes.ui.TasbihScreen { screen = Screen.HOME }
                         Screen.ZAKAT -> com.midroid.prayertimes.ui.ZakatScreen { screen = Screen.HOME }
                         Screen.SETTINGS -> SettingsScreen(s, perms, repo::update, onExact = { screen = Screen.EXACT }, onGrantNotif = askNotif, onAbout = { screen = Screen.ABOUT }, onDnd = openDnd) { screen = Screen.HOME }
@@ -125,6 +132,7 @@ class MainActivity : AppCompatActivity() {
         /** disabled in screenshot tests to keep the composition idle */ @Volatile var ticking = true
         @Volatile var askOnStart = true
         const val EXTRA_ADHKAR_TAB = "adhkar_tab"
+        const val EXTRA_OCCASIONS = "occasions"
     }
 }
 

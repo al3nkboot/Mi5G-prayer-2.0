@@ -44,6 +44,12 @@ object Notifier {
         Intent(ctx, MainActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_SINGLE_TOP).apply { adhkarTab?.let { putExtra(MainActivity.EXTRA_ADHKAR_TAB, it) } },
         PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT)
 
+    /** Opens the occasions calendar from an occasion reminder. */
+    fun occasionsIntent(ctx: Context): PendingIntent = PendingIntent.getActivity(ctx, 7,
+        Intent(ctx, MainActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_SINGLE_TOP)
+            .putExtra(MainActivity.EXTRA_OCCASIONS, true),
+        PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT)
+
     /**
      * Maps an ADHKAR alert's carrier prayer to its adhkar tab. Schedule arms morning/evening
      * reminders on Fajr/Asr and the nightly sleep reminder on Isha (clock time, not prayer time),

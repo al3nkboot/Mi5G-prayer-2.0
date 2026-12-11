@@ -1,7 +1,7 @@
 {
-  "versionCode": 24,
-  "versionName": "2.2.0",
+  "versionCode": 25,
+  "versionName": "2.3.0",
   "apk": "https://github.com/al3nkboot/Mi5G-prayer-2.0/releases/latest/download/Mi5G-Prayer.apk",
-  "notes_ar": "إصلاحات وتحسينات.",
-  "notes_en": "Fixes and improvements."
+  "notes_ar": "تقويم المناسبات والسنن الهجرية مع عدّاد تنازلي وتذكير قبل المناسبة، وبطاقة المناسبة القادمة في الرئيسية.",
+  "notes_en": "Hijri occasions & sunnah calendar with countdown and advance reminders, plus a next-occasion home card."
 }
