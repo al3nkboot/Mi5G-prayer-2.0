@@ -32,9 +32,7 @@ const val ADHAN_URL = "https://www.youtube.com/watch?v=rp1FyMSxehE"
 const val CHANNEL_URL = "https://www.youtube.com/channel/UCox8SYPdFsv-ClZoyzIJR1w"
 const val PAYPAL_URL = "https://paypal.me/Midroid5G"
 const val DEVELOPER_X_URL = "https://x.com/midroid5G"
-/** TODO before Play submission: replace with the hosted (e.g. GitHub Pages) privacy-policy URL.
- *  Until then this points at the public policy in the repo (docs/privacy-policy.md). */
-const val PRIVACY_POLICY_URL = "https://github.com/al3nkboot/Mi5G-prayer-2.0/blob/main/docs/privacy-policy.md"
+const val PRIVACY_POLICY_URL = "https://al3nkboot.github.io/Mi5G-prayer-2.0/privacy-policy.html"
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
