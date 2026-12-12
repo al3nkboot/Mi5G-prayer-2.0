@@ -15,13 +15,13 @@ val releaseProps: Properties? = loadProps("../prayer-times-release-keystore/sign
 
 android {
     namespace = "com.midroid.prayertimes"
-    compileSdk = 35
+    compileSdk = 36
     defaultConfig {
         applicationId = "com.midroid.prayertimes"
         minSdk = 26
-        targetSdk = 35
-        versionCode = 25
-        versionName = "2.3.0"
+        targetSdk = 36
+        versionCode = 26
+        versionName = "2.4.0"
     }
     flavorDimensions += "store"
     productFlavors {

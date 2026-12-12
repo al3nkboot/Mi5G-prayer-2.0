@@ -30,7 +30,7 @@ import com.midroid.prayertimes.domain.Prayer
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun SettingsScreen(s: AppSettings, perms: Perms, update: ((AppSettings) -> AppSettings) -> Unit, onExact: () -> Unit, onGrantNotif: () -> Unit, onAbout: () -> Unit = {}, onDnd: () -> Unit = {}, onBack: () -> Unit) {
+fun SettingsScreen(s: AppSettings, perms: Perms, update: ((AppSettings) -> AppSettings) -> Unit, onExact: () -> Unit, onGrantNotif: () -> Unit, onAbout: () -> Unit = {}, onDnd: () -> Unit = {}, onReliability: () -> Unit = {}, onBack: () -> Unit) {
     Scaffold(topBar = {
         TopAppBar(title = { Text(stringResource(R.string.settings)) },
             navigationIcon = { IconButton(onClick = onBack) { Icon(Icons.AutoMirrored.Filled.ArrowBack, stringResource(R.string.back)) } })
@@ -39,6 +39,7 @@ fun SettingsScreen(s: AppSettings, perms: Perms, update: ((AppSettings) -> AppSe
             Section(stringResource(R.string.notifications))
             if (!perms.notifications) NoticeCard(stringResource(R.string.notif_perm_off), stringResource(R.string.grant), onGrantNotif)
             else if (!perms.exact) NoticeCard(stringResource(R.string.exact_off), stringResource(R.string.fix), onExact)
+            OutlinedButton(onClick = onReliability, modifier = Modifier.fillMaxWidth().padding(top = 8.dp).testTag("reliability")) { Text(stringResource(R.string.reliability_entry)) }
             Prayer.entries.forEach { p ->
                 Row(Modifier.fillMaxWidth().padding(vertical = 4.dp), verticalAlignment = Alignment.CenterVertically) {
                     Text(prayerName(p), Modifier.weight(1f), style = MaterialTheme.typography.bodyLarge)

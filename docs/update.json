@@ -1,7 +1,7 @@
 {
-  "versionCode": 25,
-  "versionName": "2.3.0",
+  "versionCode": 26,
+  "versionName": "2.4.0",
   "apk": "https://github.com/al3nkboot/Mi5G-prayer-2.0/releases/latest/download/Mi5G-Prayer.apk",
-  "notes_ar": "تقويم المناسبات والسنن الهجرية مع عدّاد تنازلي وتذكير قبل المناسبة، وبطاقة المناسبة القادمة في الرئيسية.",
-  "notes_en": "Hijri occasions & sunnah calendar with countdown and advance reminders, plus a next-occasion home card."
+  "notes_ar": "مساعد موثوقية الأذان: فحص المنبّهات والإشعارات والبطارية مع إرشادات حسب جهازك، وتجربة صوت الأذان، وقائمة بآخر التنبيهات.",
+  "notes_en": "Adhan reliability assistant: exact-alarm, notification and battery checks with per-device guidance, an adhan test button, and a recent-notification log."
 }

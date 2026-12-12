@@ -27,10 +27,12 @@ class AdhanService : Service() {
         if (intent?.action == ACTION_STOP) { stopAll(); return START_NOT_STICKY }
         Notifier.channels(this)
         val stop = PendingIntent.getService(this, 1, Intent(this, AdhanService::class.java).setAction(ACTION_STOP), PendingIntent.FLAG_IMMUTABLE)
-        val n = Notifier.base(this, Notifier.CH_ADHAN, intent?.getStringExtra(EXTRA_TITLE) ?: getString(R.string.app_name), getString(R.string.adhan_playing))
+        val title = intent?.getStringExtra(EXTRA_TITLE) ?: getString(R.string.app_name)
+        val n = Notifier.base(this, Notifier.CH_ADHAN, title, getString(R.string.adhan_playing))
             .addAction(0, getString(R.string.stop), stop).setDeleteIntent(stop).setOngoing(false)
             .setPriority(NotificationCompat.PRIORITY_HIGH).build()
         ServiceCompat.startForeground(this, Notifier.ID_ADHAN, n, if (Build.VERSION.SDK_INT >= 29) ServiceInfo.FOREGROUND_SERVICE_TYPE_MEDIA_PLAYBACK else 0)
+        NotifLogStore.record(this, title)
         soundName = intent?.getStringExtra(EXTRA_SOUND)
         play()
         return START_NOT_STICKY
