@@ -65,6 +65,11 @@
 - **بطاقة المناسبة القادمة** في الرئيسية تفتح التقويم.
 - **تذكير قبل المناسبة** مساء اليوم السابق، مع تذكير صباحي اختياري، وكل التواريخ تتبع تعديلك الهجري ± يوم.
 
+## الجديد في 2.4.0
+
+- **مساعد موثوقية الأذان** في الإعدادات: يفحص المنبّهات الدقيقة وإذن الإشعارات واستثناء البطارية وصلاحية عدم الإزعاج، مع إرشادات حسب نوع الجهاز وزر لتجربة الأذان وقائمة بآخر التنبيهات.
+- رابط سياسة الخصوصية كاملة في شاشة «حول»، وتحديث ليوافق أحدث إصدارات النظام.
+
 ## التثبيت
 
 حمّل ملف APK من [صفحة الإصدارات](https://github.com/al3nkboot/Mi5G-prayer-2.0/releases/latest)، ثم افتحه واسمح بالتثبيت من هذا المصدر، ثم فعّل «المنبّهات الدقيقة» ليصل الأذان في وقته.
@@ -114,6 +119,10 @@ A full-month schedule with the Hijri date and an image share, Ramadan mode with 
 ### What's new in 2.3.0
 
 A Hijri occasions & sunnah calendar: the coming year's occasions from the Hijri New Year and Ashura through Ramadan, the odd nights of Laylat al-Qadr, both Eids, the ten of Dhul-Hijjah, Arafah and Tashreeq, each with Hijri and Gregorian dates, a days-remaining countdown and a fasting-recommended badge. A next-occasion card on the home screen opens the calendar, and an evening-before reminder (plus an optional morning one) follows your Hijri ±day adjustment.
+
+### What's new in 2.4.0
+
+An **adhan reliability assistant** in Settings checks exact alarms, notification permission, the battery-optimisation exemption and Do Not Disturb access, with per-device-maker guidance, an adhan test button and a recent-notification log. About now links the full privacy policy, and the app targets the latest Android release.
 
 **Download:** [latest APK](https://github.com/al3nkboot/Mi5G-prayer-2.0/releases/latest). Android 8.0+.
 

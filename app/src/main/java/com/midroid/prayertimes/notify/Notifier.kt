@@ -8,7 +8,9 @@ import android.content.Intent
 import android.content.pm.PackageManager
 import android.media.AudioManager
 import android.os.Build
+import android.app.Notification
 import androidx.core.app.NotificationCompat
+import androidx.core.app.NotificationManagerCompat
 import androidx.core.content.ContextCompat
 import com.midroid.prayertimes.MainActivity
 import com.midroid.prayertimes.R
@@ -27,6 +29,9 @@ object Notifier {
 
     fun canPost(ctx: Context) = Build.VERSION.SDK_INT < 33 ||
         ContextCompat.checkSelfPermission(ctx, android.Manifest.permission.POST_NOTIFICATIONS) == PackageManager.PERMISSION_GRANTED
+
+    /** Runtime permission granted AND notifications not switched off for the app in system settings. */
+    fun notificationsEnabled(ctx: Context) = canPost(ctx) && NotificationManagerCompat.from(ctx).areNotificationsEnabled()
 
     /** Silent/vibrate ringer or Do-Not-Disturb => don't play the adhan audio, post a silent notification instead. */
     fun audioAllowed(ctx: Context): Boolean {
@@ -69,6 +74,8 @@ object Notifier {
 
     fun post(ctx: Context, id: Int, b: NotificationCompat.Builder) {
         if (!canPost(ctx)) return
-        @Suppress("MissingPermission") ctx.getSystemService(NotificationManager::class.java).notify(id, b.build())
+        val n = b.build()
+        @Suppress("MissingPermission") ctx.getSystemService(NotificationManager::class.java).notify(id, n)
+        NotifLogStore.record(ctx, n.extras.getCharSequence(Notification.EXTRA_TITLE)?.toString())
     }
 }

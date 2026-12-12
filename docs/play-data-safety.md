@@ -1,4 +1,4 @@
-# Google Play — Data safety answers (Mi5G Prayer 1.0.0)
+# Google Play — Data safety answers (Mi5G Prayer 2.4.0)
 
 | Question | Answer |
 |---|---|

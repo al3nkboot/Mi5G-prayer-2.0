@@ -32,6 +32,7 @@ const val ADHAN_URL = "https://www.youtube.com/watch?v=rp1FyMSxehE"
 const val CHANNEL_URL = "https://www.youtube.com/channel/UCox8SYPdFsv-ClZoyzIJR1w"
 const val PAYPAL_URL = "https://paypal.me/Midroid5G"
 const val DEVELOPER_X_URL = "https://x.com/midroid5G"
+const val PRIVACY_POLICY_URL = "https://al3nkboot.github.io/Mi5G-prayer-2.0/privacy-policy.html"
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -81,6 +82,7 @@ fun AboutScreen(
             }
             Link("X (Twitter) — @midroid5G — https://x.com/midroid5G") { runCatching { uri.openUri(DEVELOPER_X_URL) } }
             Head(stringResource(R.string.privacy_title)); Body(stringResource(R.string.privacy_body))
+            Link(stringResource(R.string.privacy_policy_link)) { runCatching { uri.openUri(PRIVACY_POLICY_URL) } }
             Head(stringResource(R.string.adhan_attr_title)); Body(stringResource(R.string.adhan_attr_body))
             Link(stringResource(R.string.source_link)) { uri.openUri(ADHAN_URL) }
             Link("بيت المسلم - Muslim House — $CHANNEL_URL") { uri.openUri(CHANNEL_URL) }
