@@ -6,6 +6,8 @@
 
 **مواقيت صلاة للمسلمين في أي مكان في العالم عبر GPS، مع القبلة والأذكار والودجت والصامت التلقائي. يعمل بدون إنترنت، بلا إعلانات ولا تتبع.**
 
+[![Latest release](https://img.shields.io/github/v/release/al3nkboot/Mi5G-prayer-2.0?label=release&color=2ea44f)](https://github.com/al3nkboot/Mi5G-prayer-2.0/releases/latest)
+[![Downloads](https://img.shields.io/github/downloads/al3nkboot/Mi5G-prayer-2.0/total?label=downloads&color=blue)](https://github.com/al3nkboot/Mi5G-prayer-2.0/releases)
 ![Android 8.0+](https://img.shields.io/badge/Android-8.0%2B-3DDC84?logo=android&logoColor=white)
 [![PayPal Support](https://img.shields.io/badge/PayPal-Midroid5G-00457C?logo=paypal&logoColor=white)](https://paypal.me/Midroid5G)
 [![X @midroid5G](https://img.shields.io/badge/X-%40midroid5G-000000?logo=x&logoColor=white)](https://x.com/midroid5G)
@@ -146,3 +148,24 @@ Signing keys are kept outside the repository. Developer notes: [docs/development
 Third-party sources and audio attribution: [CREDITS.md](CREDITS.md) · [Privacy policy](docs/privacy-policy.md)
 
 Made by [@midroid5G](https://x.com/midroid5G) · 💙 Support development on [PayPal (@Midroid5G)](https://paypal.me/Midroid5G).
+
+<div dir="rtl">
+
+## لقطات الشاشة
+
+![الصورة التعريفية لمواقيتي](docs/store/feature_graphic_1024x500.png)
+
+## الترخيص
+
+انظر ملف [LICENSE](LICENSE). النصوص الدينية من حصن المسلم مع مصدر كل نص داخل التطبيق.
+
+
+## المساهمة والمجتمع
+
+البلاغات والاقتراحات مرحب بها في [قضايا المستودع](https://github.com/al3nkboot/Mi5G-prayer-2.0/issues)، وانظر [دليل المساهمة](CONTRIBUTING.md) و[مدونة السلوك](CODE_OF_CONDUCT.md).
+
+</div>
+
+## Contributing & community
+
+Bug reports and suggestions are welcome in the [issue tracker](https://github.com/al3nkboot/Mi5G-prayer-2.0/issues); see [CONTRIBUTING.md](CONTRIBUTING.md) and [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md). License: see [LICENSE](LICENSE).
