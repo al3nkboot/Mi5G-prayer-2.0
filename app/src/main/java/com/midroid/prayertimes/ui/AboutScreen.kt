@@ -9,6 +9,7 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material3.*
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -21,8 +22,10 @@ import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextDirection
+import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import com.midroid.prayertimes.BuildConfig
 import com.midroid.prayertimes.R
@@ -100,6 +103,16 @@ fun AboutScreen(
 
 @Composable private fun Head(t: String) = Text(t, Modifier.padding(top = Oasis.gapXl, bottom = 6.dp), style = MaterialTheme.typography.titleMedium, color = MaterialTheme.colorScheme.primary, fontWeight = FontWeight.Bold)
 @Composable private fun Body(t: String) = Text(t, style = MaterialTheme.typography.bodyMedium)
-@Composable private fun Link(t: String, onClick: () -> Unit) = TextButton(onClick = onClick, contentPadding = PaddingValues(0.dp)) {
-    Text(t, style = MaterialTheme.typography.bodySmall.copy(textDirection = TextDirection.Content))
+@Composable private fun Link(t: String, onClick: () -> Unit) {
+    if ((t.firstOrNull()?.code ?: 0) < 0x590) {
+        CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Ltr) {
+            TextButton(onClick = onClick, shape = androidx.compose.ui.graphics.RectangleShape, contentPadding = PaddingValues(0.dp), modifier = Modifier.fillMaxWidth()) {
+                Text(t, Modifier.fillMaxWidth(), style = MaterialTheme.typography.bodySmall)
+            }
+        }
+    } else {
+        TextButton(onClick = onClick, shape = androidx.compose.ui.graphics.RectangleShape, contentPadding = PaddingValues(0.dp), modifier = Modifier.fillMaxWidth()) {
+            Text(t, Modifier.fillMaxWidth(), style = MaterialTheme.typography.bodySmall.copy(textDirection = TextDirection.Content))
+        }
+    }
 }

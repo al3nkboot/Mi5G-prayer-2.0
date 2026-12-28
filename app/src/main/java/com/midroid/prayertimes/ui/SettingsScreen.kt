@@ -45,8 +45,8 @@ fun SettingsScreen(s: AppSettings, perms: Perms, update: ((AppSettings) -> AppSe
             else if (!perms.exact) NoticeCard(stringResource(R.string.exact_off), stringResource(R.string.fix), onExact)
             OutlinedButton(onClick = onReliability, shape = Oasis.shapeMd, modifier = Modifier.fillMaxWidth().padding(top = Oasis.gapSm).testTag("reliability")) { Text(stringResource(R.string.reliability_entry)) }
             Prayer.entries.forEach { p ->
-                Row(Modifier.fillMaxWidth().padding(vertical = Oasis.gapXs), verticalAlignment = Alignment.CenterVertically) {
-                    Text(prayerName(p), Modifier.weight(1f), style = MaterialTheme.typography.bodyLarge)
+                Column(Modifier.fillMaxWidth().padding(vertical = Oasis.gapXs)) {
+                    Text(prayerName(p), style = MaterialTheme.typography.bodyLarge)
                     SingleChoiceSegmentedButtonRow(Modifier.testTag("alert_${p.name}")) {
                         listOf(AlertMode.OFF to R.string.mode_off, AlertMode.SILENT to R.string.mode_silent, AlertMode.ADHAN to R.string.mode_adhan).forEachIndexed { i, (m, r) ->
                             SegmentedButton(selected = s.alerts[p.ordinal] == m, onClick = { update { st -> st.copy(alerts = st.alerts.toMutableList().also { it[p.ordinal] = m }) } },
@@ -231,8 +231,8 @@ private fun SoundSection(s: AppSettings, update: ((AppSettings) -> AppSettings) 
     Section(stringResource(R.string.sound))
     val labels = listOf(SoundChoice.CHIME to R.string.snd_chime, SoundChoice.ADHAN to R.string.snd_adhan, SoundChoice.CUSTOM to R.string.snd_custom)
     Prayer.entries.filter { s.alerts[it.ordinal] == AlertMode.ADHAN }.forEach { p ->
-        Row(Modifier.fillMaxWidth().padding(vertical = Oasis.gapXs), verticalAlignment = Alignment.CenterVertically) {
-            Text(prayerName(p), Modifier.weight(1f), style = MaterialTheme.typography.bodyLarge)
+        Column(Modifier.fillMaxWidth().padding(vertical = Oasis.gapXs)) {
+            Text(prayerName(p), style = MaterialTheme.typography.bodyLarge)
             SingleChoiceSegmentedButtonRow(Modifier.testTag("sound_${p.name}")) {
                 labels.forEachIndexed { i, (c, r) ->
                     SegmentedButton(selected = s.sounds[p.ordinal] == c, enabled = c != SoundChoice.CUSTOM || s.customUri != null,
