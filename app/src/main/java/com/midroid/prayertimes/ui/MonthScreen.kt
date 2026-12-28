@@ -24,6 +24,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
+import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -63,8 +64,9 @@ fun MonthScreen(s: AppSettings, onBack: () -> Unit) {
     val scope = rememberCoroutineScope()
     var sharing by remember { mutableStateOf(false) }
     val loc = if (ar) Locale("ar") else Locale.ENGLISH
-    Scaffold(topBar = {
+    Scaffold(containerColor = MaterialTheme.colorScheme.background, topBar = {
         TopAppBar(title = { Text(stringResource(R.string.monthly_title)) },
+            colors = TopAppBarDefaults.topAppBarColors(containerColor = MaterialTheme.colorScheme.background),
             navigationIcon = { IconButton(onClick = onBack) { Icon(Icons.AutoMirrored.Filled.ArrowBack, stringResource(R.string.back)) } },
             actions = {
                 IconButton(
@@ -97,8 +99,8 @@ fun MonthScreen(s: AppSettings, onBack: () -> Unit) {
                     }) { Icon(Icons.Filled.Share, stringResource(R.string.monthly_share)) }
             })
     }) { pad ->
-        Column(Modifier.padding(pad).fillMaxSize()) {
-            Row(Modifier.fillMaxWidth().padding(8.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.SpaceBetween) {
+        Column(Modifier.padding(pad).fillMaxSize().background(MaterialTheme.colorScheme.background)) {
+            Row(Modifier.fillMaxWidth().padding(Oasis.gapSm), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.SpaceBetween) {
                 IconButton(onClick = { month = month.minusMonths(1) }, modifier = Modifier.testTag("monthly_prev")) {
                     Icon(Icons.AutoMirrored.Filled.ArrowBack, null)
                 }
@@ -110,7 +112,7 @@ fun MonthScreen(s: AppSettings, onBack: () -> Unit) {
                 }
             }
             val hScroll = rememberScrollState()
-            Column(Modifier.fillMaxSize().horizontalScroll(hScroll).verticalScroll(rememberScrollState()).padding(horizontal = 8.dp)) {
+            Column(Modifier.fillMaxSize().horizontalScroll(hScroll).verticalScroll(rememberScrollState()).padding(horizontal = Oasis.gapSm)) {
                 // header
                 Row(Modifier.fillMaxWidth().padding(vertical = 6.dp)) {
                     HeaderCell(stringResource(R.string.col_date))

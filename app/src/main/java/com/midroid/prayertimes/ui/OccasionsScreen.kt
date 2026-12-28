@@ -23,6 +23,7 @@ import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
+import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
@@ -46,21 +47,22 @@ fun OccasionsScreen(s: AppSettings, update: ((AppSettings) -> AppSettings) -> Un
     val ar = isArabic()
     val today = remember(s.place) { LocalDate.now(s.place.zoneId) }
     val list = remember(today, s.hijriAdjust) { Occasions.upcoming(today, s.hijriAdjust) }
-    Scaffold(topBar = {
+    Scaffold(containerColor = MaterialTheme.colorScheme.background, topBar = {
         TopAppBar(title = { Text(stringResource(R.string.occasions_title)) },
+            colors = TopAppBarDefaults.topAppBarColors(containerColor = MaterialTheme.colorScheme.background),
             navigationIcon = { IconButton(onClick = onBack) { Icon(Icons.AutoMirrored.Filled.ArrowBack, stringResource(R.string.back)) } })
     }) { pad ->
-        Column(Modifier.padding(pad).fillMaxSize().verticalScroll(rememberScrollState()).padding(horizontal = 16.dp)) {
+        Column(Modifier.padding(pad).fillMaxSize().background(MaterialTheme.colorScheme.background).verticalScroll(rememberScrollState()).padding(horizontal = Oasis.gapLg, vertical = Oasis.gapMd)) {
             Text(stringResource(R.string.occasions_note), style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant)
-            Spacer(Modifier.height(12.dp))
+            Spacer(Modifier.height(Oasis.gapMd))
             list.forEach { o ->
                 OccasionCard(o, today, ar, s.hijriAdjust)
-                Spacer(Modifier.height(8.dp))
+                Spacer(Modifier.height(Oasis.gapSm))
             }
-            Spacer(Modifier.height(8.dp))
-            Card(Modifier.fillMaxWidth()) {
-                Column(Modifier.padding(14.dp)) {
+            Spacer(Modifier.height(Oasis.gapSm))
+            Card(Modifier.fillMaxWidth(), shape = Oasis.shapeMd) {
+                Column(Modifier.padding(Oasis.gapMd)) {
                     ReminderToggle(stringResource(R.string.occasions_remind_eve), s.occasionsOn, "occasions_on") { v ->
                         update { it.copy(occasionsOn = v) }
                     }
@@ -71,14 +73,14 @@ fun OccasionsScreen(s: AppSettings, update: ((AppSettings) -> AppSettings) -> Un
                         color = MaterialTheme.colorScheme.onSurfaceVariant)
                 }
             }
-            Spacer(Modifier.height(16.dp))
+            Spacer(Modifier.height(Oasis.gapLg))
         }
     }
 }
 
 @Composable
 private fun ReminderToggle(label: String, checked: Boolean, tag: String, onChange: (Boolean) -> Unit) {
-    Row(Modifier.fillMaxWidth().padding(vertical = 4.dp), verticalAlignment = Alignment.CenterVertically,
+    Row(Modifier.fillMaxWidth().padding(vertical = Oasis.gapXs), verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.SpaceBetween) {
         Text(label, style = MaterialTheme.typography.bodyLarge, modifier = Modifier.weight(1f))
         Switch(checked = checked, onCheckedChange = onChange, modifier = Modifier.testTag(tag))
@@ -89,8 +91,8 @@ private fun ReminderToggle(label: String, checked: Boolean, tag: String, onChang
 private fun OccasionCard(o: Occasion, today: LocalDate, ar: Boolean, hijriAdjust: Int) {
     val c = MaterialTheme.colorScheme
     val ongoing = o.isOngoing(today)
-    Card(Modifier.fillMaxWidth().testTag("occasion_${o.id.name}")) {
-        Column(Modifier.padding(14.dp)) {
+    Card(Modifier.fillMaxWidth().testTag("occasion_${o.id.name}"), shape = Oasis.shapeMd) {
+        Column(Modifier.padding(Oasis.gapMd)) {
             Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
                 Text(stringResource(occasionNameRes(o.id)), style = MaterialTheme.typography.titleMedium,
                     fontWeight = FontWeight.Bold, modifier = Modifier.weight(1f))
@@ -100,19 +102,19 @@ private fun OccasionCard(o: Occasion, today: LocalDate, ar: Boolean, hijriAdjust
                         .background(if (ongoing) c.primary else c.secondaryContainer)
                         .padding(horizontal = 8.dp, vertical = 2.dp).testTag("occasion_countdown_${o.id.name}"))
             }
-            Spacer(Modifier.height(4.dp))
+            Spacer(Modifier.height(Oasis.gapXs))
             val hijriStart = Hijri.format(Hijri.of(o.start, hijriAdjust), ar)
             val hijri = if (o.period) "$hijriStart – ${Hijri.format(Hijri.of(o.end, hijriAdjust), ar)}" else hijriStart
             Text(hijri, style = MaterialTheme.typography.bodyMedium, color = c.secondary, fontWeight = FontWeight.SemiBold)
             val greg = if (o.period) "${formatGregorian(o.start, ar)} – ${formatGregorian(o.end, ar)}"
                 else formatGregorian(o.start, ar)
             Text(greg, style = MaterialTheme.typography.bodyMedium, color = c.onSurfaceVariant)
-            Spacer(Modifier.height(4.dp))
+            Spacer(Modifier.height(Oasis.gapXs))
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Text(stringResource(occasionNoteRes(o.id)), style = MaterialTheme.typography.bodySmall,
                     color = c.onSurfaceVariant, modifier = Modifier.weight(1f))
                 if (o.id.fasting) {
-                    Spacer(Modifier.padding(horizontal = 4.dp))
+                    Spacer(Modifier.padding(horizontal = Oasis.gapXs))
                     Text(stringResource(R.string.occasion_fasting_badge), style = MaterialTheme.typography.labelSmall,
                         color = c.onTertiaryContainer,
                         modifier = Modifier.clip(RoundedCornerShape(8.dp)).background(c.tertiaryContainer)

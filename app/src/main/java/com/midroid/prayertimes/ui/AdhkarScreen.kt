@@ -3,6 +3,7 @@ package com.midroid.prayertimes.ui
 import android.os.Build
 import android.speech.tts.TextToSpeech
 import android.view.HapticFeedbackConstants
+import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -28,6 +29,7 @@ import androidx.compose.material3.Tab
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.material3.TopAppBar
+import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.getValue
@@ -115,29 +117,31 @@ fun AdhkarScreen(tab: Int, onTab: (Int) -> Unit, onBack: () -> Unit) {
             }
         }
     }
-    Scaffold(topBar = {
+    Scaffold(containerColor = MaterialTheme.colorScheme.background, topBar = {
         TopAppBar(title = { Text(stringResource(R.string.adhkar_title)) },
+            colors = TopAppBarDefaults.topAppBarColors(containerColor = MaterialTheme.colorScheme.background),
             navigationIcon = { IconButton(onClick = onBack) { Icon(Icons.AutoMirrored.Filled.ArrowBack, stringResource(R.string.back)) } })
     }) { pad ->
-        Column(Modifier.padding(pad).fillMaxSize()) {
+        Column(Modifier.padding(pad).fillMaxSize().background(MaterialTheme.colorScheme.background)) {
             ScrollableTabRow(
                 selectedTabIndex = tab.coerceIn(0, titles.lastIndex),
-                edgePadding = 12.dp,
+                edgePadding = Oasis.gapMd,
+                containerColor = MaterialTheme.colorScheme.background,
             ) {
                 titles.forEachIndexed { i, r ->
                     Tab(tab == i, onClick = { onTab(i) }, text = { Text(stringResource(r)) }, modifier = Modifier.testTag("tab_$i"))
                 }
             }
-            Row(Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 4.dp), verticalAlignment = Alignment.CenterVertically) {
-                TextButton(onClick = { short = !short }, modifier = Modifier.testTag("adhkar_short")) {
+            Row(Modifier.fillMaxWidth().padding(horizontal = Oasis.gapMd, vertical = Oasis.gapXs), verticalAlignment = Alignment.CenterVertically) {
+                TextButton(onClick = { short = !short }, shape = Oasis.shapeMd, modifier = Modifier.testTag("adhkar_short")) {
                     Text(stringResource(if (short) R.string.adhkar_full else R.string.adhkar_short))
                 }
             }
             LazyColumn(
                 state = listState,
                 modifier = Modifier.fillMaxSize().testTag("adhkar_list"),
-                contentPadding = PaddingValues(12.dp),
-                verticalArrangement = Arrangement.spacedBy(10.dp),
+                contentPadding = PaddingValues(Oasis.gapMd),
+                verticalArrangement = Arrangement.spacedBy(Oasis.gapSm),
             ) {
                 if (tab >= 2) item { Text(stringResource(R.string.adhkar_extra_note), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant) }
                 itemsIndexed(list, key = { _, d -> "$tab-${d.id}" }) { index, d ->
@@ -164,8 +168,9 @@ private fun DhikrCard(
         Modifier.fillMaxWidth().alpha(if (finished) 0.55f else 1f)
             .clickable(enabled = !finished, role = Role.Button, onClickLabel = stringResource(R.string.count_tap), onClick = onCount)
             .testTag("card_${d.id}"),
+        shape = Oasis.shapeMd,
     ) {
-        Column(Modifier.padding(14.dp)) {
+        Column(Modifier.padding(Oasis.gapMd)) {
             Text(
                 rtlIsolate(d.text),
                 style = MaterialTheme.typography.bodyLarge.copy(textDirection = TextDirection.Rtl),
@@ -174,8 +179,9 @@ private fun DhikrCard(
             )
             TextButton(
                 onClick = { refOpen = !refOpen },
-                modifier = Modifier.padding(top = 4.dp).testTag("ref_toggle_${d.id}"),
-                contentPadding = PaddingValues(horizontal = 8.dp, vertical = 4.dp),
+                shape = Oasis.shapeMd,
+                modifier = Modifier.padding(top = Oasis.gapXs).testTag("ref_toggle_${d.id}"),
+                contentPadding = PaddingValues(horizontal = Oasis.gapSm, vertical = Oasis.gapXs),
             ) {
                 Text(
                     if (refOpen) stringResource(R.string.dhikr_ref_hide) else stringResource(R.string.dhikr_ref_show),
@@ -192,16 +198,16 @@ private fun DhikrCard(
                 )
                 Text(
                     rtlIsolate(d.ref),
-                    Modifier.padding(top = 4.dp).fillMaxWidth().testTag("ref_body_${d.id}"),
+                    Modifier.padding(top = Oasis.gapXs).fillMaxWidth().testTag("ref_body_${d.id}"),
                     style = MaterialTheme.typography.bodyMedium.copy(textDirection = TextDirection.Rtl),
                     color = MaterialTheme.colorScheme.onSurface,
                     textAlign = TextAlign.Start,
                 )
             }
-            Row(Modifier.fillMaxWidth().padding(top = 8.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.End) {
-                TextButton(onClick = { listen(d.text) }, modifier = Modifier.testTag("listen_${d.id}")) { Text(stringResource(R.string.adhkar_listen)) }
-                if (n > 0) TextButton(onClick = onReset, modifier = Modifier.testTag("reset_${d.id}")) { Text(stringResource(R.string.reset)) }
-                FilledTonalButton(onClick = onCount, enabled = !finished, modifier = Modifier.testTag("count_${d.id}")) {
+            Row(Modifier.fillMaxWidth().padding(top = Oasis.gapSm), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.End) {
+                TextButton(onClick = { listen(d.text) }, shape = Oasis.shapeMd, modifier = Modifier.testTag("listen_${d.id}")) { Text(stringResource(R.string.adhkar_listen)) }
+                if (n > 0) TextButton(onClick = onReset, shape = Oasis.shapeMd, modifier = Modifier.testTag("reset_${d.id}")) { Text(stringResource(R.string.reset)) }
+                FilledTonalButton(onClick = onCount, enabled = !finished, shape = Oasis.shapeMd, modifier = Modifier.testTag("count_${d.id}")) {
                     Text(if (finished) "✓" else stringResource(R.string.count_fmt, n, d.count), fontWeight = FontWeight.Bold)
                 }
             }
