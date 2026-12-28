@@ -91,8 +91,8 @@ class MainActivity : AppCompatActivity() {
                 Unit
             }
             val openDnd = { runCatching { startActivity(Intent(Settings.ACTION_NOTIFICATION_POLICY_ACCESS_SETTINGS)) }; Unit }
-            // dark gold is always dark: keep light status/nav bar icons even when the system is in light mode
-            LaunchedEffect(s.theme) { if (s.theme == com.midroid.prayertimes.data.ThemeMode.GOLD) enableEdgeToEdge(androidx.activity.SystemBarStyle.dark(0), androidx.activity.SystemBarStyle.dark(0)) else enableEdgeToEdge() }
+            // الوضع الداكن دائمًا داكن: أيقونات شريط فاتحة حتى لو كان النظام فاتحًا
+            LaunchedEffect(s.theme) { val darkMode = s.theme == com.midroid.prayertimes.data.ThemeMode.DARK || s.theme == com.midroid.prayertimes.data.ThemeMode.GOLD; if (darkMode) enableEdgeToEdge(androidx.activity.SystemBarStyle.dark(0), androidx.activity.SystemBarStyle.dark(0)) else enableEdgeToEdge() }
             PrayerTheme(s.theme) {
                 val checker = LocalUpdateChecker.current
                 var pendingUpdate by remember { mutableStateOf<UpdateInfo?>(null) }

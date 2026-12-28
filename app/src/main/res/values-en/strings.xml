@@ -180,6 +180,7 @@
     <string name="adhkar_after">After prayer</string>
     <string name="adhkar_waking">On waking</string>
     <string name="adhkar_listen">Listen</string>
+    <string name="tool_adhkar">Adhkar</string>
     <string name="adhkar_short">Shortened</string>
     <string name="adhkar_full">Complete</string>
     <string name="adhkar_extra_note">Selected hadith wordings in their familiar Arabic form, not a chapter of Hisn al-Muslim. The device voice reads the text; it is not a recitation.</string>

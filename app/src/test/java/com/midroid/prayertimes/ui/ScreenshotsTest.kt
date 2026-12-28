@@ -170,11 +170,72 @@ class ScreenshotsEgyptManualTest : ShotsBase() {
 @Config(sdk = [35], qualifiers = "ar-w393dp-h852dp-xhdpi")
 class ScreenshotsGoldTest : ShotsBase() {
     @Test fun render() {
-        theme(ThemeMode.GOLD); shot("30_home_ar_gold")
-        rule.onNodeWithTag("row_ISHA").performScrollTo(); shot("31_home_ar_gold_times")
-        rule.onNodeWithTag("row_countdown").assertExists()
-        rule.onNodeWithTag("settings").performScrollTo()
+        // السمة الذهبية القديمة ذابت في الوضع الداكن: القيمة المخزنة GOLD تعرض الداكن نفسه
+        theme(ThemeMode.GOLD); shot("30_home_ar_gold_value_acts_dark")
         rule.onNodeWithTag("settings").performClick()
-        rule.onNodeWithText("ذهبي داكن").performScrollTo(); shot("32_settings_theme_ar_gold")
+        rule.onNodeWithText("ذهبي داكن").assertDoesNotExist()
+        rule.onNodeWithText("داكن").assertExists(); shot("32_settings_theme_ar_oasis")
+    }
+}
+
+/** «الواحة الذهبية» — الشاشة الرئيسية: عربي فاتح/داكن مع آخر التمرير (شبكة الأدوات والتذييل). */
+@RunWith(AndroidJUnit4::class) @GraphicsMode(GraphicsMode.Mode.NATIVE)
+@Config(sdk = [35], qualifiers = "ar-w393dp-h852dp-xhdpi")
+class ScreenshotsOasisArTest : ShotsBase() {
+    @Test fun render() {
+        theme(ThemeMode.LIGHT); shot("40_home_oasis_ar_light")
+        rule.onNodeWithTag("occasions").performScrollTo(); shot("41_home_oasis_ar_light_bottom")
+        rule.onNodeWithTag("city").performScrollTo()
+        theme(ThemeMode.DARK); shot("42_home_oasis_ar_dark")
+        rule.onNodeWithTag("occasions").performScrollTo(); shot("43_home_oasis_ar_dark_bottom")
+    }
+}
+
+/** «الواحة الذهبية» — الشاشة الرئيسية: إنجليزي فاتح/داكن. */
+@RunWith(AndroidJUnit4::class) @GraphicsMode(GraphicsMode.Mode.NATIVE)
+@Config(sdk = [35], qualifiers = "en-w393dp-h852dp-xhdpi")
+class ScreenshotsOasisEnTest : ShotsBase() {
+    @Test fun render() {
+        theme(ThemeMode.LIGHT); shot("44_home_oasis_en_light")
+        rule.onNodeWithTag("occasions").performScrollTo(); shot("45_home_oasis_en_light_bottom")
+        rule.onNodeWithTag("city").performScrollTo()
+        theme(ThemeMode.DARK); shot("46_home_oasis_en_dark")
+        rule.onNodeWithTag("occasions").performScrollTo(); shot("47_home_oasis_en_dark_bottom")
+    }
+}
+
+/** «الواحة الذهبية» — خط 200% عربي: لا نص مقصوص ولا تداخل في أعلى الصفحة وآخرها. */
+@RunWith(AndroidJUnit4::class) @GraphicsMode(GraphicsMode.Mode.NATIVE)
+@Config(sdk = [35], qualifiers = "ar-w393dp-h852dp-xhdpi")
+class ScreenshotsOasisFont200Test : ShotsBase() {
+    @Test fun render() {
+        theme(ThemeMode.LIGHT)
+        org.robolectric.RuntimeEnvironment.setFontScale(2f)
+        rule.activity.runOnUiThread { rule.activity.recreate() }
+        rule.waitForIdle(); shot("48_home_oasis_ar_font200")
+        rule.onNodeWithTag("occasions").performScrollTo(); shot("49_home_oasis_ar_font200_bottom")
+    }
+}
+
+/** «الواحة الذهبية» — إنجليزي خط 200%: لا نص مقصوص ولا تداخل. */
+@RunWith(AndroidJUnit4::class) @GraphicsMode(GraphicsMode.Mode.NATIVE)
+@Config(sdk = [35], qualifiers = "en-w393dp-h852dp-xhdpi")
+class ScreenshotsOasisFont200EnTest : ShotsBase() {
+    @Test fun render() {
+        theme(ThemeMode.LIGHT)
+        org.robolectric.RuntimeEnvironment.setFontScale(2f)
+        rule.activity.runOnUiThread { rule.activity.recreate() }
+        rule.waitForIdle(); shot("52_home_oasis_en_font200")
+        rule.onNodeWithTag("occasions").performScrollTo(); shot("53_home_oasis_en_font200_bottom")
+    }
+}
+
+/** «الواحة الذهبية» — كثافة عالية (xxhdpi): تحقق أن التخطيط لا يعتمد على مقاسات بكسل ثابتة. */
+@RunWith(AndroidJUnit4::class) @GraphicsMode(GraphicsMode.Mode.NATIVE)
+@Config(sdk = [35], qualifiers = "ar-w393dp-h852dp-xxhdpi")
+class ScreenshotsOasisHighDpiTest : ShotsBase() {
+    @Test fun render() {
+        theme(ThemeMode.LIGHT); shot("50_home_oasis_ar_xxhdpi")
+        rule.onNodeWithTag("occasions").performScrollTo(); shot("51_home_oasis_ar_xxhdpi_bottom")
     }
 }
