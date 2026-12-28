@@ -2,6 +2,7 @@ package com.midroid.prayertimes.ui
 
 import android.os.Build
 import android.view.HapticFeedbackConstants
+import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.shape.CircleShape
@@ -29,13 +30,14 @@ fun TasbihScreen(onBack: () -> Unit) {
     var target by rememberSaveable { mutableStateOf(33) }
     val view = LocalView.current
     val done = count >= target && target > 0
-    Scaffold(topBar = {
+    Scaffold(containerColor = MaterialTheme.colorScheme.background, topBar = {
         TopAppBar(title = { Text(stringResource(R.string.tasbih)) },
+            colors = TopAppBarDefaults.topAppBarColors(containerColor = MaterialTheme.colorScheme.background),
             navigationIcon = { IconButton(onClick = onBack) { Icon(Icons.AutoMirrored.Filled.ArrowBack, stringResource(R.string.back)) } })
     }) { pad ->
-        Column(Modifier.padding(pad).fillMaxSize().padding(20.dp), horizontalAlignment = Alignment.CenterHorizontally) {
+        Column(Modifier.padding(pad).fillMaxSize().background(MaterialTheme.colorScheme.background).padding(horizontal = Oasis.gapLg).padding(vertical = Oasis.gapMd), horizontalAlignment = Alignment.CenterHorizontally) {
             Text(stringResource(R.string.tasbih_hint), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
-            Spacer(Modifier.height(24.dp))
+            Spacer(Modifier.height(Oasis.gapXl))
             Box(
                 Modifier.size(220.dp).clip(CircleShape).clickable(role = Role.Button, onClickLabel = stringResource(R.string.count_tap)) {
                     val next = count + 1
@@ -50,16 +52,16 @@ fun TasbihScreen(onBack: () -> Unit) {
                     }
                 }
             }
-            Spacer(Modifier.height(12.dp))
+            Spacer(Modifier.height(Oasis.gapMd))
             Text(if (done) stringResource(R.string.tasbih_done) else stringResource(R.string.count_fmt, count, target), style = MaterialTheme.typography.titleMedium)
-            Spacer(Modifier.height(20.dp))
+            Spacer(Modifier.height(Oasis.gapXl))
             Text(stringResource(R.string.tasbih_target), style = MaterialTheme.typography.labelLarge)
-            Row(horizontalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.padding(top = 8.dp)) {
+            Row(horizontalArrangement = Arrangement.spacedBy(Oasis.gapSm), modifier = Modifier.padding(top = Oasis.gapSm)) {
                 listOf(33, 34, 100).forEach { n ->
                     FilterChip(selected = target == n, onClick = { target = n; if (count >= n) count = 0 }, label = { Text("$n") }, modifier = Modifier.testTag("tasbih_$n"))
                 }
             }
-            TextButton(onClick = { count = 0 }, modifier = Modifier.padding(top = 8.dp).testTag("tasbih_reset")) { Text(stringResource(R.string.reset)) }
+            TextButton(onClick = { count = 0 }, modifier = Modifier.padding(top = Oasis.gapSm).testTag("tasbih_reset")) { Text(stringResource(R.string.reset)) }
         }
     }
 }

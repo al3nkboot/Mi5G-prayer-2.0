@@ -1,5 +1,7 @@
 package com.midroid.prayertimes.ui
 
+import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
@@ -7,6 +9,7 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material3.*
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -14,12 +17,15 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextDirection
+import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import com.midroid.prayertimes.BuildConfig
 import com.midroid.prayertimes.R
@@ -43,14 +49,15 @@ fun AboutScreen(
     onUpdateFound: (UpdateInfo) -> Unit = {},
 ) {
     val uri = LocalUriHandler.current
-    Scaffold(topBar = {
+    Scaffold(containerColor = MaterialTheme.colorScheme.background, topBar = {
         TopAppBar(title = { Text(stringResource(R.string.about_title)) },
+            colors = TopAppBarDefaults.topAppBarColors(containerColor = MaterialTheme.colorScheme.background),
             navigationIcon = { IconButton(onClick = onBack) { Icon(Icons.AutoMirrored.Filled.ArrowBack, stringResource(R.string.back)) } })
     }) { pad ->
-        Column(Modifier.padding(pad).fillMaxSize().verticalScroll(rememberScrollState()).padding(20.dp)) {
-            Row(verticalAlignment = Alignment.CenterVertically) {
+        Column(Modifier.padding(pad).fillMaxSize().background(MaterialTheme.colorScheme.background).verticalScroll(rememberScrollState()).padding(horizontal = Oasis.gapLg).padding(vertical = Oasis.gapMd)) {
+            Row(Modifier.fillMaxWidth().clip(Oasis.shapeLg).background(MaterialTheme.colorScheme.surface).border(1.dp, MaterialTheme.colorScheme.outlineVariant, Oasis.shapeLg).padding(Oasis.gapLg), verticalAlignment = Alignment.CenterVertically) {
                 Icon(painterResource(R.drawable.ic_qibla), null, tint = MaterialTheme.colorScheme.secondary, modifier = Modifier.size(40.dp))
-                Spacer(Modifier.width(12.dp))
+                Spacer(Modifier.width(Oasis.gapMd))
                 Column {
                     Text(stringResource(R.string.app_name), style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.Bold)
                     Text(stringResource(R.string.version_fmt, version), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
@@ -73,7 +80,8 @@ fun AboutScreen(
                         }
                     },
                     enabled = !checking,
-                    modifier = Modifier.fillMaxWidth().padding(top = 12.dp).testTag("check_update"),
+                    shape = Oasis.shapeMd,
+                    modifier = Modifier.fillMaxWidth().padding(top = Oasis.gapMd).testTag("check_update"),
                 ) { Text(stringResource(R.string.update_check)) }
             }
             if (BuildConfig.SHOW_PAYPAL) {
@@ -93,8 +101,18 @@ fun AboutScreen(
     }
 }
 
-@Composable private fun Head(t: String) = Text(t, Modifier.padding(top = 20.dp, bottom = 6.dp), style = MaterialTheme.typography.titleMedium, color = MaterialTheme.colorScheme.primary, fontWeight = FontWeight.Bold)
+@Composable private fun Head(t: String) = Text(t, Modifier.padding(top = Oasis.gapXl, bottom = 6.dp), style = MaterialTheme.typography.titleMedium, color = MaterialTheme.colorScheme.primary, fontWeight = FontWeight.Bold)
 @Composable private fun Body(t: String) = Text(t, style = MaterialTheme.typography.bodyMedium)
-@Composable private fun Link(t: String, onClick: () -> Unit) = TextButton(onClick = onClick, contentPadding = PaddingValues(0.dp)) {
-    Text(t, style = MaterialTheme.typography.bodySmall.copy(textDirection = TextDirection.Content))
+@Composable private fun Link(t: String, onClick: () -> Unit) {
+    if ((t.firstOrNull()?.code ?: 0) < 0x590) {
+        CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Ltr) {
+            TextButton(onClick = onClick, shape = androidx.compose.ui.graphics.RectangleShape, contentPadding = PaddingValues(0.dp), modifier = Modifier.fillMaxWidth()) {
+                Text(t, Modifier.fillMaxWidth(), style = MaterialTheme.typography.bodySmall)
+            }
+        }
+    } else {
+        TextButton(onClick = onClick, shape = androidx.compose.ui.graphics.RectangleShape, contentPadding = PaddingValues(0.dp), modifier = Modifier.fillMaxWidth()) {
+            Text(t, Modifier.fillMaxWidth(), style = MaterialTheme.typography.bodySmall.copy(textDirection = TextDirection.Content))
+        }
+    }
 }

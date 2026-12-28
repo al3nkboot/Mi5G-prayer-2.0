@@ -180,6 +180,7 @@
     <string name="adhkar_after">بعد الصلاة</string>
     <string name="adhkar_waking">الاستيقاظ</string>
     <string name="adhkar_listen">استمع</string>
+    <string name="tool_adhkar">الأذكار</string>
     <string name="adhkar_short">المختصر</string>
     <string name="adhkar_full">الكامل</string>
     <string name="adhkar_extra_note">أذكار مختارة من الحديث، بصيغتها المشهورة، وليست فصلاً من حصن المسلم. صوت الجهاز يقرأ النص ولا يغني عن التلاوة.</string>

@@ -1,5 +1,6 @@
 package com.midroid.prayertimes.ui
 
+import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
@@ -32,11 +33,12 @@ fun ManualCoordsScreen(current: Place?, deviceZone: Boolean, onSave: (Place?, Bo
     var errors by remember { mutableStateOf(emptySet<ManualCoords.Error>()) }
     val zones = remember { ZoneId.getAvailableZoneIds().filter { it.contains('/') && !it.startsWith("Etc") && !it.startsWith("SystemV") }.sorted() }
     val suggestions = remember(zone) { if (zone.length < 2 || zone in zones) emptyList() else zones.filter { it.contains(zone, ignoreCase = true) }.take(6) }
-    Scaffold(topBar = {
+    Scaffold(containerColor = MaterialTheme.colorScheme.background, topBar = {
         TopAppBar(title = { Text(stringResource(R.string.manual_title)) },
+            colors = TopAppBarDefaults.topAppBarColors(containerColor = MaterialTheme.colorScheme.background),
             navigationIcon = { IconButton(onClick = onBack) { Icon(Icons.AutoMirrored.Filled.ArrowBack, stringResource(R.string.back)) } })
     }) { pad ->
-        Column(Modifier.padding(pad).fillMaxSize().verticalScroll(rememberScrollState()).padding(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+        Column(Modifier.padding(pad).fillMaxSize().background(MaterialTheme.colorScheme.background).verticalScroll(rememberScrollState()).padding(horizontal = Oasis.gapLg).padding(vertical = Oasis.gapMd), verticalArrangement = Arrangement.spacedBy(Oasis.gapMd)) {
             Text(stringResource(R.string.manual_note), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
             val num = KeyboardOptions(keyboardType = KeyboardType.Decimal)
             OutlinedTextField(lat, { lat = it }, Modifier.fillMaxWidth().testTag("manual_lat"), label = { Text(stringResource(R.string.manual_lat)) },
@@ -54,15 +56,15 @@ fun ManualCoordsScreen(current: Place?, deviceZone: Boolean, onSave: (Place?, Bo
                 OutlinedTextField(zone, { zone = it }, Modifier.fillMaxWidth().testTag("manual_zone"), label = { Text(stringResource(R.string.manual_zone)) },
                     singleLine = true, isError = ManualCoords.Error.ZONE in errors,
                     supportingText = { Text(stringResource(if (ManualCoords.Error.ZONE in errors) R.string.manual_zone_err else R.string.manual_zone_hint)) })
-                suggestions.forEach { z -> Text(z, Modifier.fillMaxWidth().clickable { zone = z }.padding(8.dp), color = MaterialTheme.colorScheme.primary) }
+                suggestions.forEach { z -> Text(z, Modifier.fillMaxWidth().clickable { zone = z }.padding(Oasis.gapSm), color = MaterialTheme.colorScheme.primary) }
             }
             Button(onClick = {
                 when (val r = ManualCoords.build(lat, lon, name, if (useDevice) null else zone)) {
                     is ManualCoords.Result.Ok -> { errors = emptySet(); onSave(r.place, useDevice); onBack() }
                     is ManualCoords.Result.Bad -> errors = r.errors
                 }
-            }, Modifier.fillMaxWidth().testTag("manual_save")) { Text(stringResource(R.string.manual_save)) }
-            if (current != null) OutlinedButton(onClick = { onSave(null, true); onBack() }, Modifier.fillMaxWidth().testTag("manual_clear")) { Text(stringResource(R.string.manual_clear)) }
+            }, shape = Oasis.shapeMd, modifier = Modifier.fillMaxWidth().testTag("manual_save")) { Text(stringResource(R.string.manual_save)) }
+            if (current != null) OutlinedButton(onClick = { onSave(null, true); onBack() }, shape = Oasis.shapeMd, modifier = Modifier.fillMaxWidth().testTag("manual_clear")) { Text(stringResource(R.string.manual_clear)) }
         }
     }
 }

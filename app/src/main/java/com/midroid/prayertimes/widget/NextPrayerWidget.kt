@@ -31,6 +31,7 @@ import com.midroid.prayertimes.data.ThemeMode
 import com.midroid.prayertimes.notify.Alarms
 import com.midroid.prayertimes.ui.formatTime
 import java.time.ZonedDateTime
+import kotlin.math.roundToInt
 
 /**
  * Small companion widget (1x1 / 2x1): next prayer name, its time and the countdown only.
@@ -56,18 +57,18 @@ class NextPrayerWidget : GlanceAppWidget() {
             ThemeMode.LIGHT -> ColorProvider(day = Color(day), night = Color(night))
             ThemeMode.DARK, ThemeMode.GOLD -> ColorProvider(day = Color(night), night = Color(night))
         }
-        val bg = col(0xFFFFFCF5, 0xFF152424)
-        val dim = col(0xFF5B5A52, 0xFFB4C2BF)
-        val gold = col(0xFF9A6B00, 0xFFE9B949)
-        val cdColor = when (theme) { ThemeMode.LIGHT -> 0xFF0F4C4A.toInt(); ThemeMode.DARK, ThemeMode.GOLD -> 0xFF7FD3C6.toInt(); else -> null }
+        val bg = col(0xFFFFFBF2, 0xFF201910)
+        val dim = col(0xFF6B5B45, 0xFFC7B79E)
+        val gold = col(0xFFB7791F, 0xFFE9B949)
+        val cdColor = when (theme) { ThemeMode.LIGHT -> 0xFFB7791F.toInt(); ThemeMode.DARK, ThemeMode.GOLD -> 0xFFE9B949.toInt(); else -> null }
         AndroidRemoteViews(RemoteViews(ctx.packageName, if (d.rtl) R.layout.widget_root_rtl else R.layout.widget_root_ltr), R.id.widget_root,
             GlanceModifier.fillMaxSize()) {
-            Column(GlanceModifier.fillMaxSize().background(bg).cornerRadius(20.dp).padding(horizontal = 12.dp, vertical = 6.dp)
+            Column(GlanceModifier.fillMaxSize().background(bg).cornerRadius(24.dp).padding(horizontal = 12.dp, vertical = 1.dp)
                 .clickable(actionStartActivity<MainActivity>()),
                 verticalAlignment = Alignment.CenterVertically, horizontalAlignment = Alignment.CenterHorizontally) {
-                Text(d.next, maxLines = 1, style = TextStyle(color = gold, fontWeight = FontWeight.Bold, fontSize = 19.sp))
-                Text(d.nextTime, maxLines = 1, style = TextStyle(color = dim, fontSize = 13.sp))
-                AndroidRemoteViews(countdown(ctx, d.remainingMs, 20f, cdColor), GlanceModifier.wrapContentWidth().wrapContentHeight())
+                OasisText(d.next, gold, 12f, bold = true, maxLines = 1, heightEm = 1.70f)
+                OasisText(d.nextTime, dim, 10f, maxLines = 1, heightEm = 1.85f)
+                AndroidRemoteViews(countdown(ctx, d.remainingMs, 12f, cdColor), GlanceModifier.wrapContentWidth().wrapContentHeight())
             }
         }
     }
@@ -77,6 +78,7 @@ class NextPrayerWidget : GlanceAppWidget() {
         setChronometer(R.id.countdown, SystemClock.elapsedRealtime() + remainingMs, null, true)
         setChronometerCountDown(R.id.countdown, true)
         setTextViewTextSize(R.id.countdown, TypedValue.COMPLEX_UNIT_SP, sp)
+        setInt(R.id.countdown, "setHeight", (sp * ctx.resources.displayMetrics.scaledDensity * 1.50f).roundToInt())
         color?.let { setTextColor(R.id.countdown, it) }
     }
 }

@@ -10,6 +10,7 @@ import com.midroid.prayertimes.domain.Place
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 
+/** GOLD قديم: ذاب في الوضع الداكن ويُحفظ الاسم لقراءة القيم المخزنة فقط. */
 enum class ThemeMode { SYSTEM, LIGHT, DARK, GOLD }
 
 /** Sound for an audible alert: bundled chime, bundled adhan recording, or the user's own file (SAF uri). */
@@ -106,7 +107,7 @@ class SettingsRepo(context: Context) {
                 method = enumOr("method", Method.OMAN), asr = enumOr("asr", Asr.SHAFI), highLat = enumOr("highlat", HighLat.NONE),
                 adjustments = List(6) { sp.getInt("adj_$it", 0) },
             ),
-            place = manual ?: place, hijriAdjust = sp.getInt("hijri_adj", 0), theme = enumOr("theme", ThemeMode.SYSTEM),
+            place = manual ?: place, hijriAdjust = sp.getInt("hijri_adj", 0), theme = enumOr("theme", ThemeMode.SYSTEM).let { if (it == ThemeMode.GOLD) ThemeMode.DARK else it },
             alerts = List(6) { i -> sp.getString("alert_$i", null)?.let { v -> AlertMode.entries.firstOrNull { it.name == v } } ?: AppSettings.DEFAULT_ALERTS[i] },
             reminderMinutes = sp.getInt("reminder_min", 0),
             sounds = List(6) { i -> enumOr("sound_$i", SoundChoice.ADHAN) },

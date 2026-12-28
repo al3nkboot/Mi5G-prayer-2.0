@@ -45,18 +45,26 @@ class NextWidgetTest {
     }
 
     @OptIn(ExperimentalGlanceApi::class)
-    @Test fun smallWidgetComposes() {
-        val rv = runBlocking { NextPrayerWidget().compose(ctx, size = DpSize(130.dp, 60.dp)) }
-        val parent = FrameLayout(ctx)
-        val v = rv.apply(ctx, parent)
-        val dens = ctx.resources.displayMetrics.density
+    private fun renderSmall(name: String, night: Boolean) {
+        val c = if (night) ctx.createConfigurationContext(android.content.res.Configuration(ctx.resources.configuration).apply {
+            uiMode = (uiMode and android.content.res.Configuration.UI_MODE_NIGHT_MASK.inv()) or android.content.res.Configuration.UI_MODE_NIGHT_YES }) else ctx
+        val rv = runBlocking { NextPrayerWidget().compose(c, size = DpSize(130.dp, 60.dp)) }
+        val parent = FrameLayout(c)
+        val v = rv.apply(c, parent)
+        val dens = c.resources.displayMetrics.density
         val w = (130 * dens).toInt(); val h = (60 * dens).toInt()
         parent.addView(v)
         parent.measure(View.MeasureSpec.makeMeasureSpec(w, View.MeasureSpec.EXACTLY), View.MeasureSpec.makeMeasureSpec(h, View.MeasureSpec.EXACTLY))
         parent.layout(0, 0, w, h)
         val bmp = Bitmap.createBitmap(w, h, Bitmap.Config.ARGB_8888)
         parent.draw(Canvas(bmp))
-        File("build/screenshots").apply { mkdirs() }.let { File(it, "w_small_ar_light.png").outputStream().use { o -> bmp.compress(Bitmap.CompressFormat.PNG, 100, o) } }
+        File("build/screenshots").apply { mkdirs() }.let { File(it, "$name.png").outputStream().use { o -> bmp.compress(Bitmap.CompressFormat.PNG, 100, o) } }
         assertTrue(bmp.width > 0 && bmp.height > 0)
+    }
+
+    @OptIn(ExperimentalGlanceApi::class)
+    @Test fun smallWidgetComposes() {
+        renderSmall("w_small_ar_light", false)
+        renderSmall("w_small_ar_dark", true)
     }
 }

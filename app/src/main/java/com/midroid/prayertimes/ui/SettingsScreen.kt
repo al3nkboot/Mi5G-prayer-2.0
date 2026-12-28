@@ -1,5 +1,7 @@
 package com.midroid.prayertimes.ui
 
+import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.selection.selectable
@@ -11,6 +13,7 @@ import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
@@ -31,18 +34,19 @@ import com.midroid.prayertimes.domain.Prayer
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun SettingsScreen(s: AppSettings, perms: Perms, update: ((AppSettings) -> AppSettings) -> Unit, onExact: () -> Unit, onGrantNotif: () -> Unit, onAbout: () -> Unit = {}, onDnd: () -> Unit = {}, onReliability: () -> Unit = {}, onBack: () -> Unit) {
-    Scaffold(topBar = {
+    Scaffold(containerColor = MaterialTheme.colorScheme.background, topBar = {
         TopAppBar(title = { Text(stringResource(R.string.settings)) },
+            colors = TopAppBarDefaults.topAppBarColors(containerColor = MaterialTheme.colorScheme.background),
             navigationIcon = { IconButton(onClick = onBack) { Icon(Icons.AutoMirrored.Filled.ArrowBack, stringResource(R.string.back)) } })
     }) { pad ->
-        Column(Modifier.padding(pad).fillMaxSize().verticalScroll(rememberScrollState()).padding(horizontal = 16.dp)) {
+        Column(Modifier.padding(pad).fillMaxSize().background(MaterialTheme.colorScheme.background).verticalScroll(rememberScrollState()).padding(horizontal = Oasis.gapLg).padding(vertical = Oasis.gapMd)) {
             Section(stringResource(R.string.notifications))
             if (!perms.notifications) NoticeCard(stringResource(R.string.notif_perm_off), stringResource(R.string.grant), onGrantNotif)
             else if (!perms.exact) NoticeCard(stringResource(R.string.exact_off), stringResource(R.string.fix), onExact)
-            OutlinedButton(onClick = onReliability, modifier = Modifier.fillMaxWidth().padding(top = 8.dp).testTag("reliability")) { Text(stringResource(R.string.reliability_entry)) }
+            OutlinedButton(onClick = onReliability, shape = Oasis.shapeMd, modifier = Modifier.fillMaxWidth().padding(top = Oasis.gapSm).testTag("reliability")) { Text(stringResource(R.string.reliability_entry)) }
             Prayer.entries.forEach { p ->
-                Row(Modifier.fillMaxWidth().padding(vertical = 4.dp), verticalAlignment = Alignment.CenterVertically) {
-                    Text(prayerName(p), Modifier.weight(1f), style = MaterialTheme.typography.bodyLarge)
+                Column(Modifier.fillMaxWidth().padding(vertical = Oasis.gapXs)) {
+                    Text(prayerName(p), style = MaterialTheme.typography.bodyLarge)
                     SingleChoiceSegmentedButtonRow(Modifier.testTag("alert_${p.name}")) {
                         listOf(AlertMode.OFF to R.string.mode_off, AlertMode.SILENT to R.string.mode_silent, AlertMode.ADHAN to R.string.mode_adhan).forEachIndexed { i, (m, r) ->
                             SegmentedButton(selected = s.alerts[p.ordinal] == m, onClick = { update { st -> st.copy(alerts = st.alerts.toMutableList().also { it[p.ordinal] = m }) } },
@@ -56,7 +60,7 @@ fun SettingsScreen(s: AppSettings, perms: Perms, update: ((AppSettings) -> AppSe
                 { update { it.copy(reminderMinutes = opts[(opts.indexOf(it.reminderMinutes) - 1).coerceAtLeast(0)]) } },
                 { update { it.copy(reminderMinutes = opts[(opts.indexOf(it.reminderMinutes) + 1).coerceAtMost(opts.size - 1)]) } })
             Text(stringResource(R.string.audio_note), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
-            HorizontalDivider(Modifier.padding(top = 12.dp))
+            HorizontalDivider(Modifier.padding(top = Oasis.gapMd))
             Section(stringResource(R.string.auto_silent))
             Toggle(stringResource(R.string.auto_silent_toggle), s.autoSilent, "auto_silent") { v -> update { it.copy(autoSilent = v) } }
             if (s.autoSilent) {
@@ -65,14 +69,14 @@ fun SettingsScreen(s: AppSettings, perms: Perms, update: ((AppSettings) -> AppSe
                 Stepper(stringResource(R.string.silent_duration), stringResource(R.string.minutes_fmt, s.silentMinutes),
                     { update { it.copy(silentMinutes = mins[(mins.indexOf(it.silentMinutes) - 1).coerceAtLeast(0)]) } },
                     { update { it.copy(silentMinutes = mins[(mins.indexOf(it.silentMinutes) + 1).coerceIn(0, mins.size - 1)]) } })
-                SingleChoiceSegmentedButtonRow(Modifier.fillMaxWidth().padding(vertical = 4.dp)) {
+                SingleChoiceSegmentedButtonRow(Modifier.fillMaxWidth().padding(vertical = Oasis.gapXs)) {
                     listOf(true to R.string.vibrate, false to R.string.mode_silent).forEachIndexed { i, (v, r) ->
                         SegmentedButton(selected = s.silentVibrate == v, onClick = { update { it.copy(silentVibrate = v) } }, shape = SegmentedButtonDefaults.itemShape(i, 2), icon = {}) { Text(stringResource(r)) }
                     }
                 }
                 Text(stringResource(R.string.auto_silent_note), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
             }
-            HorizontalDivider(Modifier.padding(top = 12.dp))
+            HorizontalDivider(Modifier.padding(top = Oasis.gapMd))
             Section(stringResource(R.string.adhkar_title))
             val offs = listOf(0, 15, 30, 45, 60, 90, 120)
             Toggle(stringResource(R.string.adhkar_am_toggle), s.adhkarAm, "adhkar_am") { v -> update { it.copy(adhkarAm = v) } }
@@ -90,7 +94,7 @@ fun SettingsScreen(s: AppSettings, perms: Perms, update: ((AppSettings) -> AppSe
                     { update { st -> st.copy(sleepReminderMinutes = ((st.sleepReminderMinutes - 15).coerceAtLeast(0) / 5) * 5) } },
                     { update { st -> st.copy(sleepReminderMinutes = ((st.sleepReminderMinutes + 15).coerceAtMost(23 * 60 + 55) / 5) * 5) } })
             }
-            HorizontalDivider(Modifier.padding(top = 12.dp))
+            HorizontalDivider(Modifier.padding(top = Oasis.gapMd))
             Section(stringResource(R.string.ramadan_title))
             Toggle(stringResource(R.string.ramadan_on), s.ramadanOn, "ramadan_on") { v -> update { it.copy(ramadanOn = v) } }
             Text(stringResource(R.string.ramadan_auto_note), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
@@ -105,7 +109,7 @@ fun SettingsScreen(s: AppSettings, perms: Perms, update: ((AppSettings) -> AppSe
                     { update { it.copy(imsakReminderMin = remOpts[(remOpts.indexOf(it.imsakReminderMin) - 1).coerceAtLeast(0)]) } },
                     { update { it.copy(imsakReminderMin = remOpts[(remOpts.indexOf(it.imsakReminderMin) + 1).coerceAtMost(remOpts.size - 1)]) } })
             }
-            HorizontalDivider(Modifier.padding(top = 12.dp))
+            HorizontalDivider(Modifier.padding(top = Oasis.gapMd))
             Section(stringResource(R.string.fasting_title))
             Text(stringResource(R.string.fasting_note), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
             Toggle(stringResource(R.string.fasting_white), s.fastWhite, "fast_white") { v -> update { it.copy(fastWhite = v) } }
@@ -116,7 +120,7 @@ fun SettingsScreen(s: AppSettings, perms: Perms, update: ((AppSettings) -> AppSe
                     { update { it.copy(fastAfterIshaMin = afterIsha[(afterIsha.indexOf(it.fastAfterIshaMin) - 1).coerceAtLeast(0)]) } },
                     { update { it.copy(fastAfterIshaMin = afterIsha[(afterIsha.indexOf(it.fastAfterIshaMin) + 1).coerceAtMost(afterIsha.size - 1)]) } })
             }
-            HorizontalDivider(Modifier.padding(top = 12.dp))
+            HorizontalDivider(Modifier.padding(top = Oasis.gapMd))
             Section(stringResource(R.string.friday_title))
             Toggle(stringResource(R.string.friday_on), s.fridayOn, "friday_on") { v -> update { it.copy(fridayOn = v) } }
             if (s.fridayOn) {
@@ -125,18 +129,18 @@ fun SettingsScreen(s: AppSettings, perms: Perms, update: ((AppSettings) -> AppSe
                     { update { st -> st.copy(fridayMinutes = ((st.fridayMinutes - 15).coerceAtLeast(0) / 5) * 5) } },
                     { update { st -> st.copy(fridayMinutes = ((st.fridayMinutes + 15).coerceAtMost(23 * 60 + 55) / 5) * 5) } })
             }
-            HorizontalDivider(Modifier.padding(top = 12.dp))
+            HorizontalDivider(Modifier.padding(top = Oasis.gapMd))
             Section(stringResource(R.string.occasions_title))
             Toggle(stringResource(R.string.occasions_remind_eve), s.occasionsOn, "occasions_on") { v -> update { it.copy(occasionsOn = v) } }
             if (s.occasionsOn) Toggle(stringResource(R.string.occasions_remind_day), s.occasionsDayOn, "occasions_day_on") { v -> update { it.copy(occasionsDayOn = v) } }
             Text(stringResource(R.string.occasions_remind_note), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
-            HorizontalDivider(Modifier.padding(top = 12.dp))
+            HorizontalDivider(Modifier.padding(top = Oasis.gapMd))
             Section(stringResource(R.string.travel_title))
             Toggle(stringResource(R.string.travel_on), s.travelOn, "travel_on") { v -> update { it.copy(travelOn = v) } }
             Text(stringResource(R.string.travel_note), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
-            HorizontalDivider(Modifier.padding(top = 12.dp))
+            HorizontalDivider(Modifier.padding(top = Oasis.gapMd))
             SoundSection(s, update)
-            HorizontalDivider(Modifier.padding(top = 12.dp))
+            HorizontalDivider(Modifier.padding(top = Oasis.gapMd))
             Section(stringResource(R.string.calc_method))
             Method.entries.forEach { m -> Choice(methodName(m), s.calc.method == m) { update { it.copy(calc = it.calc.copy(method = m)) } } }
             Section(stringResource(R.string.asr_method))
@@ -165,44 +169,48 @@ fun SettingsScreen(s: AppSettings, perms: Perms, update: ((AppSettings) -> AppSe
                 }
             }
             Section(stringResource(R.string.theme))
-            listOf(ThemeMode.SYSTEM to R.string.theme_system, ThemeMode.LIGHT to R.string.theme_light, ThemeMode.DARK to R.string.theme_dark, ThemeMode.GOLD to R.string.theme_gold)
+            listOf(ThemeMode.SYSTEM to R.string.theme_system, ThemeMode.LIGHT to R.string.theme_light, ThemeMode.DARK to R.string.theme_dark)
                 .forEach { (t, r) -> Choice(stringResource(r), s.theme == t) { update { it.copy(theme = t) } } }
-            Spacer(Modifier.height(16.dp))
+            Spacer(Modifier.height(Oasis.gapLg))
             Text(stringResource(R.string.about), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
-            Text(stringResource(R.string.widget_hint), Modifier.padding(top = 12.dp), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
-            HorizontalDivider(Modifier.padding(top = 12.dp))
+            Text(stringResource(R.string.widget_hint), Modifier.padding(top = Oasis.gapMd), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            HorizontalDivider(Modifier.padding(top = Oasis.gapMd))
             val uriHandler = androidx.compose.ui.platform.LocalUriHandler.current
             if (BuildConfig.SHOW_PAYPAL) {
-                OutlinedButton(onClick = { runCatching { uriHandler.openUri(PAYPAL_URL) } }, modifier = Modifier.fillMaxWidth().padding(top = 12.dp).testTag("support_paypal")) { Text(stringResource(R.string.support_paypal_btn)) }
+                OutlinedButton(onClick = { runCatching { uriHandler.openUri(PAYPAL_URL) } }, shape = Oasis.shapeMd, modifier = Modifier.fillMaxWidth().padding(top = Oasis.gapMd).testTag("support_paypal")) { Text(stringResource(R.string.support_paypal_btn)) }
             }
-            OutlinedButton(onClick = onAbout, modifier = Modifier.fillMaxWidth().padding(top = 8.dp).testTag("about")) { Text(stringResource(R.string.about_title)) }
-            Spacer(Modifier.height(24.dp))
+            OutlinedButton(onClick = onAbout, shape = Oasis.shapeMd, modifier = Modifier.fillMaxWidth().padding(top = Oasis.gapSm).testTag("about")) { Text(stringResource(R.string.about_title)) }
+            Spacer(Modifier.height(Oasis.gapXl))
         }
     }
 }
 
 @Composable private fun Section(t: String) {
-    Text(t, Modifier.padding(top = 18.dp, bottom = 4.dp), style = MaterialTheme.typography.titleSmall, color = MaterialTheme.colorScheme.primary, fontWeight = FontWeight.Bold)
+    Text(t, Modifier.padding(top = Oasis.gapLg, bottom = Oasis.gapXs), style = MaterialTheme.typography.titleSmall, color = MaterialTheme.colorScheme.primary, fontWeight = FontWeight.Bold)
 }
 
 @Composable private fun Choice(label: String, selected: Boolean, onClick: () -> Unit) {
-    Row(Modifier.fillMaxWidth().selectable(selected, onClick = onClick, role = Role.RadioButton).padding(vertical = 6.dp), verticalAlignment = Alignment.CenterVertically) {
+    Row(Modifier.fillMaxWidth().selectable(selected, onClick = onClick, role = Role.RadioButton).padding(vertical = Oasis.gapSm), verticalAlignment = Alignment.CenterVertically) {
         RadioButton(selected, null); Spacer(Modifier.width(10.dp)); Text(label, style = MaterialTheme.typography.bodyLarge)
     }
 }
 
 @Composable private fun Toggle(label: String, checked: Boolean, tag: String, onChange: (Boolean) -> Unit) {
-    Row(Modifier.fillMaxWidth().toggleable(checked, onValueChange = onChange, role = Role.Switch).padding(vertical = 6.dp).testTag(tag), verticalAlignment = Alignment.CenterVertically) {
+    val c = MaterialTheme.colorScheme
+    Row(Modifier.fillMaxWidth().padding(vertical = 2.dp).clip(Oasis.shapeMd).background(c.surface).border(1.dp, c.outlineVariant, Oasis.shapeMd).toggleable(checked, onValueChange = onChange, role = Role.Switch).padding(horizontal = Oasis.gapLg, vertical = Oasis.gapMd).testTag(tag), verticalAlignment = Alignment.CenterVertically) {
         Text(label, Modifier.weight(1f), style = MaterialTheme.typography.bodyLarge); Switch(checked, null)
     }
 }
 
 @Composable private fun Stepper(label: String, value: String, minus: () -> Unit, plus: () -> Unit) {
-    Row(Modifier.fillMaxWidth().padding(vertical = 2.dp), verticalAlignment = Alignment.CenterVertically) {
-        Text(label, Modifier.weight(1f), style = MaterialTheme.typography.bodyLarge)
-        OutlinedIconButton(onClick = minus) { Text("−") }
-        Text(value, Modifier.widthIn(min = 72.dp).padding(horizontal = 8.dp), style = MaterialTheme.typography.titleMedium, textAlign = androidx.compose.ui.text.style.TextAlign.Center)
-        OutlinedIconButton(onClick = plus) { Text("+") }
+    val c = MaterialTheme.colorScheme
+    Column(Modifier.fillMaxWidth().padding(vertical = Oasis.gapXs).clip(Oasis.shapeMd).background(c.surface).border(1.dp, c.outlineVariant, Oasis.shapeMd).padding(horizontal = Oasis.gapLg, vertical = Oasis.gapSm)) {
+        Row(Modifier.fillMaxWidth().padding(vertical = 2.dp), verticalAlignment = Alignment.CenterVertically) {
+            Text(label, Modifier.weight(1f), style = MaterialTheme.typography.bodyLarge)
+            OutlinedIconButton(onClick = minus, shape = Oasis.shapeSm) { Text("−") }
+            Text(value, Modifier.widthIn(min = 72.dp).padding(horizontal = Oasis.gapSm), style = MaterialTheme.typography.titleMedium, textAlign = androidx.compose.ui.text.style.TextAlign.Center)
+            OutlinedIconButton(onClick = plus, shape = Oasis.shapeSm) { Text("+") }
+        }
     }
 }
 
@@ -223,8 +231,8 @@ private fun SoundSection(s: AppSettings, update: ((AppSettings) -> AppSettings) 
     Section(stringResource(R.string.sound))
     val labels = listOf(SoundChoice.CHIME to R.string.snd_chime, SoundChoice.ADHAN to R.string.snd_adhan, SoundChoice.CUSTOM to R.string.snd_custom)
     Prayer.entries.filter { s.alerts[it.ordinal] == AlertMode.ADHAN }.forEach { p ->
-        Row(Modifier.fillMaxWidth().padding(vertical = 4.dp), verticalAlignment = Alignment.CenterVertically) {
-            Text(prayerName(p), Modifier.weight(1f), style = MaterialTheme.typography.bodyLarge)
+        Column(Modifier.fillMaxWidth().padding(vertical = Oasis.gapXs)) {
+            Text(prayerName(p), style = MaterialTheme.typography.bodyLarge)
             SingleChoiceSegmentedButtonRow(Modifier.testTag("sound_${p.name}")) {
                 labels.forEachIndexed { i, (c, r) ->
                     SegmentedButton(selected = s.sounds[p.ordinal] == c, enabled = c != SoundChoice.CUSTOM || s.customUri != null,
@@ -235,14 +243,14 @@ private fun SoundSection(s: AppSettings, update: ((AppSettings) -> AppSettings) 
         }
     }
     Text(if (s.customName != null) stringResource(R.string.my_file, s.customName) else stringResource(R.string.no_file),
-        Modifier.padding(top = 8.dp), style = MaterialTheme.typography.bodyMedium)
+        Modifier.padding(top = Oasis.gapSm), style = MaterialTheme.typography.bodyMedium)
     val lost = s.customUri != null && remember(s.customUri) { !Sounds.customReadable(ctx, s.customUri) }
     if (lost) Text(stringResource(R.string.file_lost), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.error)
-    OutlinedButton(onClick = { picker.launch(arrayOf("audio/*")) }, modifier = Modifier.testTag("choose_file")) { Text(stringResource(R.string.choose_file)) }
-    Row(Modifier.fillMaxWidth().padding(top = 4.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+    OutlinedButton(onClick = { picker.launch(arrayOf("audio/*")) }, shape = Oasis.shapeMd, modifier = Modifier.testTag("choose_file")) { Text(stringResource(R.string.choose_file)) }
+    Row(Modifier.fillMaxWidth().padding(top = Oasis.gapXs), horizontalArrangement = Arrangement.spacedBy(Oasis.gapSm)) {
         labels.forEach { (c, r) ->
             val isPlaying = playing == c
-            FilledTonalButton(enabled = c != SoundChoice.CUSTOM || s.customUri != null, onClick = {
+            FilledTonalButton(enabled = c != SoundChoice.CUSTOM || s.customUri != null, shape = Oasis.shapeMd, onClick = {
                 if (isPlaying) { Sounds.stopPreview(); playing = null }
                 else { Sounds.playPreview(ctx, c, s.customUri) { playing = null }; playing = c }
             }) { Text((if (isPlaying) "■ " else "▶ ") + stringResource(r), style = MaterialTheme.typography.labelMedium) }

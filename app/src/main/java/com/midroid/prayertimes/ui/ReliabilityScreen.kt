@@ -6,6 +6,8 @@ import android.net.Uri
 import android.os.Build
 import android.os.PowerManager
 import android.provider.Settings
+import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
@@ -15,6 +17,7 @@ import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalLifecycleOwner
 import androidx.compose.ui.platform.testTag
@@ -62,20 +65,22 @@ fun ReliabilityScreen(s: AppSettings, onGrantNotif: () -> Unit, onBack: () -> Un
     }
     val log = remember(tick) { NotifLogStore.read(ctx).reversed() }
     val maker = remember { manufacturerOf(Build.MANUFACTURER) }
-    Scaffold(topBar = {
+    Scaffold(containerColor = MaterialTheme.colorScheme.background, topBar = {
         TopAppBar(title = { Text(stringResource(R.string.reliability_title)) },
+            colors = TopAppBarDefaults.topAppBarColors(containerColor = MaterialTheme.colorScheme.background),
             navigationIcon = { IconButton(onClick = onBack) { Icon(Icons.AutoMirrored.Filled.ArrowBack, stringResource(R.string.back)) } })
     }) { pad ->
-        Column(Modifier.padding(pad).fillMaxSize().verticalScroll(rememberScrollState()).padding(horizontal = 16.dp)) {
+        Column(Modifier.padding(pad).fillMaxSize().background(MaterialTheme.colorScheme.background).verticalScroll(rememberScrollState()).padding(horizontal = Oasis.gapLg).padding(vertical = Oasis.gapMd)) {
             Text(stringResource(R.string.reliability_intro), Modifier.padding(top = 12.dp),
                 style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
             Card(Modifier.fillMaxWidth().padding(top = 12.dp).testTag("reliability_summary"),
+                shape = Oasis.shapeMd,
                 colors = CardDefaults.cardColors(containerColor =
                     if (checks.allOk) MaterialTheme.colorScheme.primaryContainer else MaterialTheme.colorScheme.secondaryContainer)) {
                 Text(
                     if (checks.allOk) stringResource(R.string.reliability_all_ok)
                     else stringResource(R.string.reliability_needs_action, checks.actionCount),
-                    Modifier.padding(14.dp), style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
+                    Modifier.padding(Oasis.gapLg), style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
             }
             CheckRow(R.string.exact_title, R.string.reliability_exact_desc, checks.exactAlarm, "reliability_exact") {
                 openSettings(ctx, if (Build.VERSION.SDK_INT >= 31)
@@ -100,7 +105,7 @@ fun ReliabilityScreen(s: AppSettings, onGrantNotif: () -> Unit, onBack: () -> Un
             Text(stringResource(R.string.reliability_test_note), style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant)
             val testTitle = stringResource(R.string.reliability_test_title)
-            Row(Modifier.padding(top = 8.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            Row(Modifier.padding(top = Oasis.gapSm), horizontalArrangement = Arrangement.spacedBy(Oasis.gapSm)) {
                 Button(onClick = {
                     val i = s.alerts.indexOfFirst { it == AlertMode.ADHAN }.takeIf { it >= 0 } ?: 4
                     runCatching {
@@ -108,20 +113,20 @@ fun ReliabilityScreen(s: AppSettings, onGrantNotif: () -> Unit, onBack: () -> Un
                             .putExtra(AdhanService.EXTRA_TITLE, testTitle)
                             .putExtra(AdhanService.EXTRA_SOUND, s.sounds[i].name))
                     }
-                }, Modifier.testTag("reliability_test_adhan")) { Text(stringResource(R.string.reliability_test)) }
+                }, Modifier.testTag("reliability_test_adhan"), shape = Oasis.shapeMd) { Text(stringResource(R.string.reliability_test)) }
                 OutlinedButton(onClick = {
                     runCatching { ctx.startService(Intent(ctx, AdhanService::class.java).setAction(AdhanService.ACTION_STOP)) }
-                }) { Text(stringResource(R.string.stop)) }
+                }, shape = Oasis.shapeMd) { Text(stringResource(R.string.stop)) }
             }
             SectionTitle(R.string.reliability_log_title)
             if (log.isEmpty()) Text(stringResource(R.string.reliability_log_empty), style = MaterialTheme.typography.bodyMedium)
             else {
                 val fmt = remember { SimpleDateFormat("yyyy-MM-dd HH:mm", Locale.getDefault()) }
                 log.forEach { e ->
-                    Row(Modifier.fillMaxWidth().padding(vertical = 3.dp)) {
+                    Row(Modifier.fillMaxWidth().padding(vertical = Oasis.gapXs)) {
                         Text(fmt.format(Date(e.atMillis)), style = MaterialTheme.typography.bodySmall,
                             color = MaterialTheme.colorScheme.onSurfaceVariant)
-                        Spacer(Modifier.width(10.dp))
+                        Spacer(Modifier.width(Oasis.gapSm))
                         Text(e.title, Modifier.weight(1f), style = MaterialTheme.typography.bodyMedium)
                     }
                 }
@@ -148,13 +153,14 @@ private fun openSettings(ctx: Context, intent: Intent?) {
 
 @Composable
 private fun SectionTitle(res: Int) {
-    Text(stringResource(res), Modifier.padding(top = 20.dp, bottom = 4.dp),
+    Text(stringResource(res), Modifier.padding(top = Oasis.gapXl, bottom = Oasis.gapXs),
         style = MaterialTheme.typography.titleSmall, color = MaterialTheme.colorScheme.primary, fontWeight = FontWeight.Bold)
 }
 
 @Composable
 private fun CheckRow(titleRes: Int, descRes: Int, ok: Boolean, tag: String, onFix: () -> Unit) {
-    Row(Modifier.fillMaxWidth().padding(top = 14.dp).testTag(tag), verticalAlignment = Alignment.Top) {
+    val c = MaterialTheme.colorScheme
+    Row(Modifier.fillMaxWidth().padding(top = Oasis.gapMd).clip(Oasis.shapeMd).background(c.surface).border(1.dp, c.outlineVariant, Oasis.shapeMd).padding(Oasis.gapMd).testTag(tag), verticalAlignment = Alignment.Top) {
         Column(Modifier.weight(1f)) {
             Text(stringResource(titleRes), style = MaterialTheme.typography.bodyLarge, fontWeight = FontWeight.Bold)
             Text(stringResource(descRes), style = MaterialTheme.typography.bodySmall,

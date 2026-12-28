@@ -46,6 +46,7 @@ import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.launch
 import java.time.DayOfWeek
 import java.time.ZonedDateTime
+import kotlin.math.roundToInt
 
 /** Everything the widget shows, computed once per update (pure). */
 data class WidgetData(
@@ -115,53 +116,52 @@ class PrayerWidget : GlanceAppWidget() {
             ThemeMode.LIGHT -> ColorProvider(day = Color(day), night = Color(day))
             ThemeMode.DARK, ThemeMode.GOLD -> ColorProvider(day = Color(night), night = Color(night))
         }
-        val bg = col(0xFFFFFCF5, 0xFF152424)
-        val fg = col(0xFF1B1C1A, 0xFFE3E6E3)
-        val dim = col(0xFF5B5A52, 0xFFB4C2BF)
-        val gold = col(0xFF9A6B00, 0xFFE9B949)
-        val hl = col(0xFFCFE8E2, 0xFF14504B)
-        val hlFg = col(0xFF0F4C4A, 0xFFCFF3EC)
+        val bg = col(0xFFFFFBF2, 0xFF201910)
+        val fg = col(0xFF2A2118, 0xFFF0E6D6)
+        val dim = col(0xFF6B5B45, 0xFFC7B79E)
+        val gold = col(0xFFB7791F, 0xFFE9B949)
+        val hl = col(0xFFF3E1BF, 0xFF4A3410)
+        val hlFg = col(0xFF3E2B0A, 0xFFF6E3BE)
         val size = LocalSize.current
         val wide = size.width >= WIDE.width && size.height >= WIDE.height
         val tall = wide && size.height >= TALL.height
-        val cdColor = when (theme) { ThemeMode.LIGHT -> 0xFF0F4C4A.toInt(); ThemeMode.DARK, ThemeMode.GOLD -> 0xFF7FD3C6.toInt(); else -> null }
+        val cdColor = when (theme) { ThemeMode.LIGHT -> 0xFFB7791F.toInt(); ThemeMode.DARK, ThemeMode.GOLD -> 0xFFE9B949.toInt(); else -> null }
         // RemoteViews are inflated in the launcher: force the app's direction via a container view
         AndroidRemoteViews(RemoteViews(ctx.packageName, if (d.rtl) R.layout.widget_root_rtl else R.layout.widget_root_ltr), R.id.widget_root,
             GlanceModifier.fillMaxSize()) {
-        Column(GlanceModifier.fillMaxSize().background(bg).cornerRadius(20.dp).padding(horizontal = 12.dp, vertical = if (wide) 10.dp else 6.dp)
+        Column(GlanceModifier.fillMaxSize().background(bg).cornerRadius(24.dp).padding(horizontal = 12.dp, vertical = if (wide) 8.dp else 4.dp)
             .clickable(actionStartActivity<MainActivity>()), verticalAlignment = Alignment.CenterVertically) {
             if (wide || size.height >= 80.dp) Row(GlanceModifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
-                Text(d.city, GlanceModifier.defaultWeight(), maxLines = 1, style = TextStyle(color = fg, fontWeight = FontWeight.Bold, fontSize = 13.sp))
-                Text(d.hijri, maxLines = 1, style = TextStyle(color = gold, fontSize = 12.sp))
+                Box(GlanceModifier.defaultWeight()) { OasisText(d.city, fg, 12f, bold = true, maxLines = 1, heightEm = 1.70f) }
+                OasisText(d.hijri, gold, 11f, maxLines = 1, heightEm = 1.85f)
             }
             Row(GlanceModifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
-                val name = TextStyle(color = gold, fontWeight = FontWeight.Bold, fontSize = if (tall) 24.sp else 19.sp)
-                val time = TextStyle(color = dim, fontSize = if (tall) 15.sp else 13.sp)
+                val nameSp = if (tall) 23f else 16f
+                val timeSp = if (tall) 15f else if (wide) 12f else 11f
                 if (wide && !tall) Row(GlanceModifier.defaultWeight(), verticalAlignment = Alignment.CenterVertically) { // one line saves height in 4x2
-                    Text(d.next, maxLines = 1, style = name); Spacer(GlanceModifier.width(8.dp)); Text(d.nextTime, maxLines = 1, style = time)
+                    OasisText(d.next, gold, nameSp, bold = true, maxLines = 1, heightEm = 1.70f); Spacer(GlanceModifier.width(8.dp)); OasisText(d.nextTime, dim, timeSp, maxLines = 1, heightEm = 1.85f)
                 } else Column(GlanceModifier.defaultWeight()) {
-                    Text(d.next, maxLines = 1, style = name)
-                    Text(d.nextTime, maxLines = 1, style = time)
+                    OasisText(d.next, gold, nameSp, bold = true, maxLines = 1, heightEm = 1.70f)
+                    OasisText(d.nextTime, dim, timeSp, maxLines = 1, heightEm = 1.85f)
                 }
-                AndroidRemoteViews(countdown(ctx, d.remainingMs, if (tall) 30f else if (wide) 22f else 20f, cdColor), GlanceModifier.wrapContentWidth().wrapContentHeight())
+                AndroidRemoteViews(countdown(ctx, d.remainingMs, if (tall) 30f else if (wide) 20f else 16f, cdColor), GlanceModifier.wrapContentWidth().wrapContentHeight())
             }
             if (tall) {
                 Spacer(GlanceModifier.height(2.dp))
                 d.rows.forEach { (name, time, on) ->
-                    val st = TextStyle(color = if (on) hlFg else fg, fontSize = 15.sp, fontWeight = if (on) FontWeight.Bold else FontWeight.Normal)
-                    Row(GlanceModifier.fillMaxWidth().cornerRadius(10.dp).background(if (on) hl else bg).padding(horizontal = 10.dp, vertical = 1.dp)) {
-                        Text(name, GlanceModifier.defaultWeight(), style = st)
-                        Text(time, style = st)
+                    Row(GlanceModifier.fillMaxWidth().cornerRadius(12.dp).background(if (on) hl else bg).padding(horizontal = 10.dp, vertical = 1.dp)) {
+                        Box(GlanceModifier.defaultWeight()) { OasisText(name, if (on) hlFg else fg, 15f, bold = on, maxLines = 1, heightEm = 1.70f) }
+                        OasisText(time, if (on) hlFg else fg, 15f, bold = on, maxLines = 1, heightEm = 1.85f)
                     }
                 }
             } else if (wide) {
-                Spacer(GlanceModifier.height(4.dp))
+                Spacer(GlanceModifier.height(2.dp))
                 Row(GlanceModifier.fillMaxWidth()) {
                     d.rows.forEach { (name, time, on) ->
-                        Column(GlanceModifier.defaultWeight().cornerRadius(10.dp).background(if (on) hl else bg).padding(vertical = 1.dp),
+                        Column(GlanceModifier.defaultWeight().cornerRadius(12.dp).background(if (on) hl else bg).padding(vertical = 1.dp),
                             horizontalAlignment = Alignment.CenterHorizontally) {
-                            Text(name, maxLines = 1, style = TextStyle(color = if (on) hlFg else dim, fontSize = 12.sp, fontWeight = if (on) FontWeight.Bold else FontWeight.Normal))
-                            Text(time.substringBefore(' '), maxLines = 1, style = TextStyle(color = if (on) hlFg else fg, fontSize = 14.sp, fontWeight = FontWeight.Bold))
+                            OasisText(name, if (on) hlFg else dim, 11f, bold = on, maxLines = 1, heightEm = 1.70f)
+                            OasisText(time.substringBefore(' '), if (on) hlFg else fg, 13f, bold = true, maxLines = 1, heightEm = 1.45f)
                         }
                     }
                 }
@@ -175,6 +175,7 @@ class PrayerWidget : GlanceAppWidget() {
         setChronometer(R.id.countdown, SystemClock.elapsedRealtime() + remainingMs, null, true)
         setChronometerCountDown(R.id.countdown, true)
         setTextViewTextSize(R.id.countdown, TypedValue.COMPLEX_UNIT_SP, sp)
+        setInt(R.id.countdown, "setHeight", (sp * ctx.resources.displayMetrics.scaledDensity * 1.50f).roundToInt())
         color?.let { setTextColor(R.id.countdown, it) }
     }
 }
