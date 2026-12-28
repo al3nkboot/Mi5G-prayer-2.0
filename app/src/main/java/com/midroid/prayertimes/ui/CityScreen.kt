@@ -1,5 +1,6 @@
 package com.midroid.prayertimes.ui
 
+import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
@@ -27,19 +28,20 @@ fun CityScreen(current: Place, status: String?, onPick: (Place) -> Unit, onLocat
         val t = q.trim().lowercase()
         if (t.isEmpty()) Cities.all else Cities.all.filter { it.nameAr.contains(t) || it.nameEn.lowercase().contains(t) || it.countryEn.lowercase().contains(t) || it.countryAr.contains(t) }
     }
-    Scaffold(topBar = {
+    Scaffold(containerColor = MaterialTheme.colorScheme.background, topBar = {
         TopAppBar(title = { Text(stringResource(R.string.choose_city)) },
+            colors = TopAppBarDefaults.topAppBarColors(containerColor = MaterialTheme.colorScheme.background),
             navigationIcon = { IconButton(onClick = onBack) { Icon(Icons.AutoMirrored.Filled.ArrowBack, stringResource(R.string.back)) } })
     }) { pad ->
-        Column(Modifier.padding(pad).fillMaxSize()) {
-            OutlinedTextField(q, { q = it }, Modifier.fillMaxWidth().padding(horizontal = 16.dp).testTag("search"), singleLine = true,
+        Column(Modifier.padding(pad).fillMaxSize().background(MaterialTheme.colorScheme.background)) {
+            OutlinedTextField(q, { q = it }, Modifier.fillMaxWidth().padding(horizontal = Oasis.gapLg).testTag("search"), singleLine = true,
                 leadingIcon = { Icon(Icons.Filled.Search, null) }, placeholder = { Text(stringResource(R.string.search_city)) })
-            FilledTonalButton(onClick = onLocate, modifier = Modifier.fillMaxWidth().padding(16.dp, 8.dp)) {
-                Icon(Icons.Filled.LocationOn, null); Spacer(Modifier.width(8.dp)); Text(stringResource(R.string.use_location))
+            FilledTonalButton(onClick = onLocate, shape = Oasis.shapeMd, modifier = Modifier.fillMaxWidth().padding(horizontal = Oasis.gapLg, vertical = Oasis.gapSm)) {
+                Icon(Icons.Filled.LocationOn, null); Spacer(Modifier.width(Oasis.gapSm)); Text(stringResource(R.string.use_location))
             }
-            OutlinedButton(onClick = onManual, modifier = Modifier.fillMaxWidth().padding(16.dp, 0.dp).testTag("manual")) { Text(stringResource(R.string.manual_title)) }
-            if (manualActive) Text(stringResource(R.string.manual_active), Modifier.padding(16.dp, 4.dp), color = MaterialTheme.colorScheme.error, style = MaterialTheme.typography.bodySmall)
-            if (status != null) Text(status, Modifier.padding(horizontal = 16.dp), color = MaterialTheme.colorScheme.secondary, style = MaterialTheme.typography.bodySmall)
+            OutlinedButton(onClick = onManual, shape = Oasis.shapeMd, modifier = Modifier.fillMaxWidth().padding(horizontal = Oasis.gapLg, vertical = 0.dp).testTag("manual")) { Text(stringResource(R.string.manual_title)) }
+            if (manualActive) Text(stringResource(R.string.manual_active), Modifier.padding(horizontal = Oasis.gapLg, vertical = Oasis.gapXs), color = MaterialTheme.colorScheme.error, style = MaterialTheme.typography.bodySmall)
+            if (status != null) Text(status, Modifier.padding(horizontal = Oasis.gapLg), color = MaterialTheme.colorScheme.secondary, style = MaterialTheme.typography.bodySmall)
             LazyColumn(Modifier.fillMaxSize()) {
                 items(list, key = { it.id }) { p ->
                     ListItem(
