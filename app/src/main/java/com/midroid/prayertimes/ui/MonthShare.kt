@@ -58,8 +58,8 @@ object MonthShare {
         val headP = Paint(Paint.ANTI_ALIAS_FLAG).apply { textSize = 30f; color = Color.WHITE; typeface = Typeface.DEFAULT_BOLD }
         val cellP = Paint(Paint.ANTI_ALIAS_FLAG).apply { textSize = 30f; color = Color.BLACK }
         val todayP = Paint(Paint.ANTI_ALIAS_FLAG).apply { textSize = 30f; color = Color.BLACK; typeface = Typeface.DEFAULT_BOLD }
-        val headBg = Paint().apply { color = 0xFF00695C.toInt() }
-        val todayBg = Paint().apply { color = 0xFFFFF3E0.toInt() }
+        val headBg = Paint().apply { color = 0xFFB7791F.toInt() }
+        val todayBg = Paint().apply { color = 0xFFF6E7CB.toInt() }
         val lineP = Paint().apply { color = 0xFFBDBDBD.toInt(); strokeWidth = 1f }
         val headers = listOf(headerDate, headerHijri) + Prayer.entries.map(prayerName)
         var x = 0f
