@@ -3,6 +3,7 @@ package com.midroid.prayertimes.ui
 import android.os.Build
 import android.speech.tts.TextToSpeech
 import android.view.HapticFeedbackConstants
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -18,6 +19,7 @@ import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material3.Card
+import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.Icon
@@ -169,6 +171,8 @@ private fun DhikrCard(
             .clickable(enabled = !finished, role = Role.Button, onClickLabel = stringResource(R.string.count_tap), onClick = onCount)
             .testTag("card_${d.id}"),
         shape = Oasis.shapeMd,
+        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
+        border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
     ) {
         Column(Modifier.padding(Oasis.gapMd)) {
             Text(

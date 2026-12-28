@@ -1,5 +1,6 @@
 package com.midroid.prayertimes.ui
 
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -10,11 +11,11 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material3.Card
+import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -61,7 +62,9 @@ fun OccasionsScreen(s: AppSettings, update: ((AppSettings) -> AppSettings) -> Un
                 Spacer(Modifier.height(Oasis.gapSm))
             }
             Spacer(Modifier.height(Oasis.gapSm))
-            Card(Modifier.fillMaxWidth(), shape = Oasis.shapeMd) {
+            Card(Modifier.fillMaxWidth(), shape = Oasis.shapeMd,
+                colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
+                border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant)) {
                 Column(Modifier.padding(Oasis.gapMd)) {
                     ReminderToggle(stringResource(R.string.occasions_remind_eve), s.occasionsOn, "occasions_on") { v ->
                         update { it.copy(occasionsOn = v) }
@@ -91,16 +94,19 @@ private fun ReminderToggle(label: String, checked: Boolean, tag: String, onChang
 private fun OccasionCard(o: Occasion, today: LocalDate, ar: Boolean, hijriAdjust: Int) {
     val c = MaterialTheme.colorScheme
     val ongoing = o.isOngoing(today)
-    Card(Modifier.fillMaxWidth().testTag("occasion_${o.id.name}"), shape = Oasis.shapeMd) {
-        Column(Modifier.padding(Oasis.gapMd)) {
+    Card(Modifier.fillMaxWidth().testTag("occasion_${o.id.name}"), shape = Oasis.shapeMd,
+        colors = CardDefaults.cardColors(containerColor = c.surface),
+        border = BorderStroke(1.dp, c.outlineVariant)) {
+        Column(Modifier.padding(Oasis.gapLg)) {
             Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
                 Text(stringResource(occasionNameRes(o.id)), style = MaterialTheme.typography.titleMedium,
                     fontWeight = FontWeight.Bold, modifier = Modifier.weight(1f))
                 Text(occasionCountdown(o, today), style = MaterialTheme.typography.labelLarge,
+                    fontWeight = FontWeight.SemiBold,
                     color = if (ongoing) c.onPrimary else c.onSecondaryContainer,
-                    modifier = Modifier.clip(RoundedCornerShape(8.dp))
+                    modifier = Modifier.clip(Oasis.pill)
                         .background(if (ongoing) c.primary else c.secondaryContainer)
-                        .padding(horizontal = 8.dp, vertical = 2.dp).testTag("occasion_countdown_${o.id.name}"))
+                        .padding(horizontal = 10.dp, vertical = 3.dp).testTag("occasion_countdown_${o.id.name}"))
             }
             Spacer(Modifier.height(Oasis.gapXs))
             val hijriStart = Hijri.format(Hijri.of(o.start, hijriAdjust), ar)
@@ -117,8 +123,8 @@ private fun OccasionCard(o: Occasion, today: LocalDate, ar: Boolean, hijriAdjust
                     Spacer(Modifier.padding(horizontal = Oasis.gapXs))
                     Text(stringResource(R.string.occasion_fasting_badge), style = MaterialTheme.typography.labelSmall,
                         color = c.onTertiaryContainer,
-                        modifier = Modifier.clip(RoundedCornerShape(8.dp)).background(c.tertiaryContainer)
-                            .padding(horizontal = 8.dp, vertical = 2.dp).testTag("occasion_fasting_${o.id.name}"))
+                        modifier = Modifier.clip(Oasis.pill).background(c.tertiaryContainer)
+                            .padding(horizontal = 10.dp, vertical = 3.dp).testTag("occasion_fasting_${o.id.name}"))
                 }
             }
         }
