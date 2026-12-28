@@ -9,18 +9,22 @@ import android.hardware.SensorManager
 import android.os.Build
 import android.view.HapticFeedbackConstants
 import androidx.compose.foundation.Canvas
+import androidx.compose.foundation.background
+import androidx.compose.foundation.border
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material3.*
-import androidx.compose.material3.ScrollableTabRow
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.geometry.Offset
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.drawscope.rotate
@@ -28,6 +32,7 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
@@ -97,7 +102,7 @@ fun rememberHeading(place: Place): State<Heading?>? {
     return state
 }
 
-@OptIn(ExperimentalMaterial3Api::class)
+@OptIn(ExperimentalLayoutApi::class, ExperimentalMaterial3Api::class)
 @Composable
 fun QiblaScreen(place: Place, onBack: () -> Unit) {
     val target = remember(place) { Qibla.bearing(place.lat, place.lon) }
@@ -109,18 +114,18 @@ fun QiblaScreen(place: Place, onBack: () -> Unit) {
         TopAppBar(title = { Text(stringResource(R.string.qibla)) },
             navigationIcon = { IconButton(onClick = onBack) { Icon(Icons.AutoMirrored.Filled.ArrowBack, stringResource(R.string.back)) } })
     }) { pad ->
-        Column(Modifier.padding(pad).fillMaxSize().verticalScroll(rememberScrollState()).padding(20.dp), horizontalAlignment = Alignment.CenterHorizontally) {
-            Text(placeName(place), style = MaterialTheme.typography.titleMedium)
+        Column(Modifier.padding(pad).fillMaxSize().background(MaterialTheme.colorScheme.background).verticalScroll(rememberScrollState()).padding(horizontal = Oasis.gapLg, vertical = Oasis.gapMd), horizontalAlignment = Alignment.CenterHorizontally) {
+            Text(placeName(place), style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold)
             Text(stringResource(R.string.qibla_bearing, target.roundToInt(), Qibla.distanceKm(place.lat, place.lon).roundToInt()),
                 style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant, textAlign = TextAlign.Center)
-            Spacer(Modifier.height(12.dp))
-            ScrollableTabRow(selectedTabIndex = mode.ordinal, edgePadding = 8.dp) {
-                Tab(mode == QiblaMode.COMPASS, { mode = QiblaMode.COMPASS }, text = { Text(stringResource(R.string.qibla_compass)) }, modifier = Modifier.testTag("qibla_compass"))
-                Tab(mode == QiblaMode.AR, { mode = QiblaMode.AR }, text = { Text(stringResource(R.string.qibla_ar)) }, modifier = Modifier.testTag("qibla_ar_tab"))
-                Tab(mode == QiblaMode.SHADOW, { mode = QiblaMode.SHADOW }, text = { Text(stringResource(R.string.qibla_shadow)) }, modifier = Modifier.testTag("qibla_shadow"))
-                Tab(mode == QiblaMode.SUN, { mode = QiblaMode.SUN }, text = { Text(stringResource(R.string.qibla_sun)) }, modifier = Modifier.testTag("qibla_sun"))
+            Spacer(Modifier.height(Oasis.gapMd))
+            FlowRow(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(Oasis.gapXs), verticalArrangement = Arrangement.spacedBy(Oasis.gapXs)) {
+                QiblaTab(stringResource(R.string.qibla_compass), mode == QiblaMode.COMPASS, Modifier.testTag("qibla_compass")) { mode = QiblaMode.COMPASS }
+                QiblaTab(stringResource(R.string.qibla_ar), mode == QiblaMode.AR, Modifier.testTag("qibla_ar_tab")) { mode = QiblaMode.AR }
+                QiblaTab(stringResource(R.string.qibla_shadow), mode == QiblaMode.SHADOW, Modifier.testTag("qibla_shadow")) { mode = QiblaMode.SHADOW }
+                QiblaTab(stringResource(R.string.qibla_sun), mode == QiblaMode.SUN, Modifier.testTag("qibla_sun")) { mode = QiblaMode.SUN }
             }
-            Spacer(Modifier.height(16.dp))
+            Spacer(Modifier.height(Oasis.gapLg))
             if (mode == QiblaMode.AR) {
                 QiblaAr(place, target, heading?.value, Modifier.fillMaxWidth())
                 return@Column
@@ -131,8 +136,8 @@ fun QiblaScreen(place: Place, onBack: () -> Unit) {
                 return@Column
             }
             if (heading == null) {
-                Card(Modifier.fillMaxWidth().testTag("no_sensor")) {
-                    Text(stringResource(R.string.qibla_no_sensor, target.roundToInt()), Modifier.padding(16.dp), style = MaterialTheme.typography.bodyLarge)
+                Box(Modifier.fillMaxWidth().clip(Oasis.shapeLg).background(MaterialTheme.colorScheme.surface).border(1.dp, MaterialTheme.colorScheme.outlineVariant, Oasis.shapeLg).padding(Oasis.gapLg).testTag("no_sensor")) {
+                    Text(stringResource(R.string.qibla_no_sensor, target.roundToInt()), style = MaterialTheme.typography.bodyLarge)
                 }
                 return@Column
             }
@@ -143,27 +148,50 @@ fun QiblaScreen(place: Place, onBack: () -> Unit) {
                 if (facing && !wasFacing) view.performHapticFeedback(if (Build.VERSION.SDK_INT >= 30) HapticFeedbackConstants.CONFIRM else HapticFeedbackConstants.LONG_PRESS)
                 wasFacing = facing
             }
-            Compass(h?.trueDeg ?: 0.0, target, facing, Modifier.fillMaxWidth().aspectRatio(1f).padding(8.dp))
-            Spacer(Modifier.height(12.dp))
-            Text(
-                when { h == null -> stringResource(R.string.qibla_waiting); facing -> stringResource(R.string.qibla_facing)
-                    else -> stringResource(R.string.qibla_turn, abs(Qibla.delta(target, h.trueDeg)).roundToInt()) },
-                fontSize = 22.sp, fontWeight = FontWeight.Bold, modifier = Modifier.testTag("qibla_status"),
-                color = if (facing) MaterialTheme.colorScheme.secondary else MaterialTheme.colorScheme.onSurface)
+            Compass(h?.trueDeg ?: 0.0, target, facing, Modifier.fillMaxWidth().aspectRatio(1f).padding(Oasis.gapSm))
+            Spacer(Modifier.height(Oasis.gapMd))
+            Box(Modifier.fillMaxWidth().clip(Oasis.shapeLg).background(MaterialTheme.colorScheme.surface).border(1.dp, MaterialTheme.colorScheme.outlineVariant, Oasis.shapeLg).padding(Oasis.gapLg), contentAlignment = Alignment.Center) {
+                Text(
+                    when { h == null -> stringResource(R.string.qibla_waiting); facing -> stringResource(R.string.qibla_facing)
+                        else -> stringResource(R.string.qibla_turn, abs(Qibla.delta(target, h.trueDeg)).roundToInt()) },
+                    fontSize = 22.sp, fontWeight = FontWeight.Bold, modifier = Modifier.testTag("qibla_status"), textAlign = TextAlign.Center,
+                    color = if (facing) MaterialTheme.colorScheme.secondary else MaterialTheme.colorScheme.onSurface)
+            }
             if (h?.lowAccuracy == true) {
-                Spacer(Modifier.height(10.dp))
+                Spacer(Modifier.height(Oasis.gapSm))
                 NoticeCard(stringResource(R.string.qibla_calibrate), "", {})
             }
-            Spacer(Modifier.height(8.dp))
+            Spacer(Modifier.height(Oasis.gapSm))
             Text(stringResource(R.string.qibla_tip), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant, textAlign = TextAlign.Center)
         }
     }
 }
 
 @Composable
+private fun QiblaTab(label: String, selected: Boolean, modifier: Modifier = Modifier, onClick: () -> Unit) {
+    val c = MaterialTheme.colorScheme
+    Box(
+        modifier.clip(Oasis.pill)
+            .background(if (selected) c.primary else c.surface)
+            .border(1.dp, if (selected) c.primary else c.outlineVariant, Oasis.pill)
+            .clickable(role = Role.Tab, onClick = onClick)
+            .padding(horizontal = Oasis.gapMd, vertical = Oasis.gapSm),
+        contentAlignment = Alignment.Center,
+    ) {
+        Text(label, style = MaterialTheme.typography.labelMedium,
+            fontWeight = if (selected) FontWeight.Bold else FontWeight.Medium,
+            color = if (selected) c.onPrimary else c.onSurface, textAlign = TextAlign.Center)
+    }
+}
+
+@Composable
 private fun SolarMethod(mode: QiblaMode, up: Boolean, sunAz: Double, shadowAz: Double, qibla: Double) {
+    val c = MaterialTheme.colorScheme
+    val surface = Modifier.fillMaxWidth().clip(Oasis.shapeLg).background(c.surface).border(1.dp, c.outlineVariant, Oasis.shapeLg).padding(Oasis.gapLg)
     if (!up) {
-        Text(stringResource(R.string.qibla_sun_down), style = MaterialTheme.typography.bodyLarge, textAlign = TextAlign.Center, modifier = Modifier.testTag("qibla_sun_down"))
+        Box(surface, contentAlignment = Alignment.Center) {
+            Text(stringResource(R.string.qibla_sun_down), style = MaterialTheme.typography.bodyLarge, textAlign = TextAlign.Center, modifier = Modifier.testTag("qibla_sun_down"))
+        }
         return
     }
     val mark = if (mode == QiblaMode.SUN) sunAz else shadowAz
@@ -176,18 +204,23 @@ private fun SolarMethod(mode: QiblaMode, up: Boolean, sunAz: Double, shadowAz: D
         mode == QiblaMode.SUN -> stringResource(R.string.qibla_sun_line, sunAz.roundToInt(), qibla.roundToInt(), stringResource(sideRes(delta)), abs(delta).roundToInt())
         else -> stringResource(R.string.qibla_shadow_line, shadowAz.roundToInt(), stringResource(sideRes(delta)), abs(delta).roundToInt())
     }
-    Text(line, style = MaterialTheme.typography.titleMedium, textAlign = TextAlign.Center, fontWeight = FontWeight.SemiBold, modifier = Modifier.testTag("qibla_solar"))
-    Spacer(Modifier.height(12.dp))
-    Text(stringResource(R.string.qibla_sun_note), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant, textAlign = TextAlign.Center)
+    Column(surface, horizontalAlignment = Alignment.CenterHorizontally) {
+        Text(line, style = MaterialTheme.typography.titleMedium, textAlign = TextAlign.Center, fontWeight = FontWeight.SemiBold, modifier = Modifier.testTag("qibla_solar"))
+        Spacer(Modifier.height(Oasis.gapMd))
+        Text(stringResource(R.string.qibla_sun_note), style = MaterialTheme.typography.bodySmall, color = c.onSurfaceVariant, textAlign = TextAlign.Center)
+    }
 }
 
 
 @Composable
 private fun MoonLine(place: Place, qibla: Double) {
+    val c = MaterialTheme.colorScheme
     val moon = remember(place) { MoonPosition.at(place.lat, place.lon, java.time.ZonedDateTime.now(place.zoneId)) }
     val line = if (!moon.up) stringResource(R.string.qibla_moon_down)
         else stringResource(R.string.qibla_moon_line, moon.azimuthDeg.roundToInt(), stringResource(sideRes(Qibla.delta(moon.azimuthDeg, qibla))), kotlin.math.abs(Qibla.delta(moon.azimuthDeg, qibla)).roundToInt())
-    Text(line, Modifier.padding(top = 12.dp).testTag("qibla_moon"), style = MaterialTheme.typography.titleMedium, textAlign = TextAlign.Center)
+    Box(Modifier.fillMaxWidth().padding(top = Oasis.gapMd).clip(Oasis.shapeLg).background(c.surface).border(1.dp, c.outlineVariant, Oasis.shapeLg).padding(Oasis.gapLg), contentAlignment = Alignment.Center) {
+        Text(line, Modifier.testTag("qibla_moon"), style = MaterialTheme.typography.titleMedium, textAlign = TextAlign.Center)
+    }
 }
 
 private fun sideRes(delta: Double) = if (delta >= 0) R.string.qibla_side_right else R.string.qibla_side_left
@@ -205,14 +238,14 @@ private fun Compass(heading: Double, target: Double, facing: Boolean, modifier: 
                 val a = Math.toRadians(i * 5.0); val len = if (i % 18 == 0) 30f else if (i % 2 == 0) 16f else 8f
                 val s = Offset(ctr.x + (r - 12f) * sin(a).toFloat(), ctr.y - (r - 12f) * cos(a).toFloat())
                 val e = Offset(ctr.x + (r - 12f - len) * sin(a).toFloat(), ctr.y - (r - 12f - len) * cos(a).toFloat())
-                drawLine(if (i == 0) Color(0xFFC0392B) else c.onSurfaceVariant, s, e, if (i % 18 == 0) 5f else 2f)
+                drawLine(if (i == 0) c.error else c.onSurfaceVariant, s, e, if (i % 18 == 0) 5f else 2f)
             }
             val n = Path().apply { moveTo(ctr.x, ctr.y - r + 50f); lineTo(ctr.x - 14f, ctr.y - r + 78f); lineTo(ctr.x + 14f, ctr.y - r + 78f); close() }
-            drawPath(n, Color(0xFFC0392B))
+            drawPath(n, c.error)
             rotate(target.toFloat(), ctr) {
                 drawLine(if (facing) Gold else c.primary, ctr, Offset(ctr.x, ctr.y - r + 96f), 10f)
                 val k = 26f; val top = ctr.y - r + 96f - k * 2
-                drawRect(Color(0xFF1B1C1A), Offset(ctr.x - k, top), androidx.compose.ui.geometry.Size(k * 2, k * 2))
+                drawRect(Ink, Offset(ctr.x - k, top), androidx.compose.ui.geometry.Size(k * 2, k * 2))
                 drawRect(Gold, Offset(ctr.x - k, top + k * 0.45f), androidx.compose.ui.geometry.Size(k * 2, k * 0.25f))
             }
         }

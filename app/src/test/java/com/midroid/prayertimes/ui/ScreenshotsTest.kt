@@ -239,3 +239,84 @@ class ScreenshotsOasisHighDpiTest : ShotsBase() {
         rule.onNodeWithTag("occasions").performScrollTo(); shot("51_home_oasis_ar_xxhdpi_bottom")
     }
 }
+
+/** «الواحة الذهبية» — شاشة القبلة بالعربية: الأوضاع الأربعة فاتح/داكن وبدون حساس. */
+@RunWith(AndroidJUnit4::class) @GraphicsMode(GraphicsMode.Mode.NATIVE)
+@Config(sdk = [35], qualifiers = "ar-w393dp-h852dp-xhdpi")
+class ScreenshotsOasisQiblaArTest : ShotsBase() {
+    @Test fun render() {
+        theme(ThemeMode.LIGHT)
+        QiblaSensorOverride.heading = Heading(220.0, lowAccuracy = true)
+        rule.onNodeWithTag("qibla").performClick(); shot("60_qibla_oasis_ar_light_compass_lowacc")
+        rule.activity.runOnUiThread { rule.activity.onBackPressedDispatcher.onBackPressed() }
+        QiblaSensorOverride.heading = Heading(261.0, lowAccuracy = false)
+        rule.onNodeWithTag("qibla").performClick(); shot("61_qibla_oasis_ar_light_compass_facing")
+        rule.onNodeWithTag("qibla_ar_tab").performClick(); shot("62_qibla_oasis_ar_light_ar")
+        rule.onNodeWithTag("qibla_shadow").performClick(); shot("63_qibla_oasis_ar_light_shadow")
+        rule.onNodeWithTag("qibla_sun").performClick(); shot("64_qibla_oasis_ar_light_sun")
+        rule.activity.runOnUiThread { rule.activity.onBackPressedDispatcher.onBackPressed() }
+        theme(ThemeMode.DARK)
+        QiblaSensorOverride.heading = Heading(261.0, lowAccuracy = false)
+        rule.onNodeWithTag("qibla").performClick(); shot("65_qibla_oasis_ar_dark_compass")
+        rule.onNodeWithTag("qibla_ar_tab").performClick(); shot("66_qibla_oasis_ar_dark_ar")
+        rule.onNodeWithTag("qibla_shadow").performClick(); shot("67_qibla_oasis_ar_dark_shadow")
+        rule.onNodeWithTag("qibla_sun").performClick(); shot("68_qibla_oasis_ar_dark_sun")
+        rule.activity.runOnUiThread { rule.activity.onBackPressedDispatcher.onBackPressed() }
+        QiblaSensorOverride.heading = null; QiblaSensorOverride.forceNoSensor = true
+        rule.onNodeWithTag("qibla").performClick(); shot("69_qibla_oasis_ar_dark_nosensor")
+        QiblaSensorOverride.forceNoSensor = false; QiblaSensorOverride.heading = null
+    }
+}
+
+/** «الواحة الذهبية» — شاشة القبلة بالإنجليزية: الأوضاع الأربعة فاتح/داكن. */
+@RunWith(AndroidJUnit4::class) @GraphicsMode(GraphicsMode.Mode.NATIVE)
+@Config(sdk = [35], qualifiers = "en-w393dp-h852dp-xhdpi")
+class ScreenshotsOasisQiblaEnTest : ShotsBase() {
+    @Test fun render() {
+        theme(ThemeMode.LIGHT)
+        QiblaSensorOverride.heading = Heading(261.0, lowAccuracy = false)
+        rule.onNodeWithTag("qibla").performClick(); shot("70_qibla_oasis_en_light_compass")
+        rule.onNodeWithTag("qibla_ar_tab").performClick(); shot("71_qibla_oasis_en_light_ar")
+        rule.onNodeWithTag("qibla_shadow").performClick(); shot("72_qibla_oasis_en_light_shadow")
+        rule.onNodeWithTag("qibla_sun").performClick(); shot("73_qibla_oasis_en_light_sun")
+        rule.activity.runOnUiThread { rule.activity.onBackPressedDispatcher.onBackPressed() }
+        theme(ThemeMode.DARK)
+        QiblaSensorOverride.heading = Heading(261.0, lowAccuracy = false)
+        rule.onNodeWithTag("qibla").performClick(); shot("74_qibla_oasis_en_dark_compass")
+        rule.onNodeWithTag("qibla_ar_tab").performClick(); shot("75_qibla_oasis_en_dark_ar")
+        rule.onNodeWithTag("qibla_shadow").performClick(); shot("76_qibla_oasis_en_dark_shadow")
+        rule.onNodeWithTag("qibla_sun").performClick(); shot("77_qibla_oasis_en_dark_sun")
+        QiblaSensorOverride.heading = null
+    }
+}
+
+/** «الواحة الذهبية» — شاشة القبلة خط 200% عربي: لا نص مقصوص. */
+@RunWith(AndroidJUnit4::class) @GraphicsMode(GraphicsMode.Mode.NATIVE)
+@Config(sdk = [35], qualifiers = "ar-w393dp-h852dp-xhdpi")
+class ScreenshotsOasisQiblaFont200Test : ShotsBase() {
+    @Test fun render() {
+        theme(ThemeMode.LIGHT)
+        org.robolectric.RuntimeEnvironment.setFontScale(2f)
+        rule.activity.runOnUiThread { rule.activity.recreate() }
+        rule.waitForIdle()
+        QiblaSensorOverride.heading = Heading(261.0, lowAccuracy = false)
+        rule.onNodeWithTag("qibla").performClick(); shot("78_qibla_oasis_ar_font200_compass")
+        rule.onNodeWithTag("qibla_ar_tab").performClick(); shot("79_qibla_oasis_ar_font200_ar")
+        rule.onNodeWithTag("qibla_shadow").performClick(); shot("80_qibla_oasis_ar_font200_shadow")
+        rule.onNodeWithTag("qibla_sun").performClick(); shot("81_qibla_oasis_ar_font200_sun")
+        QiblaSensorOverride.heading = null
+    }
+}
+
+/** «الواحة الذهبية» — شاشة القبلة كثافة عالية (xxhdpi). */
+@RunWith(AndroidJUnit4::class) @GraphicsMode(GraphicsMode.Mode.NATIVE)
+@Config(sdk = [35], qualifiers = "ar-w393dp-h852dp-xxhdpi")
+class ScreenshotsOasisQiblaHighDpiTest : ShotsBase() {
+    @Test fun render() {
+        theme(ThemeMode.LIGHT)
+        QiblaSensorOverride.heading = Heading(261.0, lowAccuracy = false)
+        rule.onNodeWithTag("qibla").performClick(); shot("82_qibla_oasis_ar_xxhdpi_compass")
+        rule.onNodeWithTag("qibla_sun").performClick(); shot("83_qibla_oasis_ar_xxhdpi_sun")
+        QiblaSensorOverride.heading = null
+    }
+}
