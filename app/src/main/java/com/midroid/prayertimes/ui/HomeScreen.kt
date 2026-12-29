@@ -144,7 +144,7 @@ fun HomeScreen(
         tools.chunked(cols).forEach { row ->
             Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(Oasis.gapSm)) {
                 row.forEach { t -> ToolTile(t.icon, t.label, t.tag, t.onClick, Modifier.weight(1f)) }
-                while (row.size < cols) { Spacer(Modifier.weight(1f)) }
+                repeat(cols - row.size) { Spacer(Modifier.weight(1f)) }
             }
             Spacer(Modifier.height(Oasis.gapSm))
         }
