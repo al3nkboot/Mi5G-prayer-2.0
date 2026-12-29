@@ -40,7 +40,7 @@ import com.midroid.prayertimes.update.UpdateInfo
 import kotlinx.coroutines.delay
 import java.time.ZonedDateTime
 
-enum class Screen { HOME, CITY, SETTINGS, EXACT, QIBLA, ABOUT, ADHKAR, TASBIH, ZAKAT, MANUAL, MONTHLY, OCCASIONS, RELIABILITY, LOG }
+enum class Screen { HOME, CITY, SETTINGS, EXACT, QIBLA, ABOUT, ADHKAR, TASBIH, ZAKAT, MANUAL, MONTHLY, OCCASIONS, RELIABILITY, LOG, KHATMA }
 
 class MainActivity : AppCompatActivity() {
     /** adhkar tab requested by a reminder notification, consumed by the composition */
@@ -104,8 +104,9 @@ class MainActivity : AppCompatActivity() {
                         Screen.HOME -> HomeScreen(s, now, perms, onCity = { screen = Screen.CITY }, onSettings = { screen = Screen.SETTINGS },
                             onExact = openExact, onGrantNotif = askNotif, onQibla = { screen = Screen.QIBLA }, onAdhkar = { screen = Screen.ADHKAR },
                             onTasbih = { screen = Screen.TASBIH }, onZakat = { screen = Screen.ZAKAT }, onMonthly = { screen = Screen.MONTHLY },
-                            onOccasions = { screen = Screen.OCCASIONS }, onLog = { screen = Screen.LOG })
+                            onOccasions = { screen = Screen.OCCASIONS }, onLog = { screen = Screen.LOG }, onKhatma = { screen = Screen.KHATMA })
                         Screen.LOG -> com.midroid.prayertimes.ui.PrayerLogScreen(s) { screen = Screen.HOME }
+                        Screen.KHATMA -> com.midroid.prayertimes.ui.KhatmaScreen(s) { screen = Screen.HOME }
                         Screen.MONTHLY -> com.midroid.prayertimes.ui.MonthScreen(s) { screen = Screen.HOME }
                         Screen.OCCASIONS -> com.midroid.prayertimes.ui.OccasionsScreen(s, repo::update) { screen = Screen.HOME }
                         Screen.TASBIH -> com.midroid.prayertimes.ui.TasbihScreen { screen = Screen.HOME }
