@@ -336,4 +336,19 @@
     <string name="khatma_logged_today">Today's portion logged</string>
     <string name="khatma_reset">Restart the khatma</string>
     <string name="khatma_reset_confirm">Tap again to confirm restart</string>
+    <string name="masjid_title">My masjid</string>
+    <string name="masjid_note">Save how long after the adhan the iqama is held at your usual masjid for each prayer; iqama times will show here and alert you. An offset of zero means no iqama for that prayer.</string>
+    <string name="masjid_enable">Enable iqama times</string>
+    <string name="iqama_offset_label">After the adhan by</string>
+    <string name="iqama_none">No iqama</string>
+    <string name="iqama_remind_label">Alert before the iqama by</string>
+    <string name="iqama_at_time">At iqama time</string>
+    <string name="iqama_remind_note">Zero means the alert arrives at iqama time itself. If an iqama offset is smaller than the chosen alert lead, no alert is scheduled for that prayer.</string>
+    <string name="iqama_now_title">%1$s iqama</string>
+    <string name="iqama_now_body">It is time for the iqama at your masjid</string>
+    <string name="iqama_soon_title">%1$s iqama in %2$d minutes</string>
+    <string name="iqama_soon_body">The iqama at your masjid is near</string>
+    <string name="khutbah_title">Friday khutbah</string>
+    <string name="khutbah_label">Khutbah start time</string>
+    <string name="khutbah_note">Shown here for reference only; no alert is scheduled for it.</string>
 </resources>
