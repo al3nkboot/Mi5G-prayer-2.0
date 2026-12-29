@@ -20,8 +20,8 @@ android {
         applicationId = "com.midroid.prayertimes"
         minSdk = 26
         targetSdk = 36
-        versionCode = 27
-        versionName = "2.5.0"
+        versionCode = 28
+        versionName = "2.6.0"
     }
     flavorDimensions += "store"
     productFlavors {

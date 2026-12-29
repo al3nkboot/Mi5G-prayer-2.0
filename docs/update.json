@@ -1,7 +1,7 @@
 {
-  "versionCode": 27,
-  "versionName": "2.5.0",
+  "versionCode": 28,
+  "versionName": "2.6.0",
   "apk": "https://github.com/al3nkboot/Mi5G-prayer-2.0/releases/latest/download/Mi5G-Prayer.apk",
-  "notes_ar": "هوية الواحة الذهبية: لون ذهبي وخط عربي موحّدان، رئيسية أوضح تبدأ ببطاقة الصلاة القادمة ثم المواقيت مباشرة، وقبلة وويدجت وبقية شاشات متناسقة، مع إصلاح اتساق بطاقات المناسبات والأذكار.",
-  "notes_en": "Golden Oasis: one gold theme and Arabic font, a clearer home screen with the next-prayer hero followed directly by the prayer times, a unified Qibla, widgets and other screens, plus consistent Occasions and Adhkar cards."
+  "notes_ar": "سجل الصلاة مع سلسلة الأيام وعدّاد القضاء، وخطة ختمة بالصفحات مع الإتمام المتوقع، ومسجدي بفروق الإقامة والتنبيه قبلها ووقت خطبة الجمعة، وتذكير إعادة الصوت بعد الصلاة.",
+  "notes_en": "A quiet prayer log with a streak and qada counter, a page-based Khatma plan with expected finish, My Masjid with iqama delays and a pre-iqama reminder plus Friday khutbah time, and a post-prayer unmute reminder."
 }

@@ -12,7 +12,7 @@
 [![PayPal Support](https://img.shields.io/badge/PayPal-Midroid5G-00457C?logo=paypal&logoColor=white)](https://paypal.me/Midroid5G)
 [![X @midroid5G](https://img.shields.io/badge/X-%40midroid5G-000000?logo=x&logoColor=white)](https://x.com/midroid5G)
 
-**[⬇️ تحميل الإصدار 2.5.0 (APK)](https://github.com/al3nkboot/Mi5G-prayer-2.0/releases/tag/v2.5.0)**
+**[⬇️ تحميل الإصدار 2.6.0 (APK)](https://github.com/al3nkboot/Mi5G-prayer-2.0/releases/tag/v2.6.0)**
 
 </div>
 
@@ -81,6 +81,13 @@
 - **الويدجت:** مظهر ذهبي متناسق مع التطبيق وخط عربي موحّد وقياسات أوضح.
 - **إصلاح الاتساق:** بطاقات المناسبات والأذكار أصبحت بدرجة السطح والحدّ نفسيهما المستخدَمين في بقية التطبيق، وشارات العدّاد والصيام بشكل موحّد.
 
+## الجديد في 2.6.0
+
+- **سجل الصلاة:** سجّل صلواتك بهدوء بلمسة واحدة، مع سلسلة أيامك المتتالية وعدّاد لما بقي في ذمّتك من قضاء، ويوم العذر لا يكسر السلسلة.
+- **خطة الختمة:** خطّة قراءة خفيفة بالصفحات بلا مصحف داخل التطبيق، مع تقدّمك وتاريخ الإتمام المتوقّع.
+- **مسجدي:** احفظ فارق الإقامة عن الأذان في مسجدك لكل صلاة، مع تنبيه قبل الإقامة ووقت خطبة الجمعة.
+- **تذكير إعادة الصوت:** يصلك تنبيه بعد الصلاة إن كنت أبقيت الهاتف صامتًا، لتعيد وضع الرنين.
+
 ## التثبيت
 
 حمّل ملف APK من [صفحة الإصدارات](https://github.com/al3nkboot/Mi5G-prayer-2.0/releases/latest)، ثم افتحه واسمح بالتثبيت من هذا المصدر، ثم فعّل «المنبّهات الدقيقة» ليصل الأذان في وقته.
@@ -138,6 +145,10 @@ An **adhan reliability assistant** in Settings checks exact alarms, notification
 ### What's new in 2.5.0
 
 The **Golden Oasis** identity brings one gold primary across light and dark themes and Noto Sans Arabic throughout the app and widgets. The home screen now starts with the next-prayer hero — whose gradient changes with the next prayer — followed directly by today's prayer times, Islamic midnight and the last third, the daily wird, the next occasion, and the app tools. Qibla, Settings, Adhkar, Tasbih, Zakat, the monthly schedule, Occasions, and the remaining screens share the same identity, shapes, and spacing. Occasions and Adhkar cards now match the app's surface colour and border, with shared pill-shaped countdown and fasting badges.
+
+### What's new in 2.6.0
+
+A quiet **prayer log** with a one-tap status, a streak of complete days and a counter for the prayers you still owe as qada — an excuse day never breaks the streak. A light **Khatma plan** tracks your daily page portion and expected finish date without a mushaf inside the app. **My Masjid** stores your masjid's iqama delay for each prayer, reminds you before the iqama and shows the Friday khutbah time. An **unmute reminder** nudges you after prayer if you left the phone silent.
 
 **Download:** [latest APK](https://github.com/al3nkboot/Mi5G-prayer-2.0/releases/latest). Android 8.0+.
 
