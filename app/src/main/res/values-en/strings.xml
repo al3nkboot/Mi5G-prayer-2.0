@@ -312,4 +312,16 @@
     <string name="reliability_log_title">Recent notifications</string>
     <string name="reliability_log_empty">No notifications recorded yet. The latest ones you receive will appear here.</string>
     <string name="privacy_policy_link">Full privacy policy</string>
+    <string name="log_title">Prayer log</string>
+    <string name="log_note">Record your prayers calmly, with no reminders or pressure. Tap a prayer to cycle its state: on time, then made up (qada), then unmarked. An excused day never breaks your streak.</string>
+    <string name="log_streak_label">complete days in a row</string>
+    <string name="log_qada_label">qada prayers remaining</string>
+    <string name="log_qada_plus">Add a qada prayer</string>
+    <string name="log_qada_minus">Remove a qada prayer</string>
+    <string name="log_legend_ontime">On time</string>
+    <string name="log_legend_qada">Made up</string>
+    <string name="log_legend_none">Unmarked</string>
+    <string name="log_excuse">Excused day</string>
+    <string name="log_today">Today</string>
+    <string name="log_yesterday">Yesterday</string>
 </resources>

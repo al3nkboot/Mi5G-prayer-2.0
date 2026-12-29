@@ -312,4 +312,16 @@
     <string name="reliability_log_title">آخر التنبيهات</string>
     <string name="reliability_log_empty">لم يُسجَّل أي تنبيه بعد. ستظهر هنا آخر التنبيهات التي وصلتك.</string>
     <string name="privacy_policy_link">سياسة الخصوصية كاملة</string>
+    <string name="log_title">سجل الصلاة</string>
+    <string name="log_note">سجّل صلواتك بهدوء، دون تنبيهات أو ضغط. اضغط على الصلاة لتبديل حالتها: في وقتها، ثم قضاءً، ثم إلغاء التسجيل. يوم العذر لا يكسر سلسلة أيامك.</string>
+    <string name="log_streak_label">أيام متتالية مكتملة</string>
+    <string name="log_qada_label">صلوات قضاء متبقية</string>
+    <string name="log_qada_plus">إضافة صلاة قضاء</string>
+    <string name="log_qada_minus">إنقاص صلاة قضاء</string>
+    <string name="log_legend_ontime">في وقتها</string>
+    <string name="log_legend_qada">قضاءً</string>
+    <string name="log_legend_none">لم تُسجَّل</string>
+    <string name="log_excuse">يوم عذر</string>
+    <string name="log_today">اليوم</string>
+    <string name="log_yesterday">أمس</string>
 </resources>
