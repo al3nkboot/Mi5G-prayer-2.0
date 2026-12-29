@@ -73,6 +73,7 @@ fun HomeScreen(
     onOccasions: () -> Unit = {},
     onLog: () -> Unit = {},
     onKhatma: () -> Unit = {},
+    onMasjid: () -> Unit = {},
 ) {
     val st = remember(s, now.withSecond(0).withNano(0)) { PrayerEngine.now(s.place, now, s.calc) }
     val night = remember(s, now.withSecond(0).withNano(0)) { Night.around(s.place, now, s.calc) }
@@ -136,6 +137,7 @@ fun HomeScreen(
             Tool(painterResource(R.drawable.ic_tool_occasions), stringResource(R.string.occasions_title), "occasions", onOccasions),
             Tool(painterResource(R.drawable.ic_tool_log), stringResource(R.string.log_title), "log", onLog),
             Tool(painterResource(R.drawable.ic_tool_khatma), stringResource(R.string.khatma_title), "khatma", onKhatma),
+            Tool(painterResource(R.drawable.ic_tool_masjid), stringResource(R.string.masjid_title), "masjid", onMasjid),
         )
         // عمودان عند تكبير الخط 150% فأكثر حتى لا ينقص أي اسم أداة
         val cols = if (LocalDensity.current.fontScale >= 1.5f) 2 else 3

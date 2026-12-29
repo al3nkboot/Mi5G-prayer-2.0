@@ -66,6 +66,14 @@ data class AppSettings(
     val occasionsOn: Boolean = true,
     /** also remind on the morning of the occasion itself */
     val occasionsDayOn: Boolean = false,
+    /** «مسجدي» master switch: iqama offsets of the user's usual masjid */
+    val iqamaOn: Boolean = false,
+    /** iqama offset in minutes after the adhan per prayer (index = Prayer.ordinal; 0 = no iqama shown/alerted; Sunrise unused) */
+    val iqamaOffsets: List<Int> = List(6) { 0 },
+    /** minutes before the iqama for its alert (0 = alert at iqama time) */
+    val iqamaRemindMin: Int = 0,
+    /** Friday khutbah time as minutes since midnight (shown in «مسجدي»; display only, no alarm) */
+    val khutbahMin: Int = 12 * 60 + 30,
 ) { companion object { val DEFAULT_ALERTS = listOf(AlertMode.ADHAN, AlertMode.OFF, AlertMode.ADHAN, AlertMode.ADHAN, AlertMode.ADHAN, AlertMode.ADHAN) } }
 
 class SettingsRepo(context: Context) {
@@ -123,6 +131,10 @@ class SettingsRepo(context: Context) {
             sleepReminderOn = sp.getBoolean("sleep_on", false), sleepReminderMinutes = sp.getInt("sleep_min", 22 * 60),
             travelOn = sp.getBoolean("travel_on", false),
             occasionsOn = sp.getBoolean("occasions_on", true), occasionsDayOn = sp.getBoolean("occasions_day_on", false),
+            iqamaOn = sp.getBoolean("iqama_on", false),
+            iqamaOffsets = List(6) { sp.getInt("iqama_off_$it", 0) },
+            iqamaRemindMin = sp.getInt("iqama_remind", 0),
+            khutbahMin = sp.getInt("khutbah_min", 12 * 60 + 30),
         )
     }
 
@@ -163,6 +175,9 @@ class SettingsRepo(context: Context) {
             putBoolean("sleep_on", n.sleepReminderOn); putInt("sleep_min", n.sleepReminderMinutes)
             putBoolean("travel_on", n.travelOn)
             putBoolean("occasions_on", n.occasionsOn); putBoolean("occasions_day_on", n.occasionsDayOn)
+            putBoolean("iqama_on", n.iqamaOn)
+            n.iqamaOffsets.forEachIndexed { i, v -> putInt("iqama_off_$i", v) }
+            putInt("iqama_remind", n.iqamaRemindMin); putInt("khutbah_min", n.khutbahMin)
         }.apply()
         if (n.place.id != com.midroid.prayertimes.domain.ManualCoords.ID) savePlace(n.place)
         _state.value = n

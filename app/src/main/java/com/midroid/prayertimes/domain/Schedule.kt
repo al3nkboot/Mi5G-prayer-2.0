@@ -4,8 +4,8 @@ import java.time.ZonedDateTime
 
 enum class AlertMode { OFF, SILENT, ADHAN }
 
-/** PRAYER = adhan/silent alert, REMINDER = n minutes before, SILENCE = auto-silent start, ADHKAR = morning (Fajr) / evening (Asr) adhkar reminder, IMSAK = n minutes before imsak (Ramadan, anchored on Fajr), FASTING = evening-before voluntary-fast reminder (Isha + offset), FRIDAY = Friday daytime reminder, OCCASION = Hijri occasion reminder (evening before on Isha carrier, on-the-day morning on Fajr carrier) */
-enum class Kind { PRAYER, REMINDER, SILENCE, ADHKAR, IMSAK, FASTING, FRIDAY, OCCASION }
+/** PRAYER = adhan/silent alert, REMINDER = n minutes before, SILENCE = auto-silent start, ADHKAR = morning (Fajr) / evening (Asr) adhkar reminder, IMSAK = n minutes before imsak (Ramadan, anchored on Fajr), FASTING = evening-before voluntary-fast reminder (Isha + offset), FRIDAY = Friday daytime reminder, OCCASION = Hijri occasion reminder (evening before on Isha carrier, on-the-day morning on Fajr carrier), IQAMA = my-masjid iqama alert (at iqama time, or n minutes before it), UNMUTE = post-prayer reminder to restore the ringer after auto-silent */
+enum class Kind { PRAYER, REMINDER, SILENCE, ADHKAR, IMSAK, FASTING, FRIDAY, OCCASION, IQAMA, UNMUTE }
 
 data class Alert(val prayer: Prayer, val at: ZonedDateTime, val kind: Kind, val requestCode: Int) {
     val reminder get() = kind == Kind.REMINDER
@@ -14,12 +14,13 @@ data class Alert(val prayer: Prayer, val at: ZonedDateTime, val kind: Kind, val 
 /** Pure planning of the rolling alarm window (no Android types) so it can be unit-tested. */
 object Schedule {
     const val WINDOW_DAYS = 2
-    /** request codes are 0 until MAX_CODES; the scheduler cancels all of them before re-arming. */
-    const val MAX_CODES = 3 * 64
+    /** request codes are 0 until MAX_CODES; the scheduler cancels all of them before re-arming.
+     *  Day stride is 96 so every (kind, prayer) pair fits: max in-day code = 9 * 8 + 5 = 77. */
+    const val MAX_CODES = 3 * 96
     /** auto-silent starts this long after the prayer time, so the adhan (which skips when the ringer is not normal) starts first */
     const val SILENCE_DELAY_MIN = 1L
 
-    fun code(dayOffset: Int, p: Prayer, kind: Kind) = dayOffset * 64 + kind.ordinal * 8 + p.ordinal
+    fun code(dayOffset: Int, p: Prayer, kind: Kind) = dayOffset * 96 + kind.ordinal * 8 + p.ordinal
 
     /**
      * @param silence true = arm auto-silent for the five prayers
@@ -35,9 +36,11 @@ object Schedule {
      * @param occasionEveMinutes evening-before occasion reminder as minutes since midnight (e.g. 1200 = 20:00), null = off.
      * Carrier [Prayer.ISHA]; the on-the-day reminder uses [Prayer.FAJR] so both can be armed for the same date.
      * @param occasionDayMinutes on-the-day occasion reminder as minutes since midnight (e.g. 540 = 09:00), null = off
+     * @param iqamaOffsets «مسجدي» iqama offset per prayer (index = Prayer.ordinal, minutes after the adhan, 0 = none), null = feature off
+     * @param iqamaRemindMin minutes before the iqama for the IQAMA alert (0 = at iqama time)
      * @param sleepMinutes nightly sleep-adhkar reminder as minutes since midnight (e.g. 1320 = 22:00), null = off.
      * Uses the existing [Kind.ADHKAR] with [Prayer.ISHA] as the carrier so the request-code scheme is unchanged
-     * (Fajr/Asr carriers stay 24/27 + dayOffset; sleep is dayOffset * 64 + 29).
+     * (Fajr/Asr carriers stay 24/27 within the day; sleep is in-day code 29).
      */
     fun upcoming(place: Place, now: ZonedDateTime, calc: CalcSettings, modes: List<AlertMode>, reminderMinutes: Int, days: Int = WINDOW_DAYS,
                  silence: Boolean = false, adhkarAm: Int? = null, adhkarPm: Int? = null,
@@ -45,7 +48,8 @@ object Schedule {
                  hijriAdjust: Int = 0,
                  fastWhite: Boolean = false, fastWeekly: Boolean = false, fastAfterIshaMin: Int? = null,
                  fridayMinutes: Int? = null, sleepMinutes: Int? = null,
-                 occasionEveMinutes: Int? = null, occasionDayMinutes: Int? = null): List<Alert> {
+                 occasionEveMinutes: Int? = null, occasionDayMinutes: Int? = null,
+                 iqamaOffsets: List<Int>? = null, iqamaRemindMin: Int = 0): List<Alert> {
         val local = now.withZoneSameInstant(place.zoneId)
         val out = mutableListOf<Alert>()
         fun add(p: Prayer, t: ZonedDateTime, k: Kind, off: Int) { if (t.isAfter(local)) out += Alert(p, t, k, code(off, p, k)) }
@@ -78,6 +82,9 @@ object Schedule {
             }
             for (p in Prayer.entries) {
                 val t = d[p]
+                if (iqamaOffsets != null && p != Prayer.SUNRISE) {
+                    Iqama.alertTime(t, iqamaOffsets[p.ordinal], iqamaRemindMin)?.let { add(p, it, Kind.IQAMA, off) }
+                }
                 if (silence && p != Prayer.SUNRISE) add(p, t.plusMinutes(SILENCE_DELAY_MIN), Kind.SILENCE, off)
                 if (p == Prayer.FAJR && adhkarAm != null) add(p, t.plusMinutes(adhkarAm.toLong()), Kind.ADHKAR, off)
                 if (p == Prayer.ASR && adhkarPm != null) add(p, t.plusMinutes(adhkarPm.toLong()), Kind.ADHKAR, off)

@@ -78,6 +78,12 @@ class AlarmReceiver : BroadcastReceiver() {
                     Notifier.post(ctx, 2600, Notifier.base(ctx, Notifier.CH_REMIND, title, body)
                         .setContentIntent(Notifier.occasionsIntent(ctx)))
                 }
+            } else if (kind == Kind.IQAMA) {
+                // «مسجدي»: fires at iqama time, or iqamaRemindMin minutes before it when a reminder is set
+                if (s.iqamaRemindMin > 0) Notifier.post(ctx, 2700 + p.ordinal, Notifier.base(ctx, Notifier.CH_REMIND,
+                    ctx.getString(R.string.iqama_soon_title, name, s.iqamaRemindMin), ctx.getString(R.string.iqama_soon_body)))
+                else Notifier.post(ctx, 2700 + p.ordinal, Notifier.base(ctx, Notifier.CH_REMIND,
+                    ctx.getString(R.string.iqama_now_title, name), ctx.getString(R.string.iqama_now_body)))
             } else if (kind == Kind.FRIDAY) {
                 Notifier.post(ctx, 2500, Notifier.base(ctx, Notifier.CH_REMIND, ctx.getString(R.string.friday_notif_title), ctx.getString(R.string.friday_notif_body)))
             } else when (mode) {

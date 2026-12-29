@@ -336,4 +336,19 @@
     <string name="khatma_logged_today">سجّلتَ ورد اليوم</string>
     <string name="khatma_reset">إعادة بدء الختمة</string>
     <string name="khatma_reset_confirm">اضغط ثانية لتأكيد إعادة البدء</string>
+    <string name="masjid_title">مسجدي</string>
+    <string name="masjid_note">احفظ فارق وقت الإقامة عن الأذان في مسجدك المعتاد لكل صلاة، وستظهر أوقات الإقامة هنا ويصلك تنبيه بها. الفارق صفر يعني لا إقامة لهذه الصلاة.</string>
+    <string name="masjid_enable">تفعيل مواعيد الإقامة</string>
+    <string name="iqama_offset_label">بعد الأذان بـ</string>
+    <string name="iqama_none">لا إقامة</string>
+    <string name="iqama_remind_label">التنبيه قبل الإقامة بـ</string>
+    <string name="iqama_at_time">عند الإقامة</string>
+    <string name="iqama_remind_note">صفر يعني أن التنبيه يصلك عند وقت الإقامة نفسه. إذا كان فارق الإقامة أصغر من مدة التنبيه المختارة فلن يُجدول تنبيه لتلك الصلاة.</string>
+    <string name="iqama_now_title">إقامة %1$s</string>
+    <string name="iqama_now_body">حان وقت إقامة الصلاة في مسجدك</string>
+    <string name="iqama_soon_title">إقامة %1$s بعد %2$d دقيقة</string>
+    <string name="iqama_soon_body">اقترب وقت الإقامة في مسجدك</string>
+    <string name="khutbah_title">خطبة الجمعة</string>
+    <string name="khutbah_label">وقت بدء الخطبة</string>
+    <string name="khutbah_note">يُعرض الوقت هنا للمرجع فقط، ولا يُجدول له تنبيه.</string>
 </resources>
