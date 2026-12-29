@@ -324,4 +324,16 @@
     <string name="log_excuse">يوم عذر</string>
     <string name="log_today">اليوم</string>
     <string name="log_yesterday">أمس</string>
+    <string name="khatma_title">خطة الختمة</string>
+    <string name="khatma_note">خطة قراءة خفيفة بلا مصحف داخل التطبيق: حدّد وردك اليومي بالصفحات وسجّل إتمامه، وسيظهر تقدمك وتاريخ الإتمام المتوقع (المصحف القياسي 604 صفحات).</string>
+    <string name="khatma_progress">قرأت %1$d من %2$d صفحة</string>
+    <string name="khatma_remaining">تبقّى %1$d صفحة</string>
+    <string name="khatma_daily">الورد اليومي (صفحة)</string>
+    <string name="khatma_correct">تصحيح التقدم (بمقدار الورد)</string>
+    <string name="khatma_finish_expected">الإتمام المتوقع: %1$s</string>
+    <string name="khatma_done_title">أتممت الختمة، تقبّل الله منك</string>
+    <string name="khatma_log_today">أتممت ورد اليوم</string>
+    <string name="khatma_logged_today">سجّلتَ ورد اليوم</string>
+    <string name="khatma_reset">إعادة بدء الختمة</string>
+    <string name="khatma_reset_confirm">اضغط ثانية لتأكيد إعادة البدء</string>
 </resources>

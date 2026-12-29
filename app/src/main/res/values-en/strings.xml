@@ -324,4 +324,16 @@
     <string name="log_excuse">Excused day</string>
     <string name="log_today">Today</string>
     <string name="log_yesterday">Yesterday</string>
+    <string name="khatma_title">Khatma plan</string>
+    <string name="khatma_note">A lightweight reading plan with no mushaf inside the app: pick a daily portion in pages and log its completion, and your progress and expected finish date will show (the standard mushaf has 604 pages).</string>
+    <string name="khatma_progress">You have read %1$d of %2$d pages</string>
+    <string name="khatma_remaining">%1$d pages remaining</string>
+    <string name="khatma_daily">Daily portion (pages)</string>
+    <string name="khatma_correct">Correct progress (by one portion)</string>
+    <string name="khatma_finish_expected">Expected finish: %1$s</string>
+    <string name="khatma_done_title">You completed the khatma — may it be accepted</string>
+    <string name="khatma_log_today">I finished today's portion</string>
+    <string name="khatma_logged_today">Today's portion logged</string>
+    <string name="khatma_reset">Restart the khatma</string>
+    <string name="khatma_reset_confirm">Tap again to confirm restart</string>
 </resources>
