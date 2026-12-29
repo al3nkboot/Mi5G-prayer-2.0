@@ -1,7 +1,7 @@
 {
-  "versionCode": 26,
-  "versionName": "2.4.0",
+  "versionCode": 27,
+  "versionName": "2.5.0",
   "apk": "https://github.com/al3nkboot/Mi5G-prayer-2.0/releases/latest/download/Mi5G-Prayer.apk",
-  "notes_ar": "مساعد موثوقية الأذان: فحص المنبّهات والإشعارات والبطارية مع إرشادات حسب جهازك، وتجربة صوت الأذان، وقائمة بآخر التنبيهات.",
-  "notes_en": "Adhan reliability assistant: exact-alarm, notification and battery checks with per-device guidance, an adhan test button, and a recent-notification log."
+  "notes_ar": "هوية الواحة الذهبية: لون ذهبي وخط عربي موحّدان، رئيسية أوضح تبدأ ببطاقة الصلاة القادمة ثم المواقيت مباشرة، وقبلة وويدجت وبقية شاشات متناسقة، مع إصلاح اتساق بطاقات المناسبات والأذكار.",
+  "notes_en": "Golden Oasis: one gold theme and Arabic font, a clearer home screen with the next-prayer hero followed directly by the prayer times, a unified Qibla, widgets and other screens, plus consistent Occasions and Adhkar cards."
 }

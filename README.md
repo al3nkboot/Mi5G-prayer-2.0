@@ -12,7 +12,7 @@
 [![PayPal Support](https://img.shields.io/badge/PayPal-Midroid5G-00457C?logo=paypal&logoColor=white)](https://paypal.me/Midroid5G)
 [![X @midroid5G](https://img.shields.io/badge/X-%40midroid5G-000000?logo=x&logoColor=white)](https://x.com/midroid5G)
 
-**[⬇️ تحميل أحدث إصدار (APK)](https://github.com/al3nkboot/Mi5G-prayer-2.0/releases/latest)**
+**[⬇️ تحميل الإصدار 2.5.0 (APK)](https://github.com/al3nkboot/Mi5G-prayer-2.0/releases/tag/v2.5.0)**
 
 </div>
 
@@ -72,6 +72,15 @@
 - **مساعد موثوقية الأذان** في الإعدادات: يفحص المنبّهات الدقيقة وإذن الإشعارات واستثناء البطارية وصلاحية عدم الإزعاج، مع إرشادات حسب نوع الجهاز وزر لتجربة الأذان وقائمة بآخر التنبيهات.
 - رابط سياسة الخصوصية كاملة في شاشة «حول»، وتحديث ليوافق أحدث إصدارات النظام.
 
+## الجديد في 2.5.0
+
+- **هوية «الواحة الذهبية»:** لون ذهبي موحّد في الوضعين الفاتح والداكن، وخط عربي موحّد في التطبيق والويدجت.
+- **رئيسية أوضح:** بطاقة الصلاة القادمة أولًا ثم مواقيت اليوم مباشرة، وبعدها منتصف الليل والثلث الأخير وورد اليوم والمناسبة القادمة وأدوات التطبيق.
+- **بطاقة متدرّجة:** يتغيّر تدرّج بطاقة الصلاة القادمة بحسب الصلاة التالية.
+- **القبلة وبقية الشاشات:** القبلة والإعدادات والأذكار والمسبحة والزكاة والجدول الشهري والمناسبات وبقية الشاشات بهوية وأشكال ومسافات موحّدة.
+- **الويدجت:** مظهر ذهبي متناسق مع التطبيق وخط عربي موحّد وقياسات أوضح.
+- **إصلاح الاتساق:** بطاقات المناسبات والأذكار أصبحت بدرجة السطح والحدّ نفسيهما المستخدَمين في بقية التطبيق، وشارات العدّاد والصيام بشكل موحّد.
+
 ## التثبيت
 
 حمّل ملف APK من [صفحة الإصدارات](https://github.com/al3nkboot/Mi5G-prayer-2.0/releases/latest)، ثم افتحه واسمح بالتثبيت من هذا المصدر، ثم فعّل «المنبّهات الدقيقة» ليصل الأذان في وقته.
@@ -125,6 +134,10 @@ A Hijri occasions & sunnah calendar: the coming year's occasions from the Hijri 
 ### What's new in 2.4.0
 
 An **adhan reliability assistant** in Settings checks exact alarms, notification permission, the battery-optimisation exemption and Do Not Disturb access, with per-device-maker guidance, an adhan test button and a recent-notification log. About now links the full privacy policy, and the app targets the latest Android release.
+
+### What's new in 2.5.0
+
+The **Golden Oasis** identity brings one gold primary across light and dark themes and Noto Sans Arabic throughout the app and widgets. The home screen now starts with the next-prayer hero — whose gradient changes with the next prayer — followed directly by today's prayer times, Islamic midnight and the last third, the daily wird, the next occasion, and the app tools. Qibla, Settings, Adhkar, Tasbih, Zakat, the monthly schedule, Occasions, and the remaining screens share the same identity, shapes, and spacing. Occasions and Adhkar cards now match the app's surface colour and border, with shared pill-shaped countdown and fasting badges.
 
 **Download:** [latest APK](https://github.com/al3nkboot/Mi5G-prayer-2.0/releases/latest). Android 8.0+.
 
