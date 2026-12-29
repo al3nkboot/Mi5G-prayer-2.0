@@ -1,1 +1,7 @@
-{"apk":"https://github.com/al3nkboot/Mi5G-prayer-2.0/releases/latest/download/Mi5G-Prayer.apk","notes_ar":"هوية الواحة الذهبية: لون ذهبي وخط عربي موحّدان، رئيسية أوضح تبدأ ببطاقة الصلاة القادمة ثم المواقيت مباشرة، وقبلة وويدجت وبقية شاشات متناسقة، مع إصلاح اتساق بطاقات المناسبات والأذكار.","notes_en":"Golden Oasis: one gold theme and Arabic font, a clearer home screen with the next-prayer hero followed directly by the prayer times, a unified Qibla, widgets and other screens, plus consistent Occasions and Adhkar cards.","versionCode":27,"versionName":"2.5.0"}
+{
+  "versionCode": 27,
+  "versionName": "2.5.0",
+  "apk": "https://github.com/al3nkboot/Mi5G-prayer-2.0/releases/latest/download/Mi5G-Prayer.apk",
+  "notes_ar": "هوية الواحة الذهبية: لون ذهبي وخط عربي موحّدان، رئيسية أوضح تبدأ ببطاقة الصلاة القادمة ثم المواقيت مباشرة، وقبلة وويدجت وبقية شاشات متناسقة، مع إصلاح اتساق بطاقات المناسبات والأذكار.",
+  "notes_en": "Golden Oasis: one gold theme and Arabic font, a clearer home screen with the next-prayer hero followed directly by the prayer times, a unified Qibla, widgets and other screens, plus consistent Occasions and Adhkar cards."
+}
