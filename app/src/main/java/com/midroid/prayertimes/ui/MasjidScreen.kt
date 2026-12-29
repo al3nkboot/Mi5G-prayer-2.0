@@ -39,6 +39,7 @@ import com.midroid.prayertimes.R
 import com.midroid.prayertimes.data.AppSettings
 import com.midroid.prayertimes.domain.Iqama
 import com.midroid.prayertimes.domain.Prayer
+import com.midroid.prayertimes.domain.PrayerLog
 import com.midroid.prayertimes.domain.PrayerEngine
 import java.time.LocalDate
 import java.time.LocalTime

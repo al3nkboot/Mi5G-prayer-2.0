@@ -74,6 +74,10 @@ data class AppSettings(
     val iqamaRemindMin: Int = 0,
     /** Friday khutbah time as minutes since midnight (shown in «مسجدي»; display only, no alarm) */
     val khutbahMin: Int = 12 * 60 + 30,
+    /** post-prayer unmute reminder per prayer (index = Prayer.ordinal; minutes after the prayer, 0 = off).
+     *  Shown inside the auto-silent section: the phone silences at the adhan and this alert later
+     *  reminds the user to restore the ringer. */
+    val unmuteMin: List<Int> = List(6) { 0 },
 ) { companion object { val DEFAULT_ALERTS = listOf(AlertMode.ADHAN, AlertMode.OFF, AlertMode.ADHAN, AlertMode.ADHAN, AlertMode.ADHAN, AlertMode.ADHAN) } }
 
 class SettingsRepo(context: Context) {
@@ -135,6 +139,7 @@ class SettingsRepo(context: Context) {
             iqamaOffsets = List(6) { sp.getInt("iqama_off_$it", 0) },
             iqamaRemindMin = sp.getInt("iqama_remind", 0),
             khutbahMin = sp.getInt("khutbah_min", 12 * 60 + 30),
+            unmuteMin = List(6) { sp.getInt("unmute_$it", 0) },
         )
     }
 
@@ -178,6 +183,7 @@ class SettingsRepo(context: Context) {
             putBoolean("iqama_on", n.iqamaOn)
             n.iqamaOffsets.forEachIndexed { i, v -> putInt("iqama_off_$i", v) }
             putInt("iqama_remind", n.iqamaRemindMin); putInt("khutbah_min", n.khutbahMin)
+            n.unmuteMin.forEachIndexed { i, v -> putInt("unmute_$i", v) }
         }.apply()
         if (n.place.id != com.midroid.prayertimes.domain.ManualCoords.ID) savePlace(n.place)
         _state.value = n

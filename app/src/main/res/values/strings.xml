@@ -351,4 +351,9 @@
     <string name="khutbah_title">خطبة الجمعة</string>
     <string name="khutbah_label">وقت بدء الخطبة</string>
     <string name="khutbah_note">يُعرض الوقت هنا للمرجع فقط، ولا يُجدول له تنبيه.</string>
+    <string name="unmute_label">تذكير إعادة الصوت بعد الصلاة</string>
+    <string name="unmute_after">بعد %1$s بـ</string>
+    <string name="unmute_note">يصلك التذكير بعد المدة المحددة من وقت كل صلاة، لتتذكر إعادة وضع الرنين بعد الصامت التلقائي أو كتمك اليدوي.</string>
+    <string name="unmute_title">إعادة الصوت — %1$s</string>
+    <string name="unmute_body">مرّت المدة التي حدّدتها بعد هذه الصلاة؛ أعد وضع الرنين إن كنت قد أبقيت الهاتف صامتًا.</string>
 </resources>

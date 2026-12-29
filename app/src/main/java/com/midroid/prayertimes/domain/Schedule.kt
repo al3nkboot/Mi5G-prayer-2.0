@@ -38,6 +38,7 @@ object Schedule {
      * @param occasionDayMinutes on-the-day occasion reminder as minutes since midnight (e.g. 540 = 09:00), null = off
      * @param iqamaOffsets «مسجدي» iqama offset per prayer (index = Prayer.ordinal, minutes after the adhan, 0 = none), null = feature off
      * @param iqamaRemindMin minutes before the iqama for the IQAMA alert (0 = at iqama time)
+     * @param unmuteMin post-prayer unmute reminder per prayer (index = Prayer.ordinal, minutes after the prayer, 0 = off), null = feature off
      * @param sleepMinutes nightly sleep-adhkar reminder as minutes since midnight (e.g. 1320 = 22:00), null = off.
      * Uses the existing [Kind.ADHKAR] with [Prayer.ISHA] as the carrier so the request-code scheme is unchanged
      * (Fajr/Asr carriers stay 24/27 within the day; sleep is in-day code 29).
@@ -49,7 +50,8 @@ object Schedule {
                  fastWhite: Boolean = false, fastWeekly: Boolean = false, fastAfterIshaMin: Int? = null,
                  fridayMinutes: Int? = null, sleepMinutes: Int? = null,
                  occasionEveMinutes: Int? = null, occasionDayMinutes: Int? = null,
-                 iqamaOffsets: List<Int>? = null, iqamaRemindMin: Int = 0): List<Alert> {
+                 iqamaOffsets: List<Int>? = null, iqamaRemindMin: Int = 0,
+                 unmuteMin: List<Int>? = null): List<Alert> {
         val local = now.withZoneSameInstant(place.zoneId)
         val out = mutableListOf<Alert>()
         fun add(p: Prayer, t: ZonedDateTime, k: Kind, off: Int) { if (t.isAfter(local)) out += Alert(p, t, k, code(off, p, k)) }
@@ -84,6 +86,9 @@ object Schedule {
                 val t = d[p]
                 if (iqamaOffsets != null && p != Prayer.SUNRISE) {
                     Iqama.alertTime(t, iqamaOffsets[p.ordinal], iqamaRemindMin)?.let { add(p, it, Kind.IQAMA, off) }
+                }
+                if (unmuteMin != null && p != Prayer.SUNRISE && unmuteMin[p.ordinal] > 0) {
+                    add(p, t.plusMinutes(unmuteMin[p.ordinal].toLong()), Kind.UNMUTE, off)
                 }
                 if (silence && p != Prayer.SUNRISE) add(p, t.plusMinutes(SILENCE_DELAY_MIN), Kind.SILENCE, off)
                 if (p == Prayer.FAJR && adhkarAm != null) add(p, t.plusMinutes(adhkarAm.toLong()), Kind.ADHKAR, off)

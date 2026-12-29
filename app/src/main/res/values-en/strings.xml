@@ -351,4 +351,9 @@
     <string name="khutbah_title">Friday khutbah</string>
     <string name="khutbah_label">Khutbah start time</string>
     <string name="khutbah_note">Shown here for reference only; no alert is scheduled for it.</string>
+    <string name="unmute_label">Ringer-restore reminder after prayer</string>
+    <string name="unmute_after">After %1$s by</string>
+    <string name="unmute_note">The reminder arrives the set time after each prayer, so you remember to restore the ringer after auto-silent or your own manual mute.</string>
+    <string name="unmute_title">Restore the ringer — %1$s</string>
+    <string name="unmute_body">The time you set after this prayer has passed; restore the ringer if you kept the phone silent.</string>
 </resources>
