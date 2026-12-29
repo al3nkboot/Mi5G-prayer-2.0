@@ -15,7 +15,7 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.filled.Add
-import androidx.compose.material.icons.filled.Remove
+import androidx.compose.material.icons.filled.KeyboardArrowDown
 import androidx.compose.material3.Button
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
@@ -136,7 +136,7 @@ private fun StepperRow(label: String, value: String, minusTag: String, plusTag: 
     Row(Modifier.fillMaxWidth().padding(vertical = Oasis.gapXs), verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.SpaceBetween) {
         Text(label, style = MaterialTheme.typography.bodyLarge, modifier = Modifier.weight(1f))
-        IconButton(onClick = onMinus, modifier = Modifier.testTag(minusTag)) { Icon(Icons.Filled.Remove, null) }
+        IconButton(onClick = onMinus, modifier = Modifier.testTag(minusTag)) { Icon(Icons.Filled.KeyboardArrowDown, null) }
         Text(value, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold,
             modifier = Modifier.testTag(valueTag))
         IconButton(onClick = onPlus, modifier = Modifier.testTag(plusTag)) { Icon(Icons.Filled.Add, null) }

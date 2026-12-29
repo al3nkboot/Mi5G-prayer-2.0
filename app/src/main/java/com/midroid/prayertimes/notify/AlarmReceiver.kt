@@ -84,6 +84,10 @@ class AlarmReceiver : BroadcastReceiver() {
                     ctx.getString(R.string.iqama_soon_title, name, s.iqamaRemindMin), ctx.getString(R.string.iqama_soon_body)))
                 else Notifier.post(ctx, 2700 + p.ordinal, Notifier.base(ctx, Notifier.CH_REMIND,
                     ctx.getString(R.string.iqama_now_title, name), ctx.getString(R.string.iqama_now_body)))
+            } else if (kind == Kind.UNMUTE) {
+                // tied to auto-silent: the phone silenced at the adhan; remind the user to restore the ringer
+                Notifier.post(ctx, 2800 + p.ordinal, Notifier.base(ctx, Notifier.CH_REMIND,
+                    ctx.getString(R.string.unmute_title, name), ctx.getString(R.string.unmute_body)))
             } else if (kind == Kind.FRIDAY) {
                 Notifier.post(ctx, 2500, Notifier.base(ctx, Notifier.CH_REMIND, ctx.getString(R.string.friday_notif_title), ctx.getString(R.string.friday_notif_body)))
             } else when (mode) {

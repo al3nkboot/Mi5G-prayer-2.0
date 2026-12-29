@@ -44,7 +44,8 @@ object Alarms {
             occasionEveMinutes = (20 * 60).takeIf { s.occasionsOn },
             occasionDayMinutes = (9 * 60).takeIf { s.occasionsOn && s.occasionsDayOn },
             iqamaOffsets = s.iqamaOffsets.takeIf { s.iqamaOn },
-            iqamaRemindMin = s.iqamaRemindMin)
+            iqamaRemindMin = s.iqamaRemindMin,
+            unmuteMin = s.unmuteMin.takeIf { list -> list.any { it > 0 } })
         val exact = canExact(ctx)
         for (a in list) {
             val pi = pending(ctx, a.requestCode, a, PendingIntent.FLAG_UPDATE_CURRENT)!!

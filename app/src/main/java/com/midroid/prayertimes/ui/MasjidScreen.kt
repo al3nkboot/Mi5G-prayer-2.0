@@ -15,7 +15,7 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.filled.Add
-import androidx.compose.material.icons.filled.Remove
+import androidx.compose.material.icons.filled.KeyboardArrowDown
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.ExperimentalMaterial3Api
@@ -39,6 +39,7 @@ import com.midroid.prayertimes.R
 import com.midroid.prayertimes.data.AppSettings
 import com.midroid.prayertimes.domain.Iqama
 import com.midroid.prayertimes.domain.Prayer
+import com.midroid.prayertimes.domain.PrayerLog
 import com.midroid.prayertimes.domain.PrayerEngine
 import java.time.LocalDate
 import java.time.LocalTime
@@ -98,7 +99,7 @@ fun MasjidScreen(s: AppSettings, update: ((AppSettings) -> AppSettings) -> Unit,
                         horizontalArrangement = Arrangement.SpaceBetween) {
                         Text(stringResource(R.string.khutbah_label), style = MaterialTheme.typography.bodyLarge, modifier = Modifier.weight(1f))
                         IconButton(onClick = { update { it.copy(khutbahMin = (it.khutbahMin - 5).coerceAtLeast(10 * 60)) } },
-                            modifier = Modifier.testTag("khutbah_minus")) { Icon(Icons.Filled.Remove, null) }
+                            modifier = Modifier.testTag("khutbah_minus")) { Icon(Icons.Filled.KeyboardArrowDown, null) }
                         Text(formatClock(s.khutbahMin, ar), style = MaterialTheme.typography.titleMedium,
                             fontWeight = FontWeight.Bold, modifier = Modifier.testTag("khutbah_value"))
                         IconButton(onClick = { update { it.copy(khutbahMin = (it.khutbahMin + 5).coerceAtMost(15 * 60)) } },
@@ -129,7 +130,7 @@ private fun IqamaRow(p: Prayer, date: LocalDate, adhan: ZonedDateTime, offset: I
             horizontalArrangement = Arrangement.SpaceBetween) {
             Text(stringResource(R.string.iqama_offset_label), style = MaterialTheme.typography.bodySmall, color = c.onSurfaceVariant, modifier = Modifier.weight(1f))
             IconButton(onClick = { onOffset(stepIn(Iqama.OFFSET_STEPS, offset, -1)) },
-                modifier = Modifier.testTag("iqama_minus_${p.name}")) { Icon(Icons.Filled.Remove, null) }
+                modifier = Modifier.testTag("iqama_minus_${p.name}")) { Icon(Icons.Filled.KeyboardArrowDown, null) }
             Text(if (offset == 0) stringResource(R.string.iqama_none) else stringResource(R.string.minutes_fmt, offset),
                 style = MaterialTheme.typography.bodyLarge, fontWeight = FontWeight.SemiBold,
                 modifier = Modifier.testTag("iqama_offset_${p.name}"))
@@ -145,7 +146,7 @@ private fun MinutesStepper(label: String, value: Int, steps: List<Int>, tagPrefi
         horizontalArrangement = Arrangement.SpaceBetween) {
         Text(label, style = MaterialTheme.typography.bodyLarge, modifier = Modifier.weight(1f))
         IconButton(onClick = { onChange(stepIn(steps, value, -1)) }, modifier = Modifier.testTag("${tagPrefix}_minus")) {
-            Icon(Icons.Filled.Remove, null)
+            Icon(Icons.Filled.KeyboardArrowDown, null)
         }
         Text(if (value == 0) stringResource(R.string.iqama_at_time) else stringResource(R.string.minutes_fmt, value),
             style = MaterialTheme.typography.bodyLarge, fontWeight = FontWeight.SemiBold,

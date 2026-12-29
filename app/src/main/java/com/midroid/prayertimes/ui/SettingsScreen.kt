@@ -75,6 +75,15 @@ fun SettingsScreen(s: AppSettings, perms: Perms, update: ((AppSettings) -> AppSe
                     }
                 }
                 Text(stringResource(R.string.auto_silent_note), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                Text(stringResource(R.string.unmute_label), style = MaterialTheme.typography.bodyLarge, fontWeight = androidx.compose.ui.text.font.FontWeight.SemiBold, modifier = Modifier.padding(top = Oasis.gapMd))
+                val unmuteOpts = listOf(0, 10, 15, 20, 30, 45, 60, 90)
+                com.midroid.prayertimes.domain.PrayerLog.PRAYERS.forEach { p ->
+                    Stepper(stringResource(R.string.unmute_after, prayerName(p)),
+                        if (s.unmuteMin[p.ordinal] == 0) stringResource(R.string.off) else stringResource(R.string.minutes_fmt, s.unmuteMin[p.ordinal]),
+                        { update { st -> st.copy(unmuteMin = st.unmuteMin.toMutableList().also { l -> l[p.ordinal] = unmuteOpts[(unmuteOpts.indexOf(l[p.ordinal]) - 1).coerceAtLeast(0)] }) } },
+                        { update { st -> st.copy(unmuteMin = st.unmuteMin.toMutableList().also { l -> l[p.ordinal] = unmuteOpts[(unmuteOpts.indexOf(l[p.ordinal]) + 1).coerceAtMost(unmuteOpts.size - 1)] }) } })
+                }
+                Text(stringResource(R.string.unmute_note), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
             }
             HorizontalDivider(Modifier.padding(top = Oasis.gapMd))
             Section(stringResource(R.string.adhkar_title))
