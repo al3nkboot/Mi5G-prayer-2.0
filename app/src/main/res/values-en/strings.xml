@@ -332,8 +332,8 @@
     <string name="khatma_correct">Correct progress (by one portion)</string>
     <string name="khatma_finish_expected">Expected finish: %1$s</string>
     <string name="khatma_done_title">You completed the khatma — may it be accepted</string>
-    <string name="khatma_log_today">I finished today's portion</string>
-    <string name="khatma_logged_today">Today's portion logged</string>
+    <string name="khatma_log_today">I finished today\'s portion</string>
+    <string name="khatma_logged_today">Today\'s portion logged</string>
     <string name="khatma_reset">Restart the khatma</string>
     <string name="khatma_reset_confirm">Tap again to confirm restart</string>
     <string name="masjid_title">My masjid</string>

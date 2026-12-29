@@ -20,7 +20,7 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.filled.Add
-import androidx.compose.material.icons.filled.Remove
+import androidx.compose.material.icons.filled.KeyboardArrowDown
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.ExperimentalMaterial3Api
@@ -90,7 +90,7 @@ fun PrayerLogScreen(s: AppSettings, onBack: () -> Unit) {
                     Column(Modifier.weight(1f), horizontalAlignment = Alignment.CenterHorizontally) {
                         Row(verticalAlignment = Alignment.CenterVertically) {
                             IconButton(onClick = { store.setDebt(state.qadaDebt - 1) }, modifier = Modifier.testTag("qada_minus")) {
-                                Icon(Icons.Filled.Remove, stringResource(R.string.log_qada_minus))
+                                Icon(Icons.Filled.KeyboardArrowDown, stringResource(R.string.log_qada_minus))
                             }
                             Text("${state.qadaDebt}", style = MaterialTheme.typography.headlineMedium, fontWeight = FontWeight.Bold,
                                 color = c.primary, modifier = Modifier.testTag("qada_debt"))
